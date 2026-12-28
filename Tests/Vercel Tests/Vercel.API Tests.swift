@@ -35,7 +35,7 @@ extension `Vercel.API Tests` {
 
         var texts: [Swift::String] = []
         for try await line in try await logs.getStream() {
-            guard case .stream(let output) = line else { continue }
+            guard case .object(let output) = line else { continue }
             texts.append(output.data)
         }
 

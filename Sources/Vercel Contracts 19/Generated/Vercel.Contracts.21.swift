@@ -1,7 +1,7 @@
 public import HTTP
 public import HTTP_Router_Interface
 public import Interface
-public import Vercel_Contracts_10
+import Vercel_Contracts_10
 public import Vercel_Contracts_15
 
 extension VercelContracts19 {
