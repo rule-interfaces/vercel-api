@@ -53,15 +53,16 @@
             Self.record("VercelContracts9.V2.Sandboxes.Snapshots.Delete.route", expected: 2) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Snapshots.Delete.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.Get.route", expected: 4) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.Get.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.GetStream.route", expected: 4) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.GetStream.route) }
+            Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.Get.reply", expected: 1) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Logs.Get.reply) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.GetSessionIdQuery.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.GetSessionIdQuery.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Create.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Create.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.CreateStream.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.CreateStream.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.GetSessionIdCmdId.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.GetSessionIdCmdId.route) }
-            Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Kill.route", expected: 4) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Kill.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Kill.route", expected: 4) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Kill.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Cmd.Stdin.route", expected: 4) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Cmd.Stdin.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Fs.Read.Create.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Fs.Read.Create.route) }
             Self.record("VercelContracts9.V2.Sandboxes.Sessions.Fs.Mkdir.Create.route", expected: 3) { Benchmark.consume(VercelContracts9.V2.Sandboxes.Sessions.Fs.Mkdir.Create.route) }

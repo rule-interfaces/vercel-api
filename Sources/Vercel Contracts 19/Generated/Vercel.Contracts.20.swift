@@ -1,9 +1,9 @@
 public import HTTP
 public import HTTP_Router_Interface
 public import Interface
-import Vercel_Contracts_14
-import Vercel_Contracts_3
-import Vercel_Contracts_4
+public import Vercel_Contracts_14
+public import Vercel_Contracts_3
+public import Vercel_Contracts_4
 
 extension VercelContracts19.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
