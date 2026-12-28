@@ -733,9 +733,10 @@ extension VercelContracts4.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIn
                 }
                 if json.isObject && json["type"] == .string("subscription") {
                     return .subscription(
-                        try VercelContracts4.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIntentValue.Configuration.Subscription.Options.Discounts.DiscountsValue.AppliesTo.Subscription.coder.parse(
-                            json: json
-                        )
+                        try VercelContracts4.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIntentValue.Configuration.Subscription.Options.Discounts.DiscountsValue.AppliesTo.Subscription.coder
+                            .parse(
+                                json: json
+                            )
                     )
                 }
                 return .other(json)
