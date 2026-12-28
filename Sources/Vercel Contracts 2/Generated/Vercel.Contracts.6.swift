@@ -1855,11 +1855,11 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
     }
 }
 
-extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -1886,7 +1886,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
                     return .enhanced(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -1897,7 +1897,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
                 switch value {
                 case .standard(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -1950,9 +1950,9 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
 
 extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -1961,7 +1961,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -2109,7 +2109,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResour
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }
@@ -18198,11 +18198,11 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
     }
 }
 
-extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -18229,7 +18229,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
                     return .enhanced(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -18240,7 +18240,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
                 switch value {
                 case .standard(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -18293,9 +18293,9 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
 
 extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -18304,7 +18304,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -18452,7 +18452,7 @@ extension VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfi
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts2.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }

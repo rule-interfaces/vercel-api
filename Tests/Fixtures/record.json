@@ -5471,7 +5471,7 @@
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -8066,7 +8066,7 @@
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.FunctionDefaultMemoryType": {
@@ -8901,7 +8901,7 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -11594,7 +11594,7 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.FunctionDefaultMemoryType": {
@@ -12088,7 +12088,7 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -14781,7 +14781,7 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.FunctionDefaultMemoryType": {
@@ -16200,7 +16200,7 @@
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -18893,7 +18893,7 @@
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.FunctionDefaultMemoryType": {
@@ -32788,7 +32788,7 @@
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.FunctionDefaultMemoryType": {
@@ -33471,7 +33471,7 @@
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.FunctionDefaultMemoryType": {
@@ -33867,7 +33867,7 @@
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -36560,7 +36560,7 @@
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.FunctionDefaultMemoryType": {
@@ -37070,7 +37070,7 @@
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -39763,7 +39763,7 @@
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.FunctionDefaultMemoryType": {
@@ -47569,7 +47569,7 @@
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -50262,7 +50262,7 @@
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.FunctionDefaultMemoryType": {
@@ -50756,7 +50756,7 @@
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.FunctionDefaultMemoryType": {
@@ -53449,7 +53449,7 @@
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.Label": {
       "turbo": "turbo"
     },
-    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label": {
+    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label": {
       "14cpu-28gb": "_14Cpu28Gb"
     },
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.FunctionDefaultMemoryType": {
@@ -64270,8 +64270,8 @@
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DeploymentExpiration",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.DeploymentPolicy",
@@ -64735,8 +64735,8 @@
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.RollbackDescription",
     "Vercel.API.V1.Microfrontends.Groups.Projects.Reply.List.Projects.RollbackDescription.Principal",
@@ -65129,8 +65129,8 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DeploymentExpiration",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.DeploymentPolicy",
@@ -65637,8 +65637,8 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.RollbackDescription",
     "Vercel.API.V1.Projects.Avatar.Reply.Create.RollbackDescription.Principal",
@@ -65817,8 +65817,8 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DeploymentExpiration",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.DeploymentPolicy",
@@ -66325,8 +66325,8 @@
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.RollbackDescription",
     "Vercel.API.V1.Projects.Avatar.Reply.Delete.RollbackDescription.Principal",
@@ -67123,8 +67123,8 @@
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DeploymentExpiration",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.DeploymentPolicy",
@@ -67631,8 +67631,8 @@
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.RollbackDescription",
     "Vercel.API.V1.Projects.Microfrontends.Reply.Update.RollbackDescription.Principal",
@@ -71960,8 +71960,8 @@
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V10.Projects.Reply.List.ListValue.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V10.Projects.Reply.List.ListValue.RollingRelease",
     "Vercel.API.V10.Projects.Reply.List.ListValue.RollingRelease.Stages",
@@ -72227,8 +72227,8 @@
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.RollingRelease",
     "Vercel.API.V10.Projects.Reply.List.Object.Projects.RollingRelease.Stages",
@@ -72395,8 +72395,8 @@
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DeploymentExpiration",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.DeploymentPolicy",
@@ -72903,8 +72903,8 @@
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.RollbackDescription",
     "Vercel.API.V10.Projects.Reply.List.Object2.Projects.RollbackDescription.Principal",
@@ -73090,8 +73090,8 @@
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V11.Projects.Reply.Create.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V11.Projects.Reply.Create.DeploymentExpiration",
     "Vercel.API.V11.Projects.Reply.Create.DeploymentPolicy",
@@ -73598,8 +73598,8 @@
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V11.Projects.Reply.Create.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V11.Projects.Reply.Create.RollbackDescription",
     "Vercel.API.V11.Projects.Reply.Create.RollbackDescription.Principal",
@@ -76872,8 +76872,8 @@
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V9.Projects.Reply.Get.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V9.Projects.Reply.Get.DeploymentExpiration",
     "Vercel.API.V9.Projects.Reply.Get.DeploymentPolicy",
@@ -77382,8 +77382,8 @@
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V9.Projects.Reply.Get.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V9.Projects.Reply.Get.RollbackDescription",
     "Vercel.API.V9.Projects.Reply.Get.RollbackDescription.Principal",
@@ -77562,8 +77562,8 @@
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V9.Projects.Reply.Update.DefaultResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V9.Projects.Reply.Update.DeploymentExpiration",
     "Vercel.API.V9.Projects.Reply.Update.DeploymentPolicy",
@@ -78070,8 +78070,8 @@
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine.Standard.Label",
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo",
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine.Turbo.Label",
-    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb",
-    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label",
+    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2",
+    "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label",
     "Vercel.API.V9.Projects.Reply.Update.ResourceConfig.FunctionDefaultMemoryType",
     "Vercel.API.V9.Projects.Reply.Update.RollbackDescription",
     "Vercel.API.V9.Projects.Reply.Update.RollbackDescription.Principal",

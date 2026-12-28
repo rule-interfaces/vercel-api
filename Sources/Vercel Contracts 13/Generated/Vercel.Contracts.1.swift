@@ -2251,11 +2251,11 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
     }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -2282,7 +2282,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
                     return .enhanced(try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -2293,7 +2293,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
                 switch value {
                 case .standard(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -2346,9 +2346,9 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
 
 extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -2357,7 +2357,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -2505,7 +2505,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfi
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts13.V1.Projects.Avatar.Reply.Create.DefaultResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }
@@ -18586,11 +18586,11 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.Elast
     }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -18617,7 +18617,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.Elast
                     return .enhanced(try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -18628,7 +18628,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.Elast
                 switch value {
                 case .standard(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -18681,9 +18681,9 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.Elast
 
 extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -18692,7 +18692,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.Elast
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -18840,7 +18840,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig {
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts13.V1.Projects.Avatar.Reply.Create.ResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }
@@ -25510,11 +25510,11 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
     }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -25541,7 +25541,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
                     return .enhanced(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -25552,7 +25552,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
                 switch value {
                 case .standard(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -25605,9 +25605,9 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
 
 extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -25616,7 +25616,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -25764,7 +25764,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfi
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts13.V1.Projects.Avatar.Reply.Delete.DefaultResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }
@@ -41845,11 +41845,11 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.Elast
     }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label {
     public var description: String { rawValue }
 }
 
-extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb {
+extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2 {
     public enum Label: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case _14Cpu28Gb = "14cpu-28gb"
     }
@@ -41876,7 +41876,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.Elast
                     return .enhanced(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Enhanced.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("14cpu-28gb") {
-                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.parse(json: json))
+                    return ._14Cpu28Gb(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.parse(json: json))
                 }
                 if json.isObject && json["label"] == .string("turbo") {
                     return .turbo(try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo.coder.parse(json: json))
@@ -41887,7 +41887,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.Elast
                 switch value {
                 case .standard(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Standard.coder.json(value)
                 case .enhanced(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Enhanced.coder.json(value)
-                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.coder.json(value)
+                case ._14Cpu28Gb(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.coder.json(value)
                 case .turbo(let value): try VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo.coder.json(value)
                 case .other(let value): value
                 }
@@ -41940,9 +41940,9 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.Elast
 
 extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct _14Cpu28Gb: Hashable, Sendable, JSON.Coded {
+    public struct _14Cpu28Gb2: Hashable, Sendable, JSON.Coded {
         public var cores: Double
-        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label
+        public let label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label
         public var memory: Double
 
         public init(cores: Double, memory: Double) {
@@ -41951,7 +41951,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.Elast
             self.label = ._14Cpu28Gb
         }
 
-        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb.Label, memory: Double) {
+        private init(cores: Double, label: VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2.Label, memory: Double) {
             self.cores = cores
             self.label = label
             self.memory = memory
@@ -42099,7 +42099,7 @@ extension VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig {
     public enum ElasticBuildMachine: Hashable, Sendable, JSON.Coded {
         indirect case standard(VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Standard)
         indirect case enhanced(VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Enhanced)
-        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb)
+        indirect case _14Cpu28Gb(VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine._14Cpu28Gb2)
         indirect case turbo(VercelContracts13.V1.Projects.Avatar.Reply.Delete.ResourceConfig.ElasticBuildMachine.Turbo)
         case other(JSON)
     }
