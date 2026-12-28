@@ -57,7 +57,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -66,7 +66,7 @@ let package = Package(
                 .target(name: "Vercel Types 1"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -79,7 +79,7 @@ let package = Package(
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -96,7 +96,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -122,7 +122,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -139,7 +139,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -157,7 +157,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -185,7 +185,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -210,7 +210,7 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -237,7 +237,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -256,7 +256,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -279,7 +279,7 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -321,7 +321,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3986", package: "json"),
                 .product(name: "JSON IETF RFC 4291", package: "json"),
                 .product(name: "JSON IETF RFC 791", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -343,7 +343,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -370,7 +370,7 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -398,7 +398,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -416,7 +416,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -433,7 +433,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -450,7 +450,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -466,7 +466,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -483,7 +483,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -498,7 +498,7 @@ let package = Package(
                 .product(name: "HTTP Router JSON", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "JSON", package: "json")
+                .product(name: "JSON", package: "json"),
             ]
         ),
         .target(
@@ -525,7 +525,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json")
+                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -546,7 +546,7 @@ let package = Package(
                 .target(name: "Vercel Types"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
-                .product(name: "Interface", package: "interface")
+                .product(name: "Interface", package: "interface"),
             ]
         ),
         .target(
@@ -584,7 +584,7 @@ let package = Package(
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "JSON", package: "json")
+                .product(name: "JSON", package: "json"),
             ]
         ),
         .target(
@@ -624,7 +624,7 @@ let package = Package(
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "JSON", package: "json")
+                .product(name: "JSON", package: "json"),
             ]
         ),
         .target(
@@ -636,7 +636,7 @@ let package = Package(
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"]))
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(
@@ -663,14 +663,14 @@ let package = Package(
                 .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"]))
+                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .testTarget(
             name: "Vercel Test Support Tests",
             dependencies: [
                 .target(name: "Vercel"),
-                .target(name: "Vercel Test Support")
+                .target(name: "Vercel Test Support"),
             ]
         ),
     ],
