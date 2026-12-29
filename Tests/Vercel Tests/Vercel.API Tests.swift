@@ -45,7 +45,8 @@ extension `Vercel.API Tests` {
     }
 
     private static func json(_ text: Swift::String) throws -> JSON {
-        try JSON.coder.parse(text.utf8.map(Byte.init(bitPattern:)).span)
+        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        return try JSON.coder.parse(bytes.span)
     }
 
     private static func members(_ json: JSON) -> [Swift::String: JSON] {
@@ -53,7 +54,9 @@ extension `Vercel.API Tests` {
     }
 
     private static func body(of request: HTTP.Router.Request) throws -> [Swift::String: JSON] {
-        try Self.members(Self.json(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)))
+        let text = Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        let wholeNumbersAsInTheExamples = text.replacing(".0", with: "")
+        return try Self.members(Self.json(wholeNumbersAsInTheExamples))
     }
 
     @Test(arguments: [
