@@ -11,7 +11,7 @@
 
     extension Allocations {
         @Test
-        func `Invite to a team`() async throws {
+        func `Invite to a team`() throws {
             let api = VercelContracts.API(sending: { (_: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
                 HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{}"))
             })

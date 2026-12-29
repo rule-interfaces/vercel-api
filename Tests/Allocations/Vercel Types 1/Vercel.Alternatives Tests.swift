@@ -13,7 +13,7 @@
                 write: { json throws(JSON.Error) in json }
             )
             let bytes = [Byte](utf8: "1")
-            Self.record("Vercel.Alternatives.parse(_:)", expected: 1) {
+            Self.record("Vercel.Alternatives.parse(_:)", expected: 0) {
                 let span = bytes.span
                 var events = JSON.Span.Stream(span)
                 do { Benchmark.consume(try alternatives.parse(&events)) } catch {}
