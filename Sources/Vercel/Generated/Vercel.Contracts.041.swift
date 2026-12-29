@@ -1,12 +1,23 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.EnvStep {
-    public struct Unlink: Sendable {
+extension Vercel.Path.V1.Projects.Traces {
+    public struct Session: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
     }
 }
 
-extension Vercel.Path.V1.EnvStep {
-    public var unlink: Vercel.Path.V1.EnvStep.Unlink { .init(contract: contract, id: id) }
+extension Vercel.Path.V1.Projects.Traces {
+    public var session: Vercel.Path.V1.Projects.Traces.Session { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Projects.Traces.Session {
+    public func create(
+        _ query: VercelContracts2.V1.Projects.Traces.Session.Request.CreateQuery,
+        _ request: VercelContracts2.V1.Projects.Traces.Session.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.GetProjectTokenReply {
+        try await self.contract.v1.projects.traces.session.create(query, request)
+    }
 }

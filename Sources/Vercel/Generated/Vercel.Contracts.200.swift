@@ -1,20 +1,24 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_2
 
-extension Vercel.Path.V12.Deployment {
-    public struct Cancel: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct SharedConnectLinks: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V12.Deployment {
-    public var cancel: Vercel.Path.V12.Deployment.Cancel { .init(contract: contract, id: id) }
+extension Vercel.Path.V1.Project {
+    public var sharedConnectLinks: Vercel.Path.V1.Project.SharedConnectLinks { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V12.Deployment.Cancel {
-    public func update(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts11.V12.Deployments.Cancel.Reply.Update {
-        try await self.contract.v12.deployments.cancel.update(id: self.id, VercelContracts11.V12.Deployments.Cancel.Request.UpdateQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Project.SharedConnectLinks {
+    public func update(
+        _ query: VercelContracts2.V1.Projects.SharedConnectLinks.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Projects.SharedConnectLinks.Request.Update
+    ) async throws(Vercel.Failure) -> [Vercel.NewConnectConfigurations] {
+        try await self.contract.v1.projects.sharedConnectLinks.update(idOrName: self.idOrName, query, request)
     }
 }

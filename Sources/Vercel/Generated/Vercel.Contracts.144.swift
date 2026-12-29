@@ -1,25 +1,31 @@
-public import JSON
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs {
-    public struct Mkdir: Sendable {
+extension Vercel.Path.V1.Vcr.RepositoryStep {
+    public struct Tags: Sendable {
         package let contract: VercelContracts.API
-        package let sessionId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs {
-    public var mkdir: Vercel.Path.V2.Sandboxes.Session.Fs.Mkdir { .init(contract: contract, sessionId: sessionId) }
+extension Vercel.Path.V1.Vcr.RepositoryStep {
+    public var tags: Vercel.Path.V1.Vcr.RepositoryStep.Tags { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs.Mkdir {
-    public func create(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Fs.Mkdir.Request.CreateQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Fs.Mkdir.Request.Create
-    ) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.sandboxes.sessions.fs.mkdir.create(sessionId: self.sessionId, query, request)
+extension Vercel.Path.V1.Vcr.RepositoryStep.Tags {
+    public func list(
+        projectId: String,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        sortBy: VercelContracts4.V1.Vcr.Repository.Tags.Request.ListQuery.SortBy? = nil,
+        sortOrder: VercelContracts4.V1.Vcr.Repository.Tags.Request.ListQuery.SortOrder? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Vcr.Repository.Tags.Reply.List {
+        try await self.contract.v1.vcr.repository.tags.list(
+            idOrName: self.idOrName,
+            VercelContracts4.V1.Vcr.Repository.Tags.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, sortBy: sortBy, sortOrder: sortOrder, teamId: teamId, slug: slug)
+        )
     }
 }

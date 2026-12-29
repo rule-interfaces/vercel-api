@@ -1,15 +1,224 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
+public import Vercel_Types
+public import Vercel_Types_1
 
-extension VercelContracts4.V1 {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Networking: Networking.Interface, Sendable {
+    public struct Batch: Batch.Interface, Sendable {
         public protocol Interface {
-            var privatelink: VercelContracts4.V1.Networking.Privatelink { get }
-            var networks: VercelContracts4.V1.Networking.Networks { get }
+            func create(
+                _ query: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateQuery,
+                _ request: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody
+            ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Reply.Create
         }
     }
 }
 
-extension VercelContracts4.V1.Networking: HTTP.Interface {}
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch: HTTP.Interface {}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/security/page-integrity/resources/delete/batch"
+        HTTP.Query.form(VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.self)
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch {
+    public enum Request {}
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("projectId")
+        public var projectId: String
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(projectId: String, teamId: String? = nil, slug: String? = nil) {
+            self.projectId = projectId
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request {
+    public enum CreateBody: Hashable, Sendable, JSON.Coded {
+        indirect case script(VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script)
+        indirect case header(VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header)
+        indirect case connectSrc(VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc)
+        case other(JSON)
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch {
+    public enum Reply {}
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var failed: Double
+        public var results: [VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Reply.Create.Results]
+        public var succeeded: Double
+
+        public init(failed: Double, results: [VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Reply.Create.Results], succeeded: Double) {
+            self.failed = failed
+            self.results = results
+            self.succeeded = succeeded
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script.Kind {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case script
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Kind {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case header
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Items: Hashable, Sendable, JSON.Coded {
+        public var id: String
+
+        public init(id: String) {
+            self.id = id
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc.Kind {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case connectSrc
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["kind"] == .string("script") {
+                    return .script(try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script.coder.parse(json: json))
+                }
+                if json.isObject && json["kind"] == .string("header") {
+                    return .header(try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.coder.parse(json: json))
+                }
+                if json.isObject && json["kind"] == .string("connectSrc") {
+                    return .connectSrc(try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .script(let value): try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script.coder.json(value)
+                case .header(let value): try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.coder.json(value)
+                case .connectSrc(let value): try VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Script: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script.Kind
+        public var items: [Vercel.Items2]
+
+        public init(items: [Vercel.Items2]) {
+            self.items = items
+            self.kind = .script
+        }
+
+        private init(kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Script.Kind, items: [Vercel.Items2]) {
+            self.kind = kind
+            self.items = items
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Header: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Kind
+        public var items: [VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Items]
+
+        public init(items: [VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Items]) {
+            self.items = items
+            self.kind = .header
+        }
+
+        private init(
+            kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Kind,
+            items: [VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.Header.Items]
+        ) {
+            self.kind = kind
+            self.items = items
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ConnectSrc: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc.Kind
+        public var items: [Vercel.Items2]
+
+        public init(items: [Vercel.Items2]) {
+            self.items = items
+            self.kind = .connectSrc
+        }
+
+        private init(kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Request.CreateBody.ConnectSrc.Kind, items: [Vercel.Items2]) {
+            self.kind = kind
+            self.items = items
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Delete.Batch.Reply.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Results: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var error: Vercel.Error2?
+
+        public init(id: String, error: Vercel.Error2? = nil) {
+            self.id = id
+            self.error = error
+        }
+    }
+}

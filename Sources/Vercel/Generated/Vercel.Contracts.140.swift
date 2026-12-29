@@ -1,46 +1,26 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import JSON
+import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V2.Sandboxes {
-    public struct Session: Sendable {
+extension Vercel.Path.V1.Vcr {
+    public struct RepositoryStep: Sendable {
         package let contract: VercelContracts.API
-        package let sessionId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V2.Sandboxes {
-    public func session(_ sessionId: String) -> Vercel.Path.V2.Sandboxes.Session { .init(contract: contract, sessionId: sessionId) }
+extension Vercel.Path.V1.Vcr {
+    public func repository(_ idOrName: String) -> Vercel.Path.V1.Vcr.RepositoryStep { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.Get {
-        try await self.contract.v2.sandboxes.sessions.get(sessionId: self.sessionId, VercelContracts9.V2.Sandboxes.Sessions.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Vcr.RepositoryStep {
+    public func get(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.CreateRepositoryReply {
+        try await self.contract.v1.vcr.repository.get(idOrName: self.idOrName, VercelContracts4.V1.Vcr.Repository.Request.GetQuery(projectId: projectId, teamId: teamId, slug: slug))
     }
 
-    public func stop(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.Stop {
-        try await self.contract.v2.sandboxes.sessions.stop(sessionId: self.sessionId, VercelContracts9.V2.Sandboxes.Sessions.Request.StopQuery(teamId: teamId, slug: slug))
-    }
-
-    public func extendTimeout(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Request.ExtendTimeoutQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Request.ExtendTimeout
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.ExtendTimeout {
-        try await self.contract.v2.sandboxes.sessions.extendTimeout(sessionId: self.sessionId, query, request)
-    }
-
-    public func networkPolicy(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Request.NetworkPolicyQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Request.NetworkPolicyBody
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.NetworkPolicy {
-        try await self.contract.v2.sandboxes.sessions.networkPolicy(sessionId: self.sessionId, query, request)
-    }
-
-    public func snapshot(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Request.SnapshotQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Request.Snapshot
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.Snapshot {
-        try await self.contract.v2.sandboxes.sessions.snapshot(sessionId: self.sessionId, query, request)
+    public func delete(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.vcr.repository.delete(idOrName: self.idOrName, VercelContracts4.V1.Vcr.Repository.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug))
     }
 }

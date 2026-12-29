@@ -1,32 +1,38 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V2.Project {
-    public struct Checks: Sendable {
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run {
+    public struct Logs: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let invocationId: String
+        package let attempt: String
+        package let jobDefinitionId: String
+        package let runAttempt: String
     }
 }
 
-extension Vercel.Path.V2.Project {
-    public var checks: Vercel.Path.V2.Project.Checks { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run {
+    public var logs: Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.Logs {
+        .init(contract: contract, invocationId: invocationId, attempt: attempt, jobDefinitionId: jobDefinitionId, runAttempt: runAttempt)
+    }
 }
 
-extension Vercel.Path.V2.Project.Checks {
-    public func list(
-        blocks: VercelContracts9.V2.Projects.Checks.Request.ListQuery.Blocks? = nil,
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.Logs {
+    public func get(
+        follow: Double? = nil,
+        since: Double? = nil,
+        level: [VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery.Level]? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Projects.Checks.Reply.List {
-        try await self.contract.v2.projects.checks.list(idOrName: self.idOrName, VercelContracts9.V2.Projects.Checks.Request.ListQuery(blocks: blocks, teamId: teamId, slug: slug))
-    }
-
-    public func create(
-        _ query: VercelContracts9.V2.Projects.Checks.Request.CreateQuery,
-        _ request: VercelContracts9.V2.Projects.Checks.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Projects.Checks.Reply.Create {
-        try await self.contract.v2.projects.checks.create(idOrName: self.idOrName, query, request)
+    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiInvocationLogsReply {
+        try await self.contract.v1.vercelCi.invocations.attempts.jobDefinitions.runs.logs.get(
+            invocationId: self.invocationId,
+            attempt: self.attempt,
+            jobDefinitionId: self.jobDefinitionId,
+            runAttempt: self.runAttempt,
+            VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery(follow: follow, since: since, level: level, teamId: teamId, slug: slug)
+        )
     }
 }

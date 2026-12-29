@@ -1,22 +1,20 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_8
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Organization {
-    public struct Team: Sendable {
+extension Vercel.Path.V1.Integrations.ConfigurationStep {
+    public struct Products: Sendable {
         package let contract: VercelContracts.API
-        package let organizationId: String
-        package let targetTeamId: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Organization {
-    public func team(_ targetTeamId: String) -> Vercel.Path.V1.Organization.Team { .init(contract: contract, organizationId: organizationId, targetTeamId: targetTeamId) }
+extension Vercel.Path.V1.Integrations.ConfigurationStep {
+    public var products: Vercel.Path.V1.Integrations.ConfigurationStep.Products { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V1.Organization.Team {
-    public func delete() async throws(Vercel.Failure) -> VercelContracts8.V1.Organizations.Teams.Reply.Delete {
-        try await self.contract.v1.organizations.teams.delete(organizationId: self.organizationId, targetTeamId: self.targetTeamId)
+extension Vercel.Path.V1.Integrations.ConfigurationStep.Products {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts3.V1.Integrations.Configuration.Products.Reply.List {
+        try await self.contract.v1.integrations.configuration.products.list(id: self.id, VercelContracts3.V1.Integrations.Configuration.Products.Request.ListQuery(teamId: teamId, slug: slug))
     }
 }

@@ -1,32 +1,33 @@
-public import Coder
-public import IETF_RFC_3339
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import JSON
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation {
-    public struct Billing: Sendable {
+extension Vercel.Path.V1 {
+    public struct LogDrains: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Installation {
-    public var billing: Vercel.Path.V1.Installation.Billing { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1 {
+    public var logDrains: Vercel.Path.V1.LogDrains { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Installation.Billing {
-    public func submit(
-        timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-        eod: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-        period: VercelContracts6.V1.Installations.Billing.Request.Submit.Period,
-        billing: VercelContracts6.V1.Installations.Billing.Request.Submit.Billing,
-        usage: [VercelContracts6.V1.Installations.Billing.Request.Submit.Usage]
-    ) async throws(Vercel.Failure) {
-        try await self.contract.v1.installations.billing.submit(
-            integrationConfigurationId: self.integrationConfigurationId,
-            VercelContracts6.V1.Installations.Billing.Request.Submit(timestamp: timestamp, eod: eod, period: period, billing: billing, usage: usage)
+extension Vercel.Path.V1.LogDrains {
+    public func list(
+        projectId: String? = nil,
+        projectIdOrName: String? = nil,
+        includeSecrets: Bool? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> [VercelContracts2.V1.LogDrains.Reply.List] {
+        try await self.contract.v1.logDrains.list(
+            VercelContracts2.V1.LogDrains.Request.ListQuery(projectId: projectId, projectIdOrName: projectIdOrName, includeSecrets: includeSecrets, teamId: teamId, slug: slug)
         )
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func create(_ query: VercelContracts2.V1.LogDrains.Request.CreateQuery, _ request: VercelContracts2.V1.LogDrains.Request.Create) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.logDrains.create(query, request)
     }
 }

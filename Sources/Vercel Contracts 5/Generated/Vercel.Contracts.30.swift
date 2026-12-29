@@ -10,245 +10,228 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
+public import Vercel_Types_3
+public import Vercel_Types_4
 
-extension VercelContracts5.V1.Drives.Fs {
+extension VercelContracts5.AiGateway {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Batch: Batch.Interface, Sendable {
+    public struct Rules: Rules.Interface, Sendable {
         public protocol Interface {
-            func create(
-                name: String,
-                _ query: VercelContracts5.V1.Drives.Fs.Batch.Request.CreateQuery,
-                _ request: VercelContracts5.V1.Drives.Fs.Batch.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts5.V1.Drives.Fs.Batch.Reply.Create
+            func list(_ query: VercelContracts5.AiGateway.Rules.Request.ListQuery) async throws(Vercel.Failure) -> Vercel.AiGatewayRuleList
+            func create(_ query: VercelContracts5.AiGateway.Rules.Request.CreateQuery, _ request: VercelContracts5.AiGateway.Rules.Request.Create) async throws(Vercel.Failure) -> Vercel.AiGatewayRule
+            func update(_ query: VercelContracts5.AiGateway.Rules.Request.UpdateQuery, _ request: VercelContracts5.AiGateway.Rules.Request.Update) async throws(Vercel.Failure) -> Vercel.AiGatewayRule
+            func delete(_ query: VercelContracts5.AiGateway.Rules.Request.DeleteQuery) async throws(Vercel.Failure) -> JSON
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch: HTTP.Interface {}
+extension VercelContracts5.AiGateway.Rules: HTTP.Interface {}
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Create: HTTP.Operation {
+extension VercelContracts5.AiGateway.Rules.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/drives"
-        \.name
-        "fs/batch"
-        HTTP.Query.form(VercelContracts5.V1.Drives.Fs.Batch.Request.CreateQuery.self)
-        HTTP.Body.json(VercelContracts5.V1.Drives.Fs.Batch.Request.Create.self)
+        .get
+        "ai-gateway/rules"
+        HTTP.Query.form(VercelContracts5.AiGateway.Rules.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch {
+extension VercelContracts5.AiGateway.Rules.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "ai-gateway/rules"
+        HTTP.Query.form(VercelContracts5.AiGateway.Rules.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts5.AiGateway.Rules.Request.Create.self)
+    }
+}
+
+extension VercelContracts5.AiGateway.Rules.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "ai-gateway/rules"
+        HTTP.Query.form(VercelContracts5.AiGateway.Rules.Request.UpdateQuery.self)
+        HTTP.Body.json(VercelContracts5.AiGateway.Rules.Request.Update.self)
+    }
+}
+
+extension VercelContracts5.AiGateway.Rules.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "ai-gateway/rules"
+        HTTP.Query.form(VercelContracts5.AiGateway.Rules.Request.DeleteQuery.self)
+    }
+}
+
+extension VercelContracts5.AiGateway.Rules {
     public enum Request {}
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request {
+extension VercelContracts5.AiGateway.Rules.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("projectId")
-        public var projectId: String?
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        @Named("includeDisabled")
+        public var includeDisabled: VercelContracts5.AiGateway.Rules.Request.ListQuery.IncludeDisabled?
+        public var limit: Int64?
+        public var cursor: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.projectId = projectId
+        public init(
+            includeDisabled: VercelContracts5.AiGateway.Rules.Request.ListQuery.IncludeDisabled? = nil,
+            limit: Int64? = nil,
+            cursor: String? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
+        ) {
+            self.includeDisabled = includeDisabled
+            self.limit = limit
+            self.cursor = cursor
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var ops: [VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops]
-        @Named("ifRevision")
-        public var ifRevision: String?
-        public var flush: Bool?
+extension VercelContracts5.AiGateway.Rules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(ops: [VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops], ifRevision: String? = nil, flush: Bool? = nil) {
-            self.ops = ops
-            self.ifRevision = ifRevision
-            self.flush = flush
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch {
-    public enum Reply {}
-}
-
-extension VercelContracts5.V1.Drives.Fs.Batch.Reply {
+extension VercelContracts5.AiGateway.Rules.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var revision: String?
+        public var type: VercelContracts5.AiGateway.Rules.Request.Create.TypeValue
+        public var match: VercelContracts5.AiGateway.Rules.Request.Create.Match
+        public var action: Vercel.Action2?
+        public var enabled: Bool?
+        public var description: String?
 
-        public init(revision: String? = nil) {
-            self.revision = revision
+        public init(
+            type: VercelContracts5.AiGateway.Rules.Request.Create.TypeValue,
+            match: VercelContracts5.AiGateway.Rules.Request.Create.Match,
+            action: Vercel.Action2? = nil,
+            enabled: Bool? = nil,
+            description: String? = nil
+        ) {
+            self.type = type
+            self.match = match
+            self.action = action
+            self.enabled = enabled
+            self.description = description
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write.Op {
-    public var description: String { rawValue }
-}
+extension VercelContracts5.AiGateway.Rules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write {
-    public enum Op: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case write
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm.Op {
-    public var description: String { rawValue }
-}
+extension VercelContracts5.AiGateway.Rules.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        @Named("ruleId")
+        public var ruleId: String
+        public var enabled: Bool?
+        public var description: String?
+        public var action: Vercel.Action2?
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm {
-    public enum Op: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case rm
+        public init(ruleId: String, enabled: Bool? = nil, description: String? = nil, action: Vercel.Action2? = nil) {
+            self.ruleId = ruleId
+            self.enabled = enabled
+            self.description = description
+            self.action = action
+        }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename.Op {
-    public var description: String { rawValue }
-}
+extension VercelContracts5.AiGateway.Rules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("ruleId")
+        public var ruleId: String
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename {
-    public enum Op: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case rename
+        public init(ruleId: String, teamId: String? = nil, slug: String? = nil) {
+            self.ruleId = ruleId
+            self.teamId = teamId
+            self.slug = slug
+        }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir.Op {
+extension VercelContracts5.AiGateway.Rules.Request.ListQuery.IncludeDisabled {
     public var description: String { rawValue }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir {
-    public enum Op: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mkdir
+extension VercelContracts5.AiGateway.Rules.Request.ListQuery {
+    public enum IncludeDisabled: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case `true`
+        case `false`
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["op"] == .string("write") { return .write(try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write.coder.parse(json: json)) }
-                if json.isObject && json["op"] == .string("rename") { return .rename(try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename.coder.parse(json: json)) }
-                if json.isObject && json["op"] == .string("rm") { return .rm(try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm.coder.parse(json: json)) }
-                if json.isObject && json["op"] == .string("mkdir") { return .mkdir(try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .write(let value): try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write.coder.json(value)
-                case .rm(let value): try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm.coder.json(value)
-                case .rename(let value): try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename.coder.json(value)
-                case .mkdir(let value): try VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir.coder.json(value)
-                case .other(let value): value
-                }
+extension VercelContracts5.AiGateway.Rules.Request.Create.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "rewrite": .rewrite
+            case "deny": .deny
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .rewrite: "rewrite"
+        case .deny: "deny"
+        case .other(let value): value
+        }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops {
+extension VercelContracts5.AiGateway.Rules.Request.Create {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rewrite
+        case deny
+        case other(String)
+    }
+}
+
+extension VercelContracts5.AiGateway.Rules.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Write: Hashable, Sendable, JSON.Coded {
-        public let op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write.Op
-        public var path: String
-        public var content: String
-        public var mode: String?
+    public struct Match: Hashable, Sendable, JSON.Coded {
+        public var model: String
 
-        public init(path: String, content: String, mode: String? = nil) {
-            self.path = path
-            self.content = content
-            self.mode = mode
-            self.op = .write
+        public init(model: String) {
+            self.model = model
         }
-
-        private init(op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write.Op, path: String, content: String, mode: String?) {
-            self.op = op
-            self.path = path
-            self.content = content
-            self.mode = mode
-        }
-    }
-}
-
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Rm: Hashable, Sendable, JSON.Coded {
-        public let op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm.Op
-        public var path: String
-        public var recursive: Bool?
-
-        public init(path: String, recursive: Bool? = nil) {
-            self.path = path
-            self.recursive = recursive
-            self.op = .rm
-        }
-
-        private init(op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm.Op, path: String, recursive: Bool?) {
-            self.op = op
-            self.path = path
-            self.recursive = recursive
-        }
-    }
-}
-
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Rename: Hashable, Sendable, JSON.Coded {
-        public let op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename.Op
-        public var from: String
-        public var to: String
-
-        public init(from: String, to: String) {
-            self.from = from
-            self.to = to
-            self.op = .rename
-        }
-
-        private init(op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename.Op, from: String, to: String) {
-            self.op = op
-            self.from = from
-            self.to = to
-        }
-    }
-}
-
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Mkdir: Hashable, Sendable, JSON.Coded {
-        public let op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir.Op
-        public var path: String
-        public var parents: Bool?
-        public var mode: String?
-
-        public init(path: String, parents: Bool? = nil, mode: String? = nil) {
-            self.path = path
-            self.parents = parents
-            self.mode = mode
-            self.op = .mkdir
-        }
-
-        private init(op: VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir.Op, path: String, parents: Bool?, mode: String?) {
-            self.op = op
-            self.path = path
-            self.parents = parents
-            self.mode = mode
-        }
-    }
-}
-
-extension VercelContracts5.V1.Drives.Fs.Batch.Request.Create {
-    public enum Ops: Hashable, Sendable, JSON.Coded {
-        indirect case write(VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Write)
-        indirect case rm(VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rm)
-        indirect case rename(VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Rename)
-        indirect case mkdir(VercelContracts5.V1.Drives.Fs.Batch.Request.Create.Ops.Mkdir)
-        case other(JSON)
     }
 }

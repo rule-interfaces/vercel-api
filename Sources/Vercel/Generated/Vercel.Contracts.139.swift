@@ -1,25 +1,28 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
+public import Vercel_Types_4
 
-extension Vercel.Path.V2.Sandboxes {
-    public struct Snapshot: Sendable {
+extension Vercel.Path.V1.Vcr {
+    public struct Repository: Sendable {
         package let contract: VercelContracts.API
-        package let snapshotId: String
     }
 }
 
-extension Vercel.Path.V2.Sandboxes {
-    public func snapshot(_ snapshotId: String) -> Vercel.Path.V2.Sandboxes.Snapshot { .init(contract: contract, snapshotId: snapshotId) }
+extension Vercel.Path.V1.Vcr {
+    public var repository: Vercel.Path.V1.Vcr.Repository { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Snapshot {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Snapshots.Reply.Get {
-        try await self.contract.v2.sandboxes.snapshots.get(snapshotId: self.snapshotId, VercelContracts9.V2.Sandboxes.Snapshots.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Vcr.Repository {
+    public func list(projectId: String, limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.VcrRepositoryList {
+        try await self.contract.v1.vcr.repository.list(VercelContracts4.V1.Vcr.Repository.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, teamId: teamId, slug: slug))
     }
 
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Snapshots.Reply.Delete {
-        try await self.contract.v2.sandboxes.snapshots.delete(snapshotId: self.snapshotId, VercelContracts9.V2.Sandboxes.Snapshots.Request.DeleteQuery(teamId: teamId, slug: slug))
+    public func create(
+        _ query: VercelContracts4.V1.Vcr.Repository.Request.CreateQuery,
+        _ request: VercelContracts4.V1.Vcr.Repository.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.CreateRepositoryReply {
+        try await self.contract.v1.vcr.repository.create(query, request)
     }
 }

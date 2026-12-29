@@ -1,14 +1,32 @@
-public import Vercel_Calls_1
+public import Byte
+import Vercel_Contracts_3
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path.Repository {
-    public struct Blobs: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Export: Sendable {
         package let contract: VercelContracts.API
-        package let teamSlug: String
-        package let projectSlug: String
-        package let repositoryName: String
+        package let name: String
     }
 }
 
-extension Vercel.Path.Repository {
-    public var blobs: Vercel.Path.Repository.Blobs { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var export: Vercel.Path.V1.Drive.Fs.Export { .init(contract: contract, name: name) }
+}
+
+extension Vercel.Path.V1.Drive.Fs.Export {
+    public func get(
+        projectId: String? = nil,
+        path: String? = nil,
+        since: String? = nil,
+        expiration: [String: String]? = nil,
+        format: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> [Byte] {
+        try await self.contract.v1.drives.fs.export.get(
+            name: self.name,
+            VercelContracts3.V1.Drives.Fs.Export.Request.GetQuery(projectId: projectId, path: path, since: since, expiration: expiration, format: format, teamId: teamId, slug: slug)
+        )
+    }
 }

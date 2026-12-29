@@ -1,26 +1,27 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Installation.Resource {
-    public struct Secrets: Sendable {
+extension Vercel.Path.V1 {
+    public struct GlobalConfig: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let resourceId: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Resource {
-    public var secrets: Vercel.Path.V1.Installation.Resource.Secrets { .init(contract: contract, integrationConfigurationId: integrationConfigurationId, resourceId: resourceId) }
+extension Vercel.Path.V1 {
+    public var globalConfig: Vercel.Path.V1.GlobalConfig { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Installation.Resource.Secrets {
-    public func replace(secrets: [VercelContracts6.V1.Installations.Resources.Secrets.Request.Replace.Secrets], partial: Bool? = nil, removeSecrets: [String]? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.installations.resources.secrets.replace(
-            integrationConfigurationId: self.integrationConfigurationId,
-            resourceId: self.resourceId,
-            VercelContracts6.V1.Installations.Resources.Secrets.Request.Replace(secrets: secrets, partial: partial, removeSecrets: removeSecrets)
-        )
+extension Vercel.Path.V1.GlobalConfig {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.GetEdgeConfigsReply] {
+        try await self.contract.v1.globalConfig.list(VercelContracts3.V1.GlobalConfig.Request.ListQuery(teamId: teamId, slug: slug))
+    }
+
+    public func create(
+        _ query: VercelContracts3.V1.GlobalConfig.Request.CreateQuery,
+        _ request: VercelContracts3.V1.GlobalConfig.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.GetEdgeConfigsReply {
+        try await self.contract.v1.globalConfig.create(query, request)
     }
 }

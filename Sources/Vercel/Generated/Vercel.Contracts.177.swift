@@ -1,11 +1,28 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path {
-    public struct V3: Sendable {
+extension Vercel.Path.V1.Query.WebAnalytics.Events {
+    public struct Count: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path {
-    public var v3: Vercel.Path.V3 { .init(contract: contract) }
+extension Vercel.Path.V1.Query.WebAnalytics.Events {
+    public var count: Vercel.Path.V1.Query.WebAnalytics.Events.Count { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Query.WebAnalytics.Events.Count {
+    public func get(
+        projectId: String,
+        since: VercelContracts5.V1.Query.WebAnalytics.Events.Count.Request.GetQuery.Since? = nil,
+        until: VercelContracts5.V1.Query.WebAnalytics.Events.Count.Request.GetQuery.Until? = nil,
+        filter: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts5.V1.Query.WebAnalytics.Events.Count.Reply.Get {
+        try await self.contract.v1.query.webAnalytics.events.count.get(
+            VercelContracts5.V1.Query.WebAnalytics.Events.Count.Request.GetQuery(projectId: projectId, since: since, until: until, filter: filter, teamId: teamId, slug: slug)
+        )
+    }
 }

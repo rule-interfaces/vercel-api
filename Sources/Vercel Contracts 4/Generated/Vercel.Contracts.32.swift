@@ -10,178 +10,104 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
-public import Vercel_Types_1
 
-extension VercelContracts4.V1.Connect.Connectors {
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Projects: Projects.Interface, Sendable {
+    public struct Clear: Clear.Interface, Sendable {
         public protocol Interface {
-            var environments: VercelContracts4.V1.Connect.Connectors.Projects.Environments { get }
-            func get(connector: String, projectId: String, _ query: VercelContracts4.V1.Connect.Connectors.Projects.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.ConnectProjectConnection
-            func update(
-                connector: String,
-                projectId: String,
-                _ query: VercelContracts4.V1.Connect.Connectors.Projects.Request.UpdateQuery,
-                _ request: VercelContracts4.V1.Connect.Connectors.Projects.Request.Update
-            ) async throws(Vercel.Failure) -> Vercel.ConnectProjectConnection
-            func delete(connector: String, projectId: String, _ query: VercelContracts4.V1.Connect.Connectors.Projects.Request.DeleteQuery) async throws(Vercel.Failure)
+            func create(
+                _ query: VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Request.CreateQuery
+            ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create
         }
     }
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects: HTTP.Interface {}
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear: HTTP.Interface {}
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/connect/connectors"
-        \.connector
-        "projects"
-        \.projectId
-        HTTP.Query.form(VercelContracts4.V1.Connect.Connectors.Projects.Request.GetQuery.self)
-    }
-}
-
-extension VercelContracts4.V1.Connect.Connectors.Projects.Update: HTTP.Operation {
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/connect/connectors"
-        \.connector
-        "projects"
-        \.projectId
-        HTTP.Query.form(VercelContracts4.V1.Connect.Connectors.Projects.Request.UpdateQuery.self)
-        HTTP.Body.json(VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.self)
+        "v1/security/page-integrity/inventory/clear"
+        HTTP.Query.form(VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Request.CreateQuery.self)
     }
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/connect/connectors"
-        \.connector
-        "projects"
-        \.projectId
-        HTTP.Query.form(VercelContracts4.V1.Connect.Connectors.Projects.Request.DeleteQuery.self)
-    }
-}
-
-extension VercelContracts4.V1.Connect.Connectors.Projects {
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request {
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("projectId")
+        public var projectId: String
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(projectId: String, teamId: String? = nil, slug: String? = nil) {
+            self.projectId = projectId
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(teamId: String? = nil, slug: String? = nil) {
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear {
+    public enum Reply {}
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request {
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var environments: [VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments]
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var cleared: VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create.Cleared
+        public var deleted: VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create.Deleted
+        @Named("deletedCount")
+        public var deletedCount: Double
 
-        public init(environments: [VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments]) {
-            self.environments = environments
+        public init(
+            cleared: VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create.Cleared,
+            deleted: VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create.Deleted,
+            deletedCount: Double
+        ) {
+            self.cleared = cleared
+            self.deleted = deleted
+            self.deletedCount = deletedCount
         }
     }
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Cleared: Hashable, Sendable, JSON.Coded {
+        @Named("connectSrcNormalizationRules")
+        public var connectSrcNormalizationRules: Bool
 
-        public init(teamId: String? = nil, slug: String? = nil) {
-            self.teamId = teamId
-            self.slug = slug
+        public init(connectSrcNormalizationRules: Bool) {
+            self.connectSrcNormalizationRules = connectSrcNormalizationRules
         }
     }
 }
 
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "development": .development
-            case "preview": .preview
-            case "production": .production
-            default: .other(rawValue)
-            }
-    }
+extension VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Deleted: Hashable, Sendable, JSON.Coded {
+        @Named("connectSrc")
+        public var connectSrc: Double
+        @Named("connectSrcOrigin")
+        public var connectSrcOrigin: Double
+        @Named("connectSrcUserNormalizationRules")
+        public var connectSrcUserNormalizationRules: Double
+        public var header: Double
+        public var script: Double
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .development: "development"
-        case .preview: "preview"
-        case .production: "production"
-        case .other(let value): value
+        public init(connectSrc: Double, connectSrcOrigin: Double, connectSrcUserNormalizationRules: Double, header: Double, script: Double) {
+            self.connectSrc = connectSrc
+            self.connectSrcOrigin = connectSrcOrigin
+            self.connectSrcUserNormalizationRules = connectSrcUserNormalizationRules
+            self.header = header
+            self.script = script
         }
-    }
-}
-
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("development"), .string("preview"), .string("production")].contains(json) {
-                    return .choice(try VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments.Choice.coder.parse(json: json))
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments.Choice.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case development
-        case preview
-        case production
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Connect.Connectors.Projects.Request.Update {
-    public enum Environments: Hashable, Sendable, JSON.Coded {
-        indirect case choice(VercelContracts4.V1.Connect.Connectors.Projects.Request.Update.Environments.Choice)
-        indirect case text(String)
-        case other(JSON)
     }
 }

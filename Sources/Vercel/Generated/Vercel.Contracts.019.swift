@@ -1,27 +1,43 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_5
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Stat: Sendable {
+extension Vercel.Path.V1.Connect {
+    public struct Networks: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var stat: Vercel.Path.V1.Drive.Fs.Stat { .init(contract: contract, name: name) }
+extension Vercel.Path.V1.Connect {
+    public var networks: Vercel.Path.V1.Connect.Networks { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Stat {
-    public func get(
-        path: String,
-        projectId: String? = nil,
-        ref: String? = nil,
+extension Vercel.Path.V1.Connect.Networks {
+    public func list(
+        includeHostedZones: Bool? = nil,
+        includePeeringConnections: Bool? = nil,
+        includeProjects: Bool? = nil,
+        search: String? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts5.V1.Drives.Fs.Stat.Reply.Get {
-        try await self.contract.v1.drives.fs.stat.get(name: self.name, VercelContracts5.V1.Drives.Fs.Stat.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug))
+    ) async throws(Vercel.Failure) -> [Vercel.Network] {
+        try await self.contract.v1.connect.networks.list(
+            VercelContracts1.V1.Connect.Networks.Request.ListQuery(
+                includeHostedZones: includeHostedZones,
+                includePeeringConnections: includePeeringConnections,
+                includeProjects: includeProjects,
+                search: search,
+                teamId: teamId,
+                slug: slug
+            )
+        )
+    }
+
+    public func create(
+        _ query: VercelContracts1.V1.Connect.Networks.Request.CreateQuery,
+        _ request: VercelContracts1.V1.Connect.Networks.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.Network {
+        try await self.contract.v1.connect.networks.create(query, request)
     }
 }

@@ -1,25 +1,35 @@
-public import Byte
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V2 {
-    public struct Files: Sendable {
+extension Vercel.Path.V1.VercelCi {
+    public struct RepositorySettings: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V2 {
-    public var files: Vercel.Path.V2.Files { .init(contract: contract) }
+extension Vercel.Path.V1.VercelCi {
+    public var repositorySettings: Vercel.Path.V1.VercelCi.RepositorySettings { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Files {
-    public func create(
-        _ query: VercelContracts9.V2.Files.Request.CreateQuery,
-        _ headers: VercelContracts9.V2.Files.Request.CreateHeaders,
-        _ request: [Byte]
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Files.Reply.Create {
-        try await self.contract.v2.files.create(query, headers, request)
+extension Vercel.Path.V1.VercelCi.RepositorySettings {
+    public func get(
+        provider: VercelContracts5.V1.VercelCi.RepositorySettings.Request.GetQuery.Provider,
+        organizationId: String,
+        repository: String,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiRepositorySettingsReply {
+        try await self.contract.v1.vercelCi.repositorySettings.get(
+            VercelContracts5.V1.VercelCi.RepositorySettings.Request.GetQuery(provider: provider, organizationId: organizationId, repository: repository, teamId: teamId, slug: slug)
+        )
+    }
+
+    public func update(
+        _ query: VercelContracts5.V1.VercelCi.RepositorySettings.Request.UpdateQuery,
+        _ request: VercelContracts5.V1.VercelCi.RepositorySettings.Request.Update
+    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiRepositorySettingsReply {
+        try await self.contract.v1.vercelCi.repositorySettings.update(query, request)
     }
 }

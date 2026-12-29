@@ -1,22 +1,30 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V7 {
-    public struct Domains: Sendable {
+extension Vercel.Path.V1.Project.Promote {
+    public struct Aliases: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V7 {
-    public var domains: Vercel.Path.V7.Domains { .init(contract: contract) }
+extension Vercel.Path.V1.Project.Promote {
+    public var aliases: Vercel.Path.V1.Project.Promote.Aliases { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V7.Domains {
-    public func create(
-        _ query: VercelContracts11.V7.Domains.Request.CreateQuery,
-        _ request: VercelContracts11.V7.Domains.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts11.V7.Domains.Reply.Create {
-        try await self.contract.v7.domains.create(query, request)
+extension Vercel.Path.V1.Project.Promote.Aliases {
+    public func list(
+        limit: Double? = nil,
+        since: Double? = nil,
+        until: Double? = nil,
+        failedOnly: Bool? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Promote.Aliases.Reply.List {
+        try await self.contract.v1.projects.promote.aliases.list(
+            idOrName: self.idOrName,
+            VercelContracts2.V1.Projects.Promote.Aliases.Request.ListQuery(limit: limit, since: since, until: until, failedOnly: failedOnly, teamId: teamId, slug: slug)
+        )
     }
 }

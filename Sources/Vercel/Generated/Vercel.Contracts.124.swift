@@ -1,25 +1,21 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
-public import Vercel_Types_2
 
-extension Vercel.Path.V2.Connect.Project {
-    public struct Connectors: Sendable {
+extension Vercel.Path.V1.Security.PageIntegrity.Inventory {
+    public struct Clear: Sendable {
         package let contract: VercelContracts.API
-        package let projectId: String
     }
 }
 
-extension Vercel.Path.V2.Connect.Project {
-    public var connectors: Vercel.Path.V2.Connect.Project.Connectors { .init(contract: contract, projectId: projectId) }
+extension Vercel.Path.V1.Security.PageIntegrity.Inventory {
+    public var clear: Vercel.Path.V1.Security.PageIntegrity.Inventory.Clear { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Connect.Project.Connectors {
-    public func list(limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ConnectProjectConnectorConnectionList {
-        try await self.contract.v2.connect.projects.connectors.list(
-            projectId: self.projectId,
-            VercelContracts9.V2.Connect.Projects.Connectors.Request.ListQuery(limit: limit, cursor: cursor, teamId: teamId, slug: slug)
+extension Vercel.Path.V1.Security.PageIntegrity.Inventory.Clear {
+    public func create(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Reply.Create {
+        try await self.contract.v1.security.pageIntegrity.inventory.clear.create(
+            VercelContracts4.V1.Security.PageIntegrity.Inventory.Clear.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug)
         )
     }
 }

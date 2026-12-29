@@ -1,20 +1,36 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import HTTP
+public import HTTP_Router_Reply
+import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.Domain {
-    public struct Records: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct ItemStep: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let edgeConfigId: String
+        package let edgeConfigItemKey: String
     }
 }
 
-extension Vercel.Path.Domain {
-    public var records: Vercel.Path.Domain.Records { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public func item(_ edgeConfigItemKey: String) -> Vercel.Path.V1.GlobalConfigStep.ItemStep { .init(contract: contract, edgeConfigId: edgeConfigId, edgeConfigItemKey: edgeConfigItemKey) }
 }
 
-extension Vercel.Path.Domain.Records {
-    public func replace(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts11.Domains.Records.Reply.Replace {
-        try await self.contract.domains.records.replace(domain: self.domain, VercelContracts11.Domains.Records.Request.ReplaceQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.GlobalConfigStep.ItemStep {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GlobalConfigItem? {
+        try await self.contract.v1.globalConfig.item.get(
+            edgeConfigId: self.edgeConfigId,
+            edgeConfigItemKey: self.edgeConfigItemKey,
+            VercelContracts3.V1.GlobalConfig.Item.Request.GetQuery(teamId: teamId, slug: slug)
+        ).body
+    }
+
+    public func getReply(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Vercel.GlobalConfigItem?> {
+        try await self.contract.v1.globalConfig.item.get(
+            edgeConfigId: self.edgeConfigId,
+            edgeConfigItemKey: self.edgeConfigItemKey,
+            VercelContracts3.V1.GlobalConfig.Item.Request.GetQuery(teamId: teamId, slug: slug)
+        )
     }
 }

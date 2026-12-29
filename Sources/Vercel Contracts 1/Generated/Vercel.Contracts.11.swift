@@ -10,254 +10,147 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_2
 
-extension VercelContracts1.V1.Projects.RollingRelease {
+extension VercelContracts1.V1.AccessGroups {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Config: Config.Interface, Sendable {
+    public struct Members: Members.Interface, Sendable {
         public protocol Interface {
-            func get(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.RollingRelease.Config.Request.GetQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get
-            func update(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.RollingRelease.Config.Request.UpdateQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update
-            func delete(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.RollingRelease.Config.Request.DeleteQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Delete
+            func list(idOrName: String, _ query: VercelContracts1.V1.AccessGroups.Members.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.AccessGroups.Members.Reply.List
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config: HTTP.Interface {}
+extension VercelContracts1.V1.AccessGroups.Members: HTTP.Interface {}
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Get: HTTP.Operation {
+extension VercelContracts1.V1.AccessGroups.Members.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/projects"
+        "v1/access-groups"
         \.idOrName
-        "rolling-release/config"
-        HTTP.Query.form(VercelContracts1.V1.Projects.RollingRelease.Config.Request.GetQuery.self)
+        "members"
+        HTTP.Query.form(VercelContracts1.V1.AccessGroups.Members.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "v1/projects"
-        \.idOrName
-        "rolling-release/config"
-        HTTP.Query.form(VercelContracts1.V1.Projects.RollingRelease.Config.Request.UpdateQuery.self)
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/projects"
-        \.idOrName
-        "rolling-release/config"
-        HTTP.Query.form(VercelContracts1.V1.Projects.RollingRelease.Config.Request.DeleteQuery.self)
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config {
+extension VercelContracts1.V1.AccessGroups.Members {
     public enum Request {}
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Request {
+extension VercelContracts1.V1.AccessGroups.Members.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var next: String?
+        public var search: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(limit: Int64? = nil, next: String? = nil, search: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.limit = limit
+            self.next = next
+            self.search = search
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(teamId: String? = nil, slug: String? = nil) {
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(teamId: String? = nil, slug: String? = nil) {
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config {
+extension VercelContracts1.V1.AccessGroups.Members {
     public enum Reply {}
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply {
-    @Coded(keys: .snake)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        @Named("rollingRelease")
-        public var rollingRelease: VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get.RollingRelease?
-
-        public init(rollingRelease: VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get.RollingRelease? = nil) {
-            self.rollingRelease = rollingRelease
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply {
-    public enum Update: Hashable, Sendable, JSON.Coded {
-        indirect case object(VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object)
-        indirect case object2(VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply {
-    @Coded(keys: .snake)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        @Named("rollingRelease")
-        public var rollingRelease: JSON?
-
-        public init(rollingRelease: JSON? = nil) {
-            self.rollingRelease = rollingRelease
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get.RollingRelease {
+extension VercelContracts1.V1.AccessGroups.Members.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Stages: Hashable, Sendable, JSON.Coded {
-        @Named("targetPercentage")
-        public var targetPercentage: Double
-        public var duration: Double?
-        @Named("linearShift")
-        public var linearShift: Bool?
-        @Named("requireApproval")
-        public var requireApproval: Bool?
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var members: [VercelContracts1.V1.AccessGroups.Members.Reply.List.Members]
+        public var pagination: Vercel.Pagination2
 
-        public init(targetPercentage: Double, duration: Double? = nil, linearShift: Bool? = nil, requireApproval: Bool? = nil) {
-            self.targetPercentage = targetPercentage
-            self.duration = duration
-            self.linearShift = linearShift
-            self.requireApproval = requireApproval
+        public init(members: [VercelContracts1.V1.AccessGroups.Members.Reply.List.Members], pagination: Vercel.Pagination2) {
+            self.members = members
+            self.pagination = pagination
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RollingRelease: Hashable, Sendable, JSON.Coded {
-        public var target: String
-        @Named("canaryResponseHeader")
-        public var canaryResponseHeader: Bool?
-        public var stages: [VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get.RollingRelease.Stages]?
-
-        public init(target: String, canaryResponseHeader: Bool? = nil, stages: [VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Get.RollingRelease.Stages]? = nil) {
-            self.target = target
-            self.canaryResponseHeader = canaryResponseHeader
-            self.stages = stages
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.RollingRelease {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Stages: Hashable, Sendable, JSON.Coded {
-        @Named("targetPercentage")
-        public var targetPercentage: Double
-        public var duration: Double?
-        @Named("linearShift")
-        public var linearShift: Bool?
-        @Named("requireApproval")
-        public var requireApproval: Bool?
-
-        public init(targetPercentage: Double, duration: Double? = nil, linearShift: Bool? = nil, requireApproval: Bool? = nil) {
-            self.targetPercentage = targetPercentage
-            self.duration = duration
-            self.linearShift = linearShift
-            self.requireApproval = requireApproval
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RollingRelease: Hashable, Sendable, JSON.Coded {
-        public var stages: [VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.RollingRelease.Stages]?
-
-        public init(stages: [VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.RollingRelease.Stages]? = nil) {
-            self.stages = stages
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .object(try VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .object2(try VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .object(let value): try VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object.coder.json(value)
-                case .object2(let value): try VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.coder.json(value)
-                case .other(let value): value
-                }
+extension VercelContracts1.V1.AccessGroups.Members.Reply.List.Members.TeamRole {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "BILLING": .billing
+            case "CONTRIBUTOR": .contributor
+            case "DEVELOPER": .developer
+            case "MEMBER": .member
+            case "OWNER": .owner
+            case "SECURITY": .security
+            case "VIEWER": .viewer
+            case "VIEWER_FOR_PLUS": .viewerForPlus
+            default: .other(rawValue)
             }
-        )
     }
-}
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update {
-    @Coded(keys: .snake)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        @Named("rollingRelease")
-        public var rollingRelease: JSON?
+    public var rawValue: String { description }
 
-        public init(rollingRelease: JSON? = nil) {
-            self.rollingRelease = rollingRelease
+    public var description: String {
+        switch self {
+        case .billing: "BILLING"
+        case .contributor: "CONTRIBUTOR"
+        case .developer: "DEVELOPER"
+        case .member: "MEMBER"
+        case .owner: "OWNER"
+        case .security: "SECURITY"
+        case .viewer: "VIEWER"
+        case .viewerForPlus: "VIEWER_FOR_PLUS"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update {
-    @Coded(keys: .snake)
-    public struct Object2: Hashable, Sendable, JSON.Coded {
-        @Named("rollingRelease")
-        public var rollingRelease: VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.RollingRelease?
+extension VercelContracts1.V1.AccessGroups.Members.Reply.List.Members {
+    public enum TeamRole: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case billing
+        case contributor
+        case developer
+        case member
+        case owner
+        case security
+        case viewer
+        case viewerForPlus
+        case other(String)
+    }
+}
 
-        public init(rollingRelease: VercelContracts1.V1.Projects.RollingRelease.Config.Reply.Update.Object2.RollingRelease? = nil) {
-            self.rollingRelease = rollingRelease
+extension VercelContracts1.V1.AccessGroups.Members.Reply.List {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Members: Hashable, Sendable, JSON.Coded {
+        public var email: String
+        @Named("teamRole")
+        public var teamRole: VercelContracts1.V1.AccessGroups.Members.Reply.List.Members.TeamRole
+        public var uid: String
+        public var username: String
+        public var avatar: String?
+        @Named("createdAt")
+        public var createdAt: String?
+        public var name: String?
+
+        public init(
+            email: String,
+            teamRole: VercelContracts1.V1.AccessGroups.Members.Reply.List.Members.TeamRole,
+            uid: String,
+            username: String,
+            avatar: String? = nil,
+            createdAt: String? = nil,
+            name: String? = nil
+        ) {
+            self.email = email
+            self.teamRole = teamRole
+            self.uid = uid
+            self.username = username
+            self.avatar = avatar
+            self.createdAt = createdAt
+            self.name = name
         }
     }
 }

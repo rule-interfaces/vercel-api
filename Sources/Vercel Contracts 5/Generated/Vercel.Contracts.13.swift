@@ -10,153 +10,221 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension VercelContracts5.V1.Registrar.Tlds {
+extension VercelContracts5.V1.VercelCi.Invocations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Price: Price.Interface, Sendable {
+    public struct Attempts: Attempts.Interface, Sendable {
         public protocol Interface {
-            func get(tld: String, _ query: VercelContracts5.V1.Registrar.Tlds.Price.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get
+            var jobDefinitions: VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions { get }
+            var logs: VercelContracts5.V1.VercelCi.Invocations.Attempts.Logs { get }
+            var taskLogs: VercelContracts5.V1.VercelCi.Invocations.Attempts.TaskLogs { get }
+            func list(
+                invocationId: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.ListQuery
+            ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply.List
+            func get(
+                invocationId: String,
+                attempt: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.GetQuery
+            ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply.Get
+            func retry(
+                invocationId: String,
+                attempt: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.RetryQuery
+            ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply.Retry
+            func cancel(
+                invocationId: String,
+                attempt: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.CancelQuery
+            ) async throws(Vercel.Failure) -> Vercel.CancelVercelCiInvocationReply
+            func stop(
+                invocationId: String,
+                attempt: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.StopQuery
+            ) async throws(Vercel.Failure) -> Vercel.CancelVercelCiInvocationReply
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price: HTTP.Interface {}
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts: HTTP.Interface {}
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Get: HTTP.Operation {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/registrar/tlds"
-        \.tld
-        "price"
-        HTTP.Query.form(VercelContracts5.V1.Registrar.Tlds.Price.Request.GetQuery.self)
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        "attempts"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        "attempts"
+        \.attempt
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.GetQuery.self)
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Retry: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        "attempts"
+        \.attempt
+        "retry"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.RetryQuery.self)
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Cancel: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        "attempts"
+        \.attempt
+        "cancel"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.CancelQuery.self)
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Stop: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        "attempts"
+        \.attempt
+        "stop"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.Request.StopQuery.self)
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts {
     public enum Request {}
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Request {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var years: String?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RetryQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CancelQuery: Hashable, Sendable, Form.Coded {
+        public var slug: String?
         @Named("teamId")
         public var teamId: String?
 
-        public init(years: String? = nil, teamId: String? = nil) {
-            self.years = years
+        public init(slug: String? = nil, teamId: String? = nil) {
+            self.slug = slug
             self.teamId = teamId
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price {
-    public enum Reply {}
-}
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct StopQuery: Hashable, Sendable, Form.Coded {
+        public var slug: String?
+        @Named("teamId")
+        public var teamId: String?
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        public var years: Double
-        @Named("purchasePrice")
-        public var purchasePrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.PurchasePrice
-        @Named("renewalPrice")
-        public var renewalPrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.RenewalPrice
-        @Named("transferPrice")
-        public var transferPrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.TransferPrice
-
-        public init(
-            years: Double,
-            purchasePrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.PurchasePrice,
-            renewalPrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.RenewalPrice,
-            transferPrice: VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.TransferPrice
-        ) {
-            self.years = years
-            self.purchasePrice = purchasePrice
-            self.renewalPrice = renewalPrice
-            self.transferPrice = transferPrice
+        public init(slug: String? = nil, teamId: String? = nil) {
+            self.slug = slug
+            self.teamId = teamId
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.PurchasePrice {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts {
+    public enum Reply {}
+}
+
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var attempts: [Vercel.Invocations]
+        public var repositories: JSON
+
+        public init(attempts: [Vercel.Invocations], repositories: JSON) {
+            self.attempts = attempts
+            self.repositories = repositories
+        }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.RenewalPrice {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var invocation: Vercel.Invocations
+        public var repositories: JSON
+
+        public init(invocation: Vercel.Invocations, repositories: JSON) {
+            self.invocation = invocation
+            self.repositories = repositories
+        }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get.TransferPrice {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Retry: Hashable, Sendable, JSON.Coded {
+        @Named("invocationId")
+        public var invocationId: String
+        public var attempt: Double
 
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get {
-    public enum PurchasePrice: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case text(String)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get {
-    public enum RenewalPrice: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case text(String)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Tlds.Price.Reply.Get {
-    public enum TransferPrice: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case text(String)
-        case other(JSON)
+        public init(invocationId: String, attempt: Double) {
+            self.invocationId = invocationId
+            self.attempt = attempt
+        }
     }
 }

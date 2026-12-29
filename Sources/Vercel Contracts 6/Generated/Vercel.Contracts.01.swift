@@ -2,202 +2,142 @@ import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
+import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import HTTP_Router_Stream
 import IETF_RFC_9110
 public import Interface
 public import JSON
-public import JSON_Macros
 public import Vercel_Types
-public import Vercel_Types_2
+public import Vercel_Types_4
 
-extension VercelContracts6.V1.GlobalConfig {
+extension VercelContracts6.V3.Deployments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Items: Items.Interface, Sendable {
+    public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func list(edgeConfigId: String, _ query: VercelContracts6.V1.GlobalConfig.Items.Request.ListQuery) async throws(Vercel.Failure) -> [Vercel.GlobalConfigItem]
-            func update(
-                edgeConfigId: String,
-                _ query: VercelContracts6.V1.GlobalConfig.Items.Request.UpdateQuery,
-                _ headers: VercelContracts6.V1.GlobalConfig.Items.Request.UpdateHeaders,
-                _ request: VercelContracts6.V1.GlobalConfig.Items.Request.Update
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.GlobalConfig.Items.Reply.Update
+            func listStream(
+                idOrUrl: String,
+                _ query: VercelContracts6.V3.Deployments.Events.Request.ListQuery
+            ) async throws(Vercel.Failure) -> HTTP.Stream<Vercel.GetDeploymentEventsReply, Vercel.Failure>
+            func list(idOrUrl: String, _ query: VercelContracts6.V3.Deployments.Events.Request.ListQuery) async throws(Vercel.Failure) -> [Vercel.GetDeploymentEventsReply]
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items: HTTP.Interface {}
+extension VercelContracts6.V3.Deployments.Events: HTTP.Interface {}
 
-extension VercelContracts6.V1.GlobalConfig.Items.List: HTTP.Operation {
+extension VercelContracts6.V3.Deployments.Events.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/global-config"
-        \.edgeConfigId
-        "items"
-        HTTP.Query.form(VercelContracts6.V1.GlobalConfig.Items.Request.ListQuery.self)
+        "v3/deployments"
+        \.idOrUrl
+        "events"
+        HTTP.Query.form(VercelContracts6.V3.Deployments.Events.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items.Update: HTTP.Operation {
+extension VercelContracts6.V3.Deployments.Events.ListStream: HTTP.Streaming {
+    public typealias Part = Vercel.GetDeploymentEventsReply
+
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "v1/global-config"
-        \.edgeConfigId
-        "items"
-        HTTP.Query.form(VercelContracts6.V1.GlobalConfig.Items.Request.UpdateQuery.self)
-        HTTP.Header.record(VercelContracts6.V1.GlobalConfig.Items.Request.UpdateHeaders.self)
-        HTTP.Body.json(VercelContracts6.V1.GlobalConfig.Items.Request.Update.self)
+        .get
+        "v3/deployments"
+        \.idOrUrl
+        "events"
+        HTTP.Query.Pair("follow", "1")
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "application/stream+json"))
+        HTTP.Query.form(VercelContracts6.V3.Deployments.Events.Request.ListQuery.self)
     }
+
+    public static var stream: HTTP.Reply.Stream { .init(.lines) }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items {
+extension VercelContracts6.V3.Deployments.Events {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items.Request {
+extension VercelContracts6.V3.Deployments.Events.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var direction: VercelContracts6.V3.Deployments.Events.Request.ListQuery.Direction?
+        public var limit: Double?
+        public var name: String?
+        public var since: Double?
+        public var until: Double?
+        @Named("statusCode")
+        public var statusCode: VercelContracts6.V3.Deployments.Events.Request.ListQuery.StatusCode?
+        public var delimiter: Double?
+        public var builds: Double?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(
+            direction: VercelContracts6.V3.Deployments.Events.Request.ListQuery.Direction? = nil,
+            limit: Double? = nil,
+            name: String? = nil,
+            since: Double? = nil,
+            until: Double? = nil,
+            statusCode: VercelContracts6.V3.Deployments.Events.Request.ListQuery.StatusCode? = nil,
+            delimiter: Double? = nil,
+            builds: Double? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
+        ) {
+            self.direction = direction
+            self.limit = limit
+            self.name = name
+            self.since = since
+            self.until = until
+            self.statusCode = statusCode
+            self.delimiter = delimiter
+            self.builds = builds
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(teamId: String? = nil, slug: String? = nil) {
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
+extension VercelContracts6.V3.Deployments.Events.Request.ListQuery.Direction {
+    public var description: String { rawValue }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var ifMatch: String?
-
-        public init(ifMatch: String? = nil) {
-            self.ifMatch = ifMatch
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var items: [VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items]
-
-        public init(items: [VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items]) {
-            self.items = items
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items {
-    public enum Reply {}
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        public var status: String
-
-        public init(digest: String, status: String) {
-            self.digest = digest
-            self.status = status
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Request.UpdateHeaders {
-    public static var names: [String] { ["If-Match"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(ifMatch: values.ifMatch)
-    }
-
-    public var values: Values { .init(ifMatch: ifMatch) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Request.UpdateHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("If-Match")
-        public var ifMatch: String?
-
-        public init(ifMatch: String? = nil) {
-            self.ifMatch = ifMatch
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items.Operation {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "create": .create
-            case "update": .update
-            case "upsert": .upsert
-            case "delete": .delete
-            default: .other(rawValue)
+extension VercelContracts6.V3.Deployments.Events.Request.ListQuery.StatusCode {
+    public static var fields: Vercel.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Vercel.read(Double.fields, node) { return .number(value) }
+                if let value = Vercel.read(String.fields, node) { return .text(value) }
+                if case .value(let text) = node { return .other(text) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .number(let value): try Double.fields.serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                case .other(let value): node = .value(value)
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .create: "create"
-        case .update: "update"
-        case .upsert: "upsert"
-        case .delete: "delete"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items {
-    public enum Operation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case create
-        case update
-        case upsert
-        case delete
+extension VercelContracts6.V3.Deployments.Events.Request.ListQuery {
+    public enum Direction: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case backward
+        case forward
+    }
+}
+
+extension VercelContracts6.V3.Deployments.Events.Request.ListQuery {
+    public indirect enum StatusCode: Hashable, Sendable, Form.Coded {
+        case number(Double)
+        case text(String)
         case other(String)
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Items.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Items: Hashable, Sendable, JSON.Coded {
-        public var operation: VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items.Operation?
-        public var key: String?
-        public var value: JSON?
-        public var description: String?
-
-        public init(operation: VercelContracts6.V1.GlobalConfig.Items.Request.Update.Items.Operation? = nil, key: String? = nil, value: JSON? = nil, description: String? = nil) {
-            self.operation = operation
-            self.key = key
-            self.value = value
-            self.description = description
-        }
     }
 }

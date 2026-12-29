@@ -1,31 +1,23 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1 {
-    public struct Team: Sendable {
+extension Vercel.Path.V1.Domains {
+    public struct Record: Sendable {
         package let contract: VercelContracts.API
-        package let teamId: String
+        package let recordId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func team(_ teamId: String) -> Vercel.Path.V1.Team { .init(contract: contract, teamId: teamId) }
+extension Vercel.Path.V1.Domains {
+    public func record(_ recordId: String) -> Vercel.Path.V1.Domains.Record { .init(contract: contract, recordId: recordId) }
 }
 
-extension Vercel.Path.V1.Team {
+extension Vercel.Path.V1.Domains.Record {
     public func update(
-        _ query: VercelContracts6.V1.Teams.RequestValues.UpdateQuery,
-        _ request: VercelContracts6.V1.Teams.RequestValues.Update
-    ) async throws(Vercel.Failure) -> VercelContracts6.V1.Teams.Reply.Update {
-        try await self.contract.v1.teams.update(teamId: self.teamId, query, request)
-    }
-
-    public func delete(
-        _ query: VercelContracts6.V1.Teams.RequestValues.DeleteQuery,
-        _ request: VercelContracts6.V1.Teams.RequestValues.Delete
-    ) async throws(Vercel.Failure) -> VercelContracts6.V1.Teams.Reply.Delete {
-        try await self.contract.v1.teams.delete(teamId: self.teamId, query, request)
+        _ query: VercelContracts2.V1.Domains.Records.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Domains.Records.Request.Update
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Domains.Records.Reply.Update {
+        try await self.contract.v1.domains.records.update(recordId: self.recordId, query, request)
     }
 }

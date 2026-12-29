@@ -1,43 +1,32 @@
-public import JSON
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-import Vercel_Contracts_9
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.Repository.Blobs {
-    public struct Upload: Sendable {
+extension Vercel.Path.V1 {
+    public struct GlobalConfigStep: Sendable {
         package let contract: VercelContracts.API
-        package let teamSlug: String
-        package let projectSlug: String
-        package let repositoryName: String
-        package let uuid: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.Repository.Blobs {
-    public func upload(_ uuid: String) -> Vercel.Path.Repository.Blobs.Upload { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName, uuid: uuid) }
+extension Vercel.Path.V1 {
+    public func globalConfig(_ edgeConfigId: String) -> Vercel.Path.V1.GlobalConfigStep { .init(contract: contract, edgeConfigId: edgeConfigId) }
 }
 
-extension Vercel.Path.Repository.Blobs.Upload {
-    public func get() async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.blobs.uploads.get(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
+extension Vercel.Path.V1.GlobalConfigStep {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetEdgeConfigsReply {
+        try await self.contract.v1.globalConfig.get(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Request.GetQuery(teamId: teamId, slug: slug))
     }
 
-    public func replace(digest: String) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.blobs.uploads.replace(
-            teamSlug: self.teamSlug,
-            projectSlug: self.projectSlug,
-            repositoryName: self.repositoryName,
-            uuid: self.uuid,
-            VercelContracts9.V2.Blobs.Uploads.Request.ReplaceQuery(digest: digest)
-        )
+    public func replace(
+        _ query: VercelContracts3.V1.GlobalConfig.Request.ReplaceQuery,
+        _ request: VercelContracts3.V1.GlobalConfig.Request.Replace
+    ) async throws(Vercel.Failure) -> Vercel.GetEdgeConfigsReply {
+        try await self.contract.v1.globalConfig.replace(edgeConfigId: self.edgeConfigId, query, request)
     }
 
-    public func update() async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.blobs.uploads.update(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
-    }
-
-    public func delete() async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.blobs.uploads.delete(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.globalConfig.delete(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

@@ -6,59 +6,101 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("VercelContracts1.V1.Projects.Daemons.Instances.Replace.route", expected: 4) { Benchmark.consume(VercelContracts1.V1.Projects.Daemons.Instances.Replace.route) }
-            Self.record("VercelContracts1.V1.Projects.Daemons.Instances.Restart.route", expected: 5) { Benchmark.consume(VercelContracts1.V1.Projects.Daemons.Instances.Restart.route) }
-            Self.record("VercelContracts1.V1.Projects.Daemons.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Daemons.List.route) }
-            Self.record("VercelContracts1.V1.Projects.Members.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Members.List.route) }
-            Self.record("VercelContracts1.V1.Projects.Members.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Members.Create.route) }
-            Self.record("VercelContracts1.V1.Projects.Members.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Members.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.Traces.Session.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Projects.Traces.Session.Create.route) }
-            Self.record("VercelContracts1.V1.Projects.Traces.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Projects.Traces.List.route) }
-            Self.record("VercelContracts1.V1.Projects.SharedConnectLinks.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.SharedConnectLinks.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.Domains.Move.route", expected: 4) { Benchmark.consume(VercelContracts1.V1.Projects.Domains.Move.route) }
-            Self.record("VercelContracts1.V1.Projects.Env.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Env.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.Env.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.Env.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Billing.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Billing.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Config.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Config.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Config.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Config.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Config.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Config.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.ApproveStage.Create.route", expected: 3) {
-                Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.ApproveStage.Create.route)
+            Self.record("VercelContracts1.V1.Perimeters.Versions.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Perimeters.Versions.List.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Versions.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Perimeters.Versions.Get.route) }
+            Self.record("VercelContracts1.V1.Perimeters.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Perimeters.List.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Perimeters.Create.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Rollback.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Perimeters.Rollback.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Rename.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Perimeters.Rename.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Perimeters.Get.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Replace.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Perimeters.Replace.route) }
+            Self.record("VercelContracts1.V1.Perimeters.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Perimeters.Delete.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Schema.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Schema.Get.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Attributes.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Attributes.List.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Metadata.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Metadata.Get.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Metadata.Replace.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Metadata.Replace.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Metadata.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Metadata.Delete.route) }
+            Self.record("VercelContracts1.V1.Observability.Metrics.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Observability.Metrics.Create.route) }
+            Self.record("VercelContracts1.V1.Observability.Manage.Configuration.Projects.List.route", expected: 2) {
+                Benchmark.consume(VercelContracts1.V1.Observability.Manage.Configuration.Projects.List.route)
             }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Start.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Start.Create.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Complete.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Complete.Create.route) }
-            Self.record("VercelContracts1.V1.Projects.RollingRelease.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.RollingRelease.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.ProtectionBypass.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.ProtectionBypass.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.TrustedSources.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.TrustedSources.List.route) }
-            Self.record("VercelContracts1.V1.Projects.TrustedSources.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.TrustedSources.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Overrides.Sign.Create.route", expected: 3) {
-                Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Overrides.Sign.Create.route)
+            Self.record("VercelContracts1.V1.Observability.Manage.Configuration.Projects.Replace.route", expected: 2) {
+                Benchmark.consume(VercelContracts1.V1.Observability.Manage.Configuration.Projects.Replace.route)
             }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.Versions.List.route", expected: 4) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.Versions.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.Replace.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.Replace.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Flags.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Flags.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Settings.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Settings.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Settings.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Settings.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Labels.Lookup.Create.route", expected: 3) {
-                Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Labels.Lookup.Create.route)
+            Self.record("VercelContracts1.V1.AccessGroups.Members.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Members.List.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Projects.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Projects.List.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Projects.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Projects.Create.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Projects.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Projects.Get.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Projects.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Projects.Update.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Projects.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Projects.Delete.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Get.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Update.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Delete.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AccessGroups.List.route) }
+            Self.record("VercelContracts1.V1.AccessGroups.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AccessGroups.Create.route) }
+            Self.record("VercelContracts1.V1.AiGateway.Routers.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.AiGateway.Routers.List.route) }
+            Self.record("VercelContracts1.V1.Billing.Charges.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Billing.Charges.List.route) }
+            Self.record("VercelContracts1.V1.Billing.Buy.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Billing.Buy.Create.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Restore.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Restore.Create.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Versions.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Versions.List.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Versions.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Versions.Create.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.List.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Replace.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Replace.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Update.route) }
+            Self.record("VercelContracts1.V1.BulkRedirects.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.BulkRedirects.Delete.route) }
+            Self.record("VercelContracts1.V1.Deployments.Checks.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Deployments.Checks.List.route) }
+            Self.record("VercelContracts1.V1.Deployments.Checks.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Deployments.Checks.Create.route) }
+            Self.record("VercelContracts1.V1.Deployments.Checks.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Deployments.Checks.Get.route) }
+            Self.record("VercelContracts1.V1.Deployments.Checks.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Deployments.Checks.Update.route) }
+            Self.record("VercelContracts1.V1.Deployments.Checks.Rerequest.route", expected: 4) { Benchmark.consume(VercelContracts1.V1.Deployments.Checks.Rerequest.route) }
+            Self.record("VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Update.route", expected: 5) {
+                Benchmark.consume(VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Update.route)
             }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Labels.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Labels.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Segments.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Segments.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Segments.Replace.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Segments.Replace.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Segments.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Segments.Get.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Segments.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Segments.Update.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Segments.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Segments.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.Replace.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.Replace.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.SdkKeys.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Connections.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Connections.List.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Connections.Replace.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Connections.Replace.route) }
-            Self.record("VercelContracts1.V1.Projects.FeatureFlags.Connections.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Projects.FeatureFlags.Connections.Delete.route) }
-            Self.record("VercelContracts1.V1.Projects.Deployments.RuntimeLogs.Get.route", expected: 4) { Benchmark.consume(VercelContracts1.V1.Projects.Deployments.RuntimeLogs.Get.route) }
+            Self.record("VercelContracts1.V1.Deployments.FeatureFlags.List.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Deployments.FeatureFlags.List.route) }
+            Self.record("VercelContracts1.V1.Connect.Networks.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Networks.List.route) }
+            Self.record("VercelContracts1.V1.Connect.Networks.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Networks.Create.route) }
+            Self.record("VercelContracts1.V1.Connect.Networks.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Networks.Get.route) }
+            Self.record("VercelContracts1.V1.Connect.Networks.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Networks.Update.route) }
+            Self.record("VercelContracts1.V1.Connect.Networks.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Networks.Delete.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
+            Self.record("VercelContracts1.V1.Connect.Connectors.TriggerDestinations.Update.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Connect.Connectors.TriggerDestinations.Update.route)
+            }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Managed.Eject.Create.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Managed.Eject.Create.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Projects.Environments.Delete.route", expected: 4) {
+                Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Projects.Environments.Delete.route)
+            }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Projects.Get.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Projects.Get.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Projects.Update.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Projects.Update.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Projects.Delete.route", expected: 3) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Projects.Delete.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Get.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Delete.route) }
+            Self.record("VercelContracts1.V1.Connect.Connectors.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Connectors.Create.route) }
+            Self.record("VercelContracts1.V1.Connect.Token.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Token.Update.route) }
+            Self.record("VercelContracts1.V1.Connect.Authorize.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Connect.Authorize.Update.route) }
+            Self.record("VercelContracts1.V1.Networking.Privatelink.Endpoints.List.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Networking.Privatelink.Endpoints.List.route) }
+            Self.record("VercelContracts1.V1.Networking.Privatelink.Endpoints.Create.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Networking.Privatelink.Endpoints.Create.route) }
+            Self.record("VercelContracts1.V1.Networking.Privatelink.Endpoints.Get.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Networking.Privatelink.Endpoints.Get.route) }
+            Self.record("VercelContracts1.V1.Networking.Privatelink.Endpoints.Update.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Networking.Privatelink.Endpoints.Update.route) }
+            Self.record("VercelContracts1.V1.Networking.Privatelink.Endpoints.Delete.route", expected: 2) { Benchmark.consume(VercelContracts1.V1.Networking.Privatelink.Endpoints.Delete.route) }
+            Self.record("VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.List.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.List.route)
+            }
+            Self.record("VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Create.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Create.route)
+            }
+            Self.record("VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Get.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Get.route)
+            }
+            Self.record("VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Update.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Update.route)
+            }
+            Self.record("VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Delete.route", expected: 3) {
+                Benchmark.consume(VercelContracts1.V1.Networking.Networks.Privatelink.Endpoints.Delete.route)
+            }
         }
     }
 #endif

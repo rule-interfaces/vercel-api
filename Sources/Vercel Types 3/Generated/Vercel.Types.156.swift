@@ -1,0 +1,63 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+public import Vercel_Types_1
+
+extension Vercel {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Teams: Hashable, Sendable, JSON.Coded {
+        @Named("teamRoles")
+        public var teamRoles: [Vercel.Teams.TeamRoles]
+
+        public init(teamRoles: [Vercel.Teams.TeamRoles]) {
+            self.teamRoles = teamRoles
+        }
+    }
+}
+
+extension Vercel.Teams.TeamRoles {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "BILLING": .billing
+            case "CONTRIBUTOR": .contributor
+            case "DEVELOPER": .developer
+            case "MEMBER": .member
+            case "OWNER": .owner
+            case "SECURITY": .security
+            case "VIEWER": .viewer
+            case "VIEWER_FOR_PLUS": .viewerForPlus
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .billing: "BILLING"
+        case .contributor: "CONTRIBUTOR"
+        case .developer: "DEVELOPER"
+        case .member: "MEMBER"
+        case .owner: "OWNER"
+        case .security: "SECURITY"
+        case .viewer: "VIEWER"
+        case .viewerForPlus: "VIEWER_FOR_PLUS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Vercel.Teams {
+    public enum TeamRoles: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case billing
+        case contributor
+        case developer
+        case member
+        case owner
+        case security
+        case viewer
+        case viewerForPlus
+        case other(String)
+    }
+}

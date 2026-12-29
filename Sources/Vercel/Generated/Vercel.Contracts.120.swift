@@ -1,11 +1,11 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path.V2.Connect {
-    public struct Projects: Sendable {
+extension Vercel.Path.V1.Security {
+    public struct PageIntegrity: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V2.Connect {
-    public var projects: Vercel.Path.V2.Connect.Projects { .init(contract: contract) }
+extension Vercel.Path.V1.Security {
+    public var pageIntegrity: Vercel.Path.V1.Security.PageIntegrity { .init(contract: contract) }
 }

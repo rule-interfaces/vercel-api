@@ -1,24 +1,50 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Vercel_Types
+public import Vercel_Types_3
 
-extension VercelContracts5.V1.Drives {
+extension VercelContracts5.AiGateway.Budgets.Defaults {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Fs: Fs.Interface, Sendable {
+    public struct List: List.Interface, Sendable {
         public protocol Interface {
-            var capabilities: VercelContracts5.V1.Drives.Fs.Capabilities { get }
-            var stat: VercelContracts5.V1.Drives.Fs.Stat { get }
-            var list: VercelContracts5.V1.Drives.Fs.List { get }
-            var read: VercelContracts5.V1.Drives.Fs.Read { get }
-            var flush: VercelContracts5.V1.Drives.Fs.Flush { get }
-            var write: VercelContracts5.V1.Drives.Fs.Write { get }
-            var `import`: VercelContracts5.V1.Drives.Fs.Import { get }
-            var rm: VercelContracts5.V1.Drives.Fs.Rm { get }
-            var rename: VercelContracts5.V1.Drives.Fs.Rename { get }
-            var batch: VercelContracts5.V1.Drives.Fs.Batch { get }
-            var export: VercelContracts5.V1.Drives.Fs.Export { get }
+            func get(_ query: VercelContracts5.AiGateway.Budgets.Defaults.List.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.AiGatewayBudgetDefaultList
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs: HTTP.Interface {}
+extension VercelContracts5.AiGateway.Budgets.Defaults.List: HTTP.Interface {}
+
+extension VercelContracts5.AiGateway.Budgets.Defaults.List.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "ai-gateway/budgets/defaults/list"
+        HTTP.Query.form(VercelContracts5.AiGateway.Budgets.Defaults.List.Request.GetQuery.self)
+    }
+}
+
+extension VercelContracts5.AiGateway.Budgets.Defaults.List {
+    public enum Request {}
+}
+
+extension VercelContracts5.AiGateway.Budgets.Defaults.List.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}

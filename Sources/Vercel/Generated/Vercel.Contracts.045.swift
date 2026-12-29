@@ -1,21 +1,22 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Team.FeatureFlags {
-    public struct Settings: Sendable {
+extension Vercel.Path.V1.Registrar.Domains {
+    public struct Search: Sendable {
         package let contract: VercelContracts.API
-        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Team.FeatureFlags {
-    public var settings: Vercel.Path.V1.Team.FeatureFlags.Settings { .init(contract: contract, teamId: teamId) }
+extension Vercel.Path.V1.Registrar.Domains {
+    public var search: Vercel.Path.V1.Registrar.Domains.Search { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Team.FeatureFlags.Settings {
-    public func get(limit: Int64? = nil, cursor: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V1.Teams.FeatureFlags.Settings.Reply.Get {
-        try await self.contract.v1.teams.featureFlags.settings.get(teamId: self.teamId, VercelContracts6.V1.Teams.FeatureFlags.Settings.Request.GetQuery(limit: limit, cursor: cursor, slug: slug))
+extension Vercel.Path.V1.Registrar.Domains.Search {
+    public func create(
+        _ query: VercelContracts2.V1.Registrar.Domains.Search.Request.CreateQuery,
+        _ request: VercelContracts2.V1.Registrar.Domains.Search.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Domains.Search.Reply.Create {
+        try await self.contract.v1.registrar.domains.search.create(query, request)
     }
 }

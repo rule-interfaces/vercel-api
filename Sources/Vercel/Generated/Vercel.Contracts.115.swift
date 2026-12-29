@@ -1,21 +1,54 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_10
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_2
 
-extension Vercel.Path.V8.Deployment {
-    public struct File: Sendable {
+extension Vercel.Path.V1.Security.Firewall {
+    public struct Bypass: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
-        package let fileId: String
     }
 }
 
-extension Vercel.Path.V8.Deployment {
-    public func file(_ fileId: String) -> Vercel.Path.V8.Deployment.File { .init(contract: contract, id: id, fileId: fileId) }
+extension Vercel.Path.V1.Security.Firewall {
+    public var bypass: Vercel.Path.V1.Security.Firewall.Bypass { .init(contract: contract) }
 }
 
-extension Vercel.Path.V8.Deployment.File {
-    public func get(path: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v8.deployments.files.get(id: self.id, fileId: self.fileId, VercelContracts10.V8.Deployments.Files.Request.GetQuery(path: path, teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Security.Firewall.Bypass {
+    public func list(
+        projectId: String,
+        limit: Double? = nil,
+        sourceIp: String? = nil,
+        domain: String? = nil,
+        projectScope: Bool? = nil,
+        offset: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.Bypass.Reply.List {
+        try await self.contract.v1.security.firewall.bypass.list(
+            VercelContracts4.V1.Security.Firewall.Bypass.Request.ListQuery(
+                projectId: projectId,
+                limit: limit,
+                sourceIp: sourceIp,
+                domain: domain,
+                projectScope: projectScope,
+                offset: offset,
+                teamId: teamId,
+                slug: slug
+            )
+        )
+    }
+
+    public func create(
+        _ query: VercelContracts4.V1.Security.Firewall.Bypass.Request.CreateQuery,
+        _ request: VercelContracts4.V1.Security.Firewall.Bypass.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.Bypass.Reply.Create {
+        try await self.contract.v1.security.firewall.bypass.create(query, request)
+    }
+
+    public func delete(
+        _ query: VercelContracts4.V1.Security.Firewall.Bypass.Request.DeleteQuery,
+        _ request: VercelContracts4.V1.Security.Firewall.Bypass.Request.Delete
+    ) async throws(Vercel.Failure) -> Vercel.PutProjectDaemonInstancesReply {
+        try await self.contract.v1.security.firewall.bypass.delete(query, request)
     }
 }

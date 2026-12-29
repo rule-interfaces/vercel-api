@@ -1,21 +1,23 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Microfrontend {
-    public struct Config: Sendable {
+extension Vercel.Path.V1.Integrations {
+    public struct IntegrationStep: Sendable {
         package let contract: VercelContracts.API
-        package let deploymentId: String
+        package let integrationIdOrSlug: String
     }
 }
 
-extension Vercel.Path.V1.Microfrontend {
-    public var config: Vercel.Path.V1.Microfrontend.Config { .init(contract: contract, deploymentId: deploymentId) }
+extension Vercel.Path.V1.Integrations {
+    public func integration(_ integrationIdOrSlug: String) -> Vercel.Path.V1.Integrations.IntegrationStep { .init(contract: contract, integrationIdOrSlug: integrationIdOrSlug) }
 }
 
-extension Vercel.Path.V1.Microfrontend.Config {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts7.V1.Microfrontends.Config.Reply.Get {
-        try await self.contract.v1.microfrontends.config.get(deploymentId: self.deploymentId, VercelContracts7.V1.Microfrontends.Config.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Integrations.IntegrationStep {
+    public struct Products: Sendable {
+        package let contract: VercelContracts.API
+        package let integrationIdOrSlug: String
     }
+}
+
+extension Vercel.Path.V1.Integrations.IntegrationStep {
+    public var products: Vercel.Path.V1.Integrations.IntegrationStep.Products { .init(contract: contract, integrationIdOrSlug: integrationIdOrSlug) }
 }

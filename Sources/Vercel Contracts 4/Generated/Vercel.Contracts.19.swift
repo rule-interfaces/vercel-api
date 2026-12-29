@@ -10,268 +10,180 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_2
 
-extension VercelContracts4.V1.BulkRedirects {
+extension VercelContracts4.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Versions: Versions.Interface, Sendable {
+    public struct Organizations: Organizations.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: VercelContracts4.V1.BulkRedirects.Versions.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.BulkRedirects.Versions.Reply.List
-            func create(
-                _ query: VercelContracts4.V1.BulkRedirects.Versions.Request.CreateQuery,
-                _ request: VercelContracts4.V1.BulkRedirects.Versions.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts4.V1.BulkRedirects.Versions.Reply.Create
+            var teams: VercelContracts4.V1.Organizations.Teams { get }
+            var dsync: VercelContracts4.V1.Organizations.Dsync { get }
+            func list() async throws(Vercel.Failure) -> VercelContracts4.V1.Organizations.Reply.List
+            func create(_ query: VercelContracts4.V1.Organizations.Request.CreateQuery, _ request: VercelContracts4.V1.Organizations.Request.Create) async throws(Vercel.Failure) -> Vercel.Organization
+            func get(organizationId: String, _ query: VercelContracts4.V1.Organizations.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.Organization
+            func update(organizationId: String, _ request: VercelContracts4.V1.Organizations.Request.Update) async throws(Vercel.Failure) -> Vercel.Organization
         }
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions: HTTP.Interface {}
+extension VercelContracts4.V1.Organizations: HTTP.Interface {}
 
-extension VercelContracts4.V1.BulkRedirects.Versions.List: HTTP.Operation {
+extension VercelContracts4.V1.Organizations.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/bulk-redirects/versions"
-        HTTP.Query.form(VercelContracts4.V1.BulkRedirects.Versions.Request.ListQuery.self)
+        "v1/organizations"
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions.Create: HTTP.Operation {
+extension VercelContracts4.V1.Organizations.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/bulk-redirects/versions"
-        HTTP.Query.form(VercelContracts4.V1.BulkRedirects.Versions.Request.CreateQuery.self)
-        HTTP.Body.json(VercelContracts4.V1.BulkRedirects.Versions.Request.Create.self)
+        "v1/organizations"
+        HTTP.Query.form(VercelContracts4.V1.Organizations.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Organizations.Request.Create.self)
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions {
+extension VercelContracts4.V1.Organizations.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/organizations"
+        \.organizationId
+        HTTP.Query.form(VercelContracts4.V1.Organizations.Request.GetQuery.self)
+    }
+}
+
+extension VercelContracts4.V1.Organizations.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "v1/organizations"
+        \.organizationId
+        HTTP.Body.json(VercelContracts4.V1.Organizations.Request.Update.self)
+    }
+}
+
+extension VercelContracts4.V1.Organizations {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("projectId")
-        public var projectId: String
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(projectId: String, teamId: String? = nil, slug: String? = nil) {
-            self.projectId = projectId
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Request {
+extension VercelContracts4.V1.Organizations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("projectId")
-        public var projectId: String
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(projectId: String, teamId: String? = nil, slug: String? = nil) {
-            self.projectId = projectId
+        public init(teamId: String? = nil, slug: String? = nil) {
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions.Request {
+extension VercelContracts4.V1.Organizations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var action: VercelContracts4.V1.BulkRedirects.Versions.Request.Create.Action
+        public var slug: String
         public var name: String?
 
-        public init(id: String, action: VercelContracts4.V1.BulkRedirects.Versions.Request.Create.Action, name: String? = nil) {
-            self.id = id
-            self.action = action
+        public init(slug: String, name: String? = nil) {
+            self.slug = slug
             self.name = name
         }
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions {
+extension VercelContracts4.V1.Organizations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Organizations.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var avatar: String?
+        public var name: String?
+        public var slug: String?
+
+        public init(avatar: String? = nil, name: String? = nil, slug: String? = nil) {
+            self.avatar = avatar
+            self.name = name
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Organizations {
     public enum Reply {}
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply {
+extension VercelContracts4.V1.Organizations.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct List: Hashable, Sendable, JSON.Coded {
-        public var versions: [VercelContracts4.V1.BulkRedirects.Versions.Reply.List.Versions]
+        public var organizations: [VercelContracts4.V1.Organizations.Reply.List.Organizations]
 
-        public init(versions: [VercelContracts4.V1.BulkRedirects.Versions.Reply.List.Versions]) {
-            self.versions = versions
+        public init(organizations: [VercelContracts4.V1.Organizations.Reply.List.Organizations]) {
+            self.organizations = organizations
         }
     }
 }
 
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply {
+extension VercelContracts4.V1.Organizations.Reply.List {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var version: VercelContracts4.V1.BulkRedirects.Versions.Reply.Create.Version
-
-        public init(version: VercelContracts4.V1.BulkRedirects.Versions.Reply.Create.Version) {
-            self.version = version
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply.List.Versions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Creator: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var type: String
+    public struct Organizations: Hashable, Sendable, JSON.Coded {
+        @Named("createdAt")
+        public var createdAt: String
+        @Named("organizationId")
+        public var organizationId: String
+        public var slug: String
+        @Named("teamCount")
+        public var teamCount: Double
+        @Named("teamId")
+        public var teamId: String
+        @Named("updatedAt")
+        public var updatedAt: String
+        public var avatar: String?
         public var name: String?
-
-        public init(id: String, type: String, name: String? = nil) {
-            self.id = id
-            self.type = type
-            self.name = name
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Versions: Hashable, Sendable, JSON.Coded {
-        @Named("createdBy")
-        public var createdBy: String
-        public var id: String
-        public var key: String
-        @Named("lastModified")
-        public var lastModified: Double
-        public var alias: String?
-        public var creator: VercelContracts4.V1.BulkRedirects.Versions.Reply.List.Versions.Creator?
-        @Named("isLive")
-        public var isLive: Bool?
-        @Named("isStaging")
-        public var isStaging: Bool?
-        public var name: String?
-        @Named("redirectCount")
-        public var redirectCount: Double?
+        @Named("requiresAuthentication")
+        public var requiresAuthentication: Bool?
+        @Named("userRole")
+        public var userRole: String?
 
         public init(
-            createdBy: String,
-            id: String,
-            key: String,
-            lastModified: Double,
-            alias: String? = nil,
-            creator: VercelContracts4.V1.BulkRedirects.Versions.Reply.List.Versions.Creator? = nil,
-            isLive: Bool? = nil,
-            isStaging: Bool? = nil,
+            createdAt: String,
+            organizationId: String,
+            slug: String,
+            teamCount: Double,
+            teamId: String,
+            updatedAt: String,
+            avatar: String? = nil,
             name: String? = nil,
-            redirectCount: Double? = nil
+            requiresAuthentication: Bool? = nil,
+            userRole: String? = nil
         ) {
-            self.createdBy = createdBy
-            self.id = id
-            self.key = key
-            self.lastModified = lastModified
-            self.alias = alias
-            self.creator = creator
-            self.isLive = isLive
-            self.isStaging = isStaging
+            self.createdAt = createdAt
+            self.organizationId = organizationId
+            self.slug = slug
+            self.teamCount = teamCount
+            self.teamId = teamId
+            self.updatedAt = updatedAt
+            self.avatar = avatar
             self.name = name
-            self.redirectCount = redirectCount
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Request.Create.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "promote": .promote
-            case "restore": .restore
-            case "discard": .discard
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .promote: "promote"
-        case .restore: "restore"
-        case .discard: "discard"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Request.Create {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case promote
-        case restore
-        case discard
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply.Create.Version {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Creator: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var type: String
-        public var name: String?
-
-        public init(id: String, type: String, name: String? = nil) {
-            self.id = id
-            self.type = type
-            self.name = name
-        }
-    }
-}
-
-extension VercelContracts4.V1.BulkRedirects.Versions.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Version: Hashable, Sendable, JSON.Coded {
-        @Named("createdBy")
-        public var createdBy: String
-        public var id: String
-        public var key: String
-        @Named("lastModified")
-        public var lastModified: Double
-        public var alias: String?
-        public var creator: VercelContracts4.V1.BulkRedirects.Versions.Reply.Create.Version.Creator?
-        @Named("isLive")
-        public var isLive: Bool?
-        @Named("isStaging")
-        public var isStaging: Bool?
-        public var name: String?
-        @Named("redirectCount")
-        public var redirectCount: Double?
-
-        public init(
-            createdBy: String,
-            id: String,
-            key: String,
-            lastModified: Double,
-            alias: String? = nil,
-            creator: VercelContracts4.V1.BulkRedirects.Versions.Reply.Create.Version.Creator? = nil,
-            isLive: Bool? = nil,
-            isStaging: Bool? = nil,
-            name: String? = nil,
-            redirectCount: Double? = nil
-        ) {
-            self.createdBy = createdBy
-            self.id = id
-            self.key = key
-            self.lastModified = lastModified
-            self.alias = alias
-            self.creator = creator
-            self.isLive = isLive
-            self.isStaging = isStaging
-            self.name = name
-            self.redirectCount = redirectCount
+            self.requiresAuthentication = requiresAuthentication
+            self.userRole = userRole
         }
     }
 }

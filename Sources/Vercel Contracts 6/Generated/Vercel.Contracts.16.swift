@@ -1,5 +1,8 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -7,66 +10,243 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
+public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension VercelContracts6.V1.Teams.Members.Teams {
+extension VercelContracts6.V5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Join: Join.Interface, Sendable {
+    public struct Domains: Domains.Interface, Sendable {
         public protocol Interface {
-            func create(
-                teamId: String,
-                _ request: VercelContracts6.V1.Teams.Members.Teams.Join.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.Teams.Members.Teams.Join.Reply.Create
+            var records: VercelContracts6.V5.Domains.Records { get }
+            func get(domain: String, _ query: VercelContracts6.V5.Domains.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts6.V5.Domains.Reply.Get
+            func list(_ query: VercelContracts6.V5.Domains.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts6.V5.Domains.Reply.List
         }
     }
 }
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join: HTTP.Interface {}
+extension VercelContracts6.V5.Domains: HTTP.Interface {}
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join.Create: HTTP.Operation {
+extension VercelContracts6.V5.Domains.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/teams"
-        \.teamId
-        "members/teams/join"
-        HTTP.Body.json(VercelContracts6.V1.Teams.Members.Teams.Join.Request.Create.self)
+        .get
+        "v5/domains"
+        \.domain
+        HTTP.Query.form(VercelContracts6.V5.Domains.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join {
+extension VercelContracts6.V5.Domains.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v5/domains"
+        HTTP.Query.form(VercelContracts6.V5.Domains.Request.ListQuery.self)
+    }
+}
+
+extension VercelContracts6.V5.Domains {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("inviteCode")
-        public var inviteCode: String?
+extension VercelContracts6.V5.Domains.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(inviteCode: String? = nil) {
-            self.inviteCode = inviteCode
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join {
+extension VercelContracts6.V5.Domains.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Double?
+        public var since: Double?
+        public var until: Double?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(limit: Double? = nil, since: Double? = nil, until: Double? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.limit = limit
+            self.since = since
+            self.until = until
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts6.V5.Domains {
     public enum Reply {}
 }
 
-extension VercelContracts6.V1.Teams.Members.Teams.Join.Reply {
+extension VercelContracts6.V5.Domains.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var from: String
-        public var name: String
-        public var slug: String
-        @Named("teamId")
-        public var teamId: String
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var domain: VercelContracts6.V5.Domains.Reply.Get.Domain
 
-        public init(from: String, name: String, slug: String, teamId: String) {
-            self.from = from
+        public init(domain: VercelContracts6.V5.Domains.Reply.Get.Domain) {
+            self.domain = domain
+        }
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var domains: [Vercel.Domain]
+        public var pagination: Vercel.Pagination
+
+        public init(domains: [Vercel.Domain], pagination: Vercel.Pagination) {
+            self.domains = domains
+            self.pagination = pagination
+        }
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply.Get.Domain.EchMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "disabled": .disabled
+            case "enabled": .enabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply.Get.Domain.ServiceType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "external": .external
+            case "na": .na
+            case "zeit.world": .zeitWorld
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .external: "external"
+        case .na: "na"
+        case .zeitWorld: "zeit.world"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply.Get.Domain {
+    public enum EchMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case disabled
+        case enabled
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply.Get.Domain {
+    public enum ServiceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case external
+        case na
+        case zeitWorld
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V5.Domains.Reply.Get {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Domain: Hashable, Sendable, JSON.Coded {
+        @Named("createdAt")
+        public var createdAt: Double
+        public var creator: Vercel.Creator2
+        @Named("echMode")
+        public var echMode: VercelContracts6.V5.Domains.Reply.Get.Domain.EchMode
+        public var id: String
+        @Named("intendedNameservers")
+        public var intendedNameservers: [String]
+        public var name: String
+        public var nameservers: [String]
+        @Named("serviceType")
+        public var serviceType: VercelContracts6.V5.Domains.Reply.Get.Domain.ServiceType
+        public var suffix: Bool
+        @Named("userId")
+        public var userId: String
+        public var verified: Bool
+        @Named("boughtAt")
+        public var boughtAt: Double?
+        @Named("customNameservers")
+        public var customNameservers: [String]?
+        @Named("expiresAt")
+        public var expiresAt: Double?
+        public var renew: Bool?
+        @Named("teamId")
+        public var teamId: String?
+        @Named("transferredAt")
+        public var transferredAt: Double?
+        @Named("transferStartedAt")
+        public var transferStartedAt: Double?
+
+        public init(
+            createdAt: Double,
+            creator: Vercel.Creator2,
+            echMode: VercelContracts6.V5.Domains.Reply.Get.Domain.EchMode,
+            id: String,
+            intendedNameservers: [String],
+            name: String,
+            nameservers: [String],
+            serviceType: VercelContracts6.V5.Domains.Reply.Get.Domain.ServiceType,
+            suffix: Bool,
+            userId: String,
+            verified: Bool,
+            boughtAt: Double? = nil,
+            customNameservers: [String]? = nil,
+            expiresAt: Double? = nil,
+            renew: Bool? = nil,
+            teamId: String? = nil,
+            transferredAt: Double? = nil,
+            transferStartedAt: Double? = nil
+        ) {
+            self.createdAt = createdAt
+            self.creator = creator
+            self.echMode = echMode
+            self.id = id
+            self.intendedNameservers = intendedNameservers
             self.name = name
-            self.slug = slug
+            self.nameservers = nameservers
+            self.serviceType = serviceType
+            self.suffix = suffix
+            self.userId = userId
+            self.verified = verified
+            self.boughtAt = boughtAt
+            self.customNameservers = customNameservers
+            self.expiresAt = expiresAt
+            self.renew = renew
             self.teamId = teamId
+            self.transferredAt = transferredAt
+            self.transferStartedAt = transferStartedAt
         }
     }
 }

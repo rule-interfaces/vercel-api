@@ -1,108 +1,217 @@
-public import Coder
 import Coder_Macros
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension VercelContracts4.V1.Observability.Metrics {
+extension VercelContracts4.V1.Kms.Issuers {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attributes: Attributes.Interface, Sendable {
+    public struct Keys: Keys.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: VercelContracts4.V1.Observability.Metrics.Attributes.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.Observability.Metrics.Attributes.Reply.List
+            func create(
+                issuerId: String,
+                _ query: VercelContracts4.V1.Kms.Issuers.Keys.Request.CreateQuery,
+                _ request: VercelContracts4.V1.Kms.Issuers.Keys.Request.Create
+            ) async throws(Vercel.Failure) -> Vercel.SigningKeys
+            func activate(
+                issuerId: String,
+                keyId: String,
+                _ query: VercelContracts4.V1.Kms.Issuers.Keys.Request.ActivateQuery,
+                _ request: VercelContracts4.V1.Kms.Issuers.Keys.Request.Activate
+            ) async throws(Vercel.Failure) -> Vercel.SigningKeys
+            func revoke(issuerId: String, keyId: String, _ query: VercelContracts4.V1.Kms.Issuers.Keys.Request.RevokeQuery) async throws(Vercel.Failure) -> Vercel.Issuers
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes: HTTP.Interface {}
+extension VercelContracts4.V1.Kms.Issuers.Keys: HTTP.Interface {}
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes.List: HTTP.Operation {
+extension VercelContracts4.V1.Kms.Issuers.Keys.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/observability/metrics/attributes"
-        HTTP.Query.form(VercelContracts4.V1.Observability.Metrics.Attributes.Request.ListQuery.self)
+        .post
+        "v1/kms/issuers"
+        \.issuerId
+        "keys"
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Keys.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.self)
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes {
+extension VercelContracts4.V1.Kms.Issuers.Keys.Activate: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/kms/issuers"
+        \.issuerId
+        "keys"
+        \.keyId
+        "activate"
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Keys.Request.ActivateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Kms.Issuers.Keys.Request.Activate.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Revoke: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/kms/issuers"
+        \.issuerId
+        "keys"
+        \.keyId
+        "revoke"
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Keys.Request.RevokeQuery.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes.Request {
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
-        public var teamId: String
-        public var metric: String
-        @Named("projectId")
-        public var projectId: [String]?
-        public var search: String?
-        @Named("activeSince")
-        public var activeSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var limit: Int64?
-        public var cursor: String?
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var activation: VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.Activation?
+        @Named("revokePreviousAfterHours")
+        public var revokePreviousAfterHours: Double?
+        @Named("revokePreviousAt")
+        public var revokePreviousAt: VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.RevokePreviousAt?
+        @Named("importKey")
+        public var importKey: String?
+        @Named("importKeyId")
+        public var importKeyId: String?
 
         public init(
-            teamId: String,
-            metric: String,
-            projectId: [String]? = nil,
-            search: String? = nil,
-            activeSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            limit: Int64? = nil,
-            cursor: String? = nil
+            activation: VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.Activation? = nil,
+            revokePreviousAfterHours: Double? = nil,
+            revokePreviousAt: VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.RevokePreviousAt? = nil,
+            importKey: String? = nil,
+            importKeyId: String? = nil
         ) {
+            self.activation = activation
+            self.revokePreviousAfterHours = revokePreviousAfterHours
+            self.revokePreviousAt = revokePreviousAt
+            self.importKey = importKey
+            self.importKeyId = importKeyId
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ActivateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
             self.teamId = teamId
-            self.metric = metric
-            self.projectId = projectId
-            self.search = search
-            self.activeSince = activeSince
-            self.limit = limit
-            self.cursor = cursor
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes {
-    public enum Reply {}
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Attributes.Reply {
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public var attributes: [String]
-        public var pagination: VercelContracts4.V1.Observability.Metrics.Attributes.Reply.List.Pagination
+    public struct Activate: Hashable, Sendable, JSON.Coded {
+        @Named("revokePreviousAfterHours")
+        public var revokePreviousAfterHours: Double?
 
-        public init(metric: String, attributes: [String], pagination: VercelContracts4.V1.Observability.Metrics.Attributes.Reply.List.Pagination) {
-            self.metric = metric
-            self.attributes = attributes
-            self.pagination = pagination
+        public init(revokePreviousAfterHours: Double? = nil) {
+            self.revokePreviousAfterHours = revokePreviousAfterHours
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Attributes.Reply.List {
-    @Coded(keys: .snake)
-    public struct Pagination: Hashable, Sendable, JSON.Coded {
-        @Named("hasMore")
-        public var hasMore: Bool
-        @Named("nextCursor")
-        public var nextCursor: String?
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RevokeQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(hasMore: Bool, nextCursor: String? = nil) {
-            self.hasMore = hasMore
-            self.nextCursor = nextCursor
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
         }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.Activation {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "automatic": .automatic
+            case "manual": .manual
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .automatic: "automatic"
+        case .manual: "manual"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request.Create.RevokePreviousAt {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request.Create {
+    public enum Activation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case automatic
+        case manual
+        case other(String)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Keys.Request.Create {
+    public enum RevokePreviousAt: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
     }
 }

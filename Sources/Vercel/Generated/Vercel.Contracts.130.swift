@@ -1,22 +1,23 @@
-public import JSON
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V2.Observability {
-    public struct Query: Sendable {
+extension Vercel.Path.V1.Security.PageIntegrity.Resources {
+    public struct Approve: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V2.Observability {
-    public var query: Vercel.Path.V2.Observability.Query { .init(contract: contract) }
+extension Vercel.Path.V1.Security.PageIntegrity.Resources {
+    public var approve: Vercel.Path.V1.Security.PageIntegrity.Resources.Approve { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Observability.Query {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func create(_ query: VercelContracts9.V2.Observability.Query.Request.CreateQuery, _ request: VercelContracts9.V2.Observability.Query.Request.Create) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.observability.query.create(query, request)
+extension Vercel.Path.V1.Security.PageIntegrity.Resources.Approve {
+    public func create(
+        _ query: VercelContracts4.V1.Security.PageIntegrity.Resources.Approve.Request.CreateQuery,
+        _ request: VercelContracts4.V1.Security.PageIntegrity.Resources.Approve.Request.CreateBody
+    ) async throws(Vercel.Failure) -> Vercel.ApprovePageIntegrityItemReply {
+        try await self.contract.v1.security.pageIntegrity.resources.approve.create(query, request)
     }
 }

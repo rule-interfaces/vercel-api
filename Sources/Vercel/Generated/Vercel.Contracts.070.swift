@@ -1,22 +1,22 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation {
-    public struct MemberStep: Sendable {
+extension Vercel.Path.V1.EdgeCache {
+    public struct InvalidateBySrcImages: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let memberId: String
     }
 }
 
-extension Vercel.Path.V1.Installation {
-    public func member(_ memberId: String) -> Vercel.Path.V1.Installation.MemberStep { .init(contract: contract, integrationConfigurationId: integrationConfigurationId, memberId: memberId) }
+extension Vercel.Path.V1.EdgeCache {
+    public var invalidateBySrcImages: Vercel.Path.V1.EdgeCache.InvalidateBySrcImages { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Installation.MemberStep {
-    public func get() async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Member.Reply.Get {
-        try await self.contract.v1.installations.member.get(integrationConfigurationId: self.integrationConfigurationId, memberId: self.memberId)
+extension Vercel.Path.V1.EdgeCache.InvalidateBySrcImages {
+    public func create(
+        _ query: VercelContracts3.V1.EdgeCache.InvalidateBySrcImages.Request.CreateQuery,
+        _ request: VercelContracts3.V1.EdgeCache.InvalidateBySrcImages.Request.Create
+    ) async throws(Vercel.Failure) {
+        try await self.contract.v1.edgeCache.invalidateBySrcImages.create(query, request)
     }
 }

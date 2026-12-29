@@ -11,239 +11,149 @@ public import JSON
 public import JSON_Macros
 public import Vercel_Types
 
-extension VercelContracts4.V1.Deployments {
+extension VercelContracts4.V1.Security.Firewall {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FeatureFlags: FeatureFlags.Interface, Sendable {
+    public struct AttackStatus: AttackStatus.Interface, Sendable {
         public protocol Interface {
-            func list(
-                deploymentId: String,
-                _ query: VercelContracts4.V1.Deployments.FeatureFlags.Request.ListQuery
-            ) async throws(Vercel.Failure) -> VercelContracts4.V1.Deployments.FeatureFlags.Reply.List
+            func get(_ query: VercelContracts4.V1.Security.Firewall.AttackStatus.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags: HTTP.Interface {}
+extension VercelContracts4.V1.Security.Firewall.AttackStatus: HTTP.Interface {}
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.List: HTTP.Operation {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/deployments"
-        \.deploymentId
-        "feature-flags"
-        HTTP.Query.form(VercelContracts4.V1.Deployments.FeatureFlags.Request.ListQuery.self)
+        "v1/security/firewall/attack-status"
+        HTTP.Query.form(VercelContracts4.V1.Security.Firewall.AttackStatus.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Request {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("projectId")
+        public var projectId: String
+        public var since: Double?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(projectId: String, since: Double? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.projectId = projectId
+            self.since = since
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus {
     public enum Reply {}
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply {
-    @Coded(keys: .snake)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var flags: [VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags]
-        public var status: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Status?
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var anomalies: [VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies]
 
-        public init(flags: [VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags], status: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Status? = nil) {
-            self.flags = flags
-            self.status = status
+        public init(anomalies: [VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies]) {
+            self.anomalies = anomalies
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.DefaultValue {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options.Value {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options {
-    public enum Value: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        indirect case list([JSON])
-        indirect case object(JSON)
-        indirect case flag(Bool)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Vercel.has(json, ["provider"]) { return .object(try VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin.Object.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin.Object.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public var provider: String
+    public struct AnomalyAlerts: Hashable, Sendable, JSON.Coded {
+        public var atMinute: String
+        public var avgRequests: Double
+        public var stddevRequests: Double
+        public var totalRequestsMinute: Double
+        public var zscore: Double
 
-        public init(provider: String) {
-            self.provider = provider
+        public init(atMinute: String, avgRequests: Double, stddevRequests: Double, totalRequestsMinute: Double, zscore: Double) {
+            self.atMinute = atMinute
+            self.avgRequests = avgRequests
+            self.stddevRequests = stddevRequests
+            self.totalRequestsMinute = totalRequestsMinute
+            self.zscore = zscore
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags {
-    public enum DefaultValue: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        indirect case list([JSON])
-        indirect case object(JSON)
-        indirect case flag(Bool)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Options: Hashable, Sendable, JSON.Coded {
-        public var label: String?
-        public var value: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options.Value?
+    public struct DdosAlerts: Hashable, Sendable, JSON.Coded {
+        @Named("atMinute")
+        public var atMinute: String
+        @Named("totalReqs")
+        public var totalReqs: Double
 
-        public init(label: String? = nil, value: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options.Value? = nil) {
-            self.label = label
-            self.value = value
+        public init(atMinute: String, totalReqs: Double) {
+            self.atMinute = atMinute
+            self.totalReqs = totalReqs
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags {
-    public enum Origin: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case object(VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin.Object)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Flags: Hashable, Sendable, JSON.Coded {
-        public var slug: String
-        @Named("defaultValue")
-        public var defaultValue: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.DefaultValue?
-        public var description: String?
-        public var options: [VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options]?
-        public var origin: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin?
-        @Named("projectMismatch")
-        public var projectMismatch: Bool?
+    public struct AffectedHostMap: Hashable, Sendable, JSON.Coded {
+        @Named("anomalyAlerts")
+        public var anomalyAlerts: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap.AnomalyAlerts]?
+        @Named("ddosAlerts")
+        public var ddosAlerts: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap.DdosAlerts]?
 
         public init(
-            slug: String,
-            defaultValue: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.DefaultValue? = nil,
-            description: String? = nil,
-            options: [VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Options]? = nil,
-            origin: VercelContracts4.V1.Deployments.FeatureFlags.Reply.List.Flags.Origin? = nil,
-            projectMismatch: Bool? = nil
+            anomalyAlerts: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap.AnomalyAlerts]? = nil,
+            ddosAlerts: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap.DdosAlerts]? = nil
         ) {
-            self.slug = slug
-            self.defaultValue = defaultValue
-            self.description = description
-            self.options = options
-            self.origin = origin
-            self.projectMismatch = projectMismatch
+            self.anomalyAlerts = anomalyAlerts
+            self.ddosAlerts = ddosAlerts
         }
     }
 }
 
-extension VercelContracts4.V1.Deployments.FeatureFlags.Reply.List {
+extension VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Status: Hashable, Sendable, JSON.Coded {
-        @Named("createdAt")
-        public var createdAt: Double
-        @Named("deploymentId")
-        public var deploymentId: String
-        @Named("flagCount")
-        public var flagCount: Double
+    public struct Anomalies: Hashable, Sendable, JSON.Coded {
+        @Named("affectedHostMap")
+        public var affectedHostMap: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap]
+        @Named("atMinute")
+        public var atMinute: Double
+        @Named("ownerId")
+        public var ownerId: String
         @Named("projectId")
         public var projectId: String
-        @Named("responseStatus")
-        public var responseStatus: Double
+        @Named("startTime")
+        public var startTime: Double
+        @Named("endTime")
+        public var endTime: Double?
+        public var state: String?
 
-        public init(createdAt: Double, deploymentId: String, flagCount: Double, projectId: String, responseStatus: Double) {
-            self.createdAt = createdAt
-            self.deploymentId = deploymentId
-            self.flagCount = flagCount
+        public init(
+            affectedHostMap: [String: VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get.Anomalies.AffectedHostMap],
+            atMinute: Double,
+            ownerId: String,
+            projectId: String,
+            startTime: Double,
+            endTime: Double? = nil,
+            state: String? = nil
+        ) {
+            self.affectedHostMap = affectedHostMap
+            self.atMinute = atMinute
+            self.ownerId = ownerId
             self.projectId = projectId
-            self.responseStatus = responseStatus
+            self.startTime = startTime
+            self.endTime = endTime
+            self.state = state
         }
     }
 }

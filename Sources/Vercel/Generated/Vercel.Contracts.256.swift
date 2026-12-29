@@ -1,20 +1,21 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_12
+import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.Storage {
-    public struct Store: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Flush: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
+        package let name: String
     }
 }
 
-extension Vercel.Path.Storage {
-    public func store(_ id: String) -> Vercel.Path.Storage.Store { .init(contract: contract, id: id) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var flush: Vercel.Path.V1.Drive.Fs.Flush { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.Storage.Store {
-    public func get(skipMetadata: Bool? = nil, includeGuides: Bool? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts12.Storage.Stores.Reply.Get {
-        try await self.contract.storage.stores.get(id: self.id, VercelContracts12.Storage.Stores.Request.GetQuery(skipMetadata: skipMetadata, includeGuides: includeGuides, teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Drive.Fs.Flush {
+    public func create(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.FlushDriveFsReply {
+        try await self.contract.v1.drives.fs.flush.create(name: self.name, VercelContracts3.V1.Drives.Fs.Flush.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug))
     }
 }

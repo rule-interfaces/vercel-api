@@ -1,23 +1,25 @@
-public import Byte
-public import JSON
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_5
+import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Write: Sendable {
+extension Vercel.Path.V1.Connect {
+    public struct Connector: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let connector: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var write: Vercel.Path.V1.Drive.Fs.Write { .init(contract: contract, name: name) }
+extension Vercel.Path.V1.Connect {
+    public func connector(_ connector: String) -> Vercel.Path.V1.Connect.Connector { .init(contract: contract, connector: connector) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Write {
-    public func create(_ query: VercelContracts5.V1.Drives.Fs.Write.Request.CreateQuery, _ request: [Byte]) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.drives.fs.write.create(name: self.name, query, request)
+extension Vercel.Path.V1.Connect.Connector {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ConnectConnector {
+        try await self.contract.v1.connect.connectors.get(connector: self.connector, VercelContracts1.V1.Connect.Connectors.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.connect.connectors.delete(connector: self.connector, VercelContracts1.V1.Connect.Connectors.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

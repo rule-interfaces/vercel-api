@@ -1,11 +1,12 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path {
-    public struct V5: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct Domains: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path {
-    public var v5: Vercel.Path.V5 { .init(contract: contract) }
+extension Vercel.Path.V1.Project {
+    public var domains: Vercel.Path.V1.Project.Domains { .init(contract: contract, idOrName: idOrName) }
 }

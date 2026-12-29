@@ -1,11 +1,23 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path.V6 {
-    public struct Domains: Sendable {
+extension Vercel.Path.V1.Project.FeatureFlags.Overrides {
+    public struct Sign: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V6 {
-    public var domains: Vercel.Path.V6.Domains { .init(contract: contract) }
+extension Vercel.Path.V1.Project.FeatureFlags.Overrides {
+    public var sign: Vercel.Path.V1.Project.FeatureFlags.Overrides.Sign { .init(contract: contract, idOrName: idOrName) }
+}
+
+extension Vercel.Path.V1.Project.FeatureFlags.Overrides.Sign {
+    public func create(
+        _ query: VercelContracts2.V1.Projects.FeatureFlags.Overrides.Sign.Request.CreateQuery,
+        _ request: VercelContracts2.V1.Projects.FeatureFlags.Overrides.Sign.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.FeatureFlags.Overrides.Sign.Reply.Create {
+        try await self.contract.v1.projects.featureFlags.overrides.sign.create(idOrName: self.idOrName, query, request)
+    }
 }

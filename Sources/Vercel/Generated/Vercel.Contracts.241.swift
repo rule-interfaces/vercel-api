@@ -1,11 +1,27 @@
-public import Vercel_Calls_1
+public import HTTP
+public import HTTP_Router_Stream
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path {
-    public struct V11: Sendable {
+extension Vercel.Path.V1.Project.Deployment {
+    public struct RuntimeLogs: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path {
-    public var v11: Vercel.Path.V11 { .init(contract: contract) }
+extension Vercel.Path.V1.Project.Deployment {
+    public var runtimeLogs: Vercel.Path.V1.Project.Deployment.RuntimeLogs { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
+}
+
+extension Vercel.Path.V1.Project.Deployment.RuntimeLogs {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Reply.Get, Vercel.Failure> {
+        try await self.contract.v1.projects.deployments.runtimeLogs.get(
+            idOrName: self.idOrName,
+            deploymentId: self.deploymentId,
+            VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Request.GetQuery(teamId: teamId, slug: slug)
+        )
+    }
 }

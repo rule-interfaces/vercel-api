@@ -10,135 +10,172 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
-public import Vercel_Types_2
 
-extension VercelContracts4.V1.Domains {
+extension VercelContracts4.V1.Security.PageIntegrity {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProjectDomains: ProjectDomains.Interface, Sendable {
+    public struct Resources: Resources.Interface, Sendable {
         public protocol Interface {
-            func list(domain: String, _ query: VercelContracts4.V1.Domains.ProjectDomains.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.Domains.ProjectDomains.Reply.List
+            var connectSrc: VercelContracts4.V1.Security.PageIntegrity.Resources.ConnectSrc { get }
+            var scriptSrc: VercelContracts4.V1.Security.PageIntegrity.Resources.ScriptSrc { get }
+            var approve: VercelContracts4.V1.Security.PageIntegrity.Resources.Approve { get }
+            var reject: VercelContracts4.V1.Security.PageIntegrity.Resources.Reject { get }
+            var delete: VercelContracts4.V1.Security.PageIntegrity.Resources.Delete { get }
+            func list(_ query: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List
         }
     }
 }
 
-extension VercelContracts4.V1.Domains.ProjectDomains: HTTP.Interface {}
+extension VercelContracts4.V1.Security.PageIntegrity.Resources: HTTP.Interface {}
 
-extension VercelContracts4.V1.Domains.ProjectDomains.List: HTTP.Operation {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/domains"
-        \.domain
-        "project-domains"
-        HTTP.Query.form(VercelContracts4.V1.Domains.ProjectDomains.Request.ListQuery.self)
+        "v1/security/page-integrity/resources"
+        HTTP.Query.form(VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts4.V1.Domains.ProjectDomains {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.Domains.ProjectDomains.Request {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Double?
-        public var since: Double?
-        public var until: Double?
+        @Named("projectId")
+        public var projectId: String
+        public var kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Kind?
+        public var status: String?
+        public var environment: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Environment?
+        @Named("approvalScope")
+        public var approvalScope: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.ApprovalScope?
+        public var q: String?
+        @Named("approvalRuleKey")
+        public var approvalRuleKey: String?
+        public var limit: Int64?
+        public var cursor: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(limit: Double? = nil, since: Double? = nil, until: Double? = nil, teamId: String? = nil, slug: String? = nil) {
+        public init(
+            projectId: String,
+            kind: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Kind? = nil,
+            status: String? = nil,
+            environment: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Environment? = nil,
+            approvalScope: VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.ApprovalScope? = nil,
+            q: String? = nil,
+            approvalRuleKey: String? = nil,
+            limit: Int64? = nil,
+            cursor: String? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
+        ) {
+            self.projectId = projectId
+            self.kind = kind
+            self.status = status
+            self.environment = environment
+            self.approvalScope = approvalScope
+            self.q = q
+            self.approvalRuleKey = approvalRuleKey
             self.limit = limit
-            self.since = since
-            self.until = until
+            self.cursor = cursor
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.Domains.ProjectDomains {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources {
     public enum Reply {}
 }
 
-extension VercelContracts4.V1.Domains.ProjectDomains.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var pagination: Vercel.Pagination
-        @Named("projectDomains")
-        public var projectDomains: [VercelContracts4.V1.Domains.ProjectDomains.Reply.List.ProjectDomains]
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Reply {
+    public enum List: Hashable, Sendable, JSON.Coded {
+        indirect case list([Vercel.ListPageIntegrityItemsReply])
+        indirect case object(VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object)
+        case other(JSON)
+    }
+}
 
-        public init(pagination: Vercel.Pagination, projectDomains: [VercelContracts4.V1.Domains.ProjectDomains.Reply.List.ProjectDomains]) {
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Kind {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.Environment {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery.ApprovalScope {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery {
+    public enum Kind: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case script
+        case header
+        case connectSrc
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery {
+    public enum Environment: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case production
+        case preview
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Request.ListQuery {
+    public enum ApprovalScope: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case all
+        case preview
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object {
+    @Coded(keys: .snake)
+    public struct Pagination: Hashable, Sendable, JSON.Coded {
+        public var count: Double
+        public var total: Double
+        public var next: String?
+
+        public init(count: Double, total: Double, next: String? = nil) {
+            self.count = count
+            self.total = total
+            self.next = next
+        }
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Vercel.has(json, ["items", "pagination"]) { return .object(try VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(Vercel.ListPageIntegrityItemsReply.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(Vercel.ListPageIntegrityItemsReply.coder).json(value)
+                case .object(let value): try VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Object: Hashable, Sendable, JSON.Coded {
+        public var items: [Vercel.ListPageIntegrityItemsReply]
+        public var pagination: VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object.Pagination
+
+        public init(items: [Vercel.ListPageIntegrityItemsReply], pagination: VercelContracts4.V1.Security.PageIntegrity.Resources.Reply.List.Object.Pagination) {
+            self.items = items
             self.pagination = pagination
-            self.projectDomains = projectDomains
-        }
-    }
-}
-
-extension VercelContracts4.V1.Domains.ProjectDomains.Reply.List.ProjectDomains {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Verification: Hashable, Sendable, JSON.Coded {
-        public var domain: String
-        public var reason: String
-        public var type: String
-        public var value: String
-
-        public init(domain: String, reason: String, type: String, value: String) {
-            self.domain = domain
-            self.reason = reason
-            self.type = type
-            self.value = value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Domains.ProjectDomains.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectDomains: Hashable, Sendable, JSON.Coded {
-        @Named("apexName")
-        public var apexName: String
-        public var name: String
-        @Named("projectId")
-        public var projectId: String
-        public var verified: Bool
-        @Named("createdAt")
-        public var createdAt: Double?
-        @Named("customEnvironmentId")
-        public var customEnvironmentId: String?
-        @Named("gitBranch")
-        public var gitBranch: String?
-        public var redirect: String?
-        @Named("redirectStatusCode")
-        public var redirectStatusCode: Double?
-        @Named("updatedAt")
-        public var updatedAt: Double?
-        public var verification: [VercelContracts4.V1.Domains.ProjectDomains.Reply.List.ProjectDomains.Verification]?
-
-        public init(
-            apexName: String,
-            name: String,
-            projectId: String,
-            verified: Bool,
-            createdAt: Double? = nil,
-            customEnvironmentId: String? = nil,
-            gitBranch: String? = nil,
-            redirect: String? = nil,
-            redirectStatusCode: Double? = nil,
-            updatedAt: Double? = nil,
-            verification: [VercelContracts4.V1.Domains.ProjectDomains.Reply.List.ProjectDomains.Verification]? = nil
-        ) {
-            self.apexName = apexName
-            self.name = name
-            self.projectId = projectId
-            self.verified = verified
-            self.createdAt = createdAt
-            self.customEnvironmentId = customEnvironmentId
-            self.gitBranch = gitBranch
-            self.redirect = redirect
-            self.redirectStatusCode = redirectStatusCode
-            self.updatedAt = updatedAt
-            self.verification = verification
         }
     }
 }

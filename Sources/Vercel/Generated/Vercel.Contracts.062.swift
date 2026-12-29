@@ -1,24 +1,21 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Installation.Credentials {
-    public struct Revoke: Sendable {
+extension Vercel.Path.V1.Registrar.Tld {
+    public struct Price: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
+        package let tld: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Credentials {
-    public var revoke: Vercel.Path.V1.Installation.Credentials.Revoke { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1.Registrar.Tld {
+    public var price: Vercel.Path.V1.Registrar.Tld.Price { .init(contract: contract, tld: tld) }
 }
 
-extension Vercel.Path.V1.Installation.Credentials.Revoke {
-    public func create(token: String, clientSecret: String, clientId: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Credentials.Revoke.Reply.Create {
-        try await self.contract.v1.installations.credentials.revoke.create(
-            integrationConfigurationId: self.integrationConfigurationId,
-            VercelContracts6.V1.Installations.Credentials.Revoke.Request.Create(token: token, clientSecret: clientSecret, clientId: clientId)
-        )
+extension Vercel.Path.V1.Registrar.Tld.Price {
+    public func get(years: String? = nil, teamId: String? = nil) async throws(Vercel.Failure) -> Vercel.GetTldPriceReply {
+        try await self.contract.v1.registrar.tlds.price.get(tld: self.tld, VercelContracts2.V1.Registrar.Tlds.Price.Request.GetQuery(years: years, teamId: teamId))
     }
 }

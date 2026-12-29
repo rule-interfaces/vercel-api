@@ -1,23 +1,24 @@
-public import Vercel_Calls_1
 public import Vercel_Contracts_1
-import Vercel_Contracts_19
-import Vercel_Contracts_20
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Project {
-    public struct Member: Sendable {
+extension Vercel.Path.V1 {
+    public struct Perimeters: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let uid: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public func member(_ uid: String) -> Vercel.Path.V1.Project.Member { .init(contract: contract, idOrName: idOrName, uid: uid) }
+extension Vercel.Path.V1 {
+    public var perimeters: Vercel.Path.V1.Perimeters { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.Member {
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Members.Reply.Delete {
-        try await self.contract.v1.projects.members.delete(idOrName: self.idOrName, uid: self.uid, VercelContracts1.V1.Projects.Members.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Perimeters {
+    public func list(limit: Int64? = nil, next: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Perimeters.Reply.List {
+        try await self.contract.v1.perimeters.list(VercelContracts1.V1.Perimeters.Request.ListQuery(limit: limit, next: next, teamId: teamId, slug: slug))
+    }
+
+    public func create(_ query: VercelContracts1.V1.Perimeters.Request.CreateQuery, _ request: VercelContracts1.V1.Perimeters.Request.Create) async throws(Vercel.Failure) -> Vercel.Perimeter {
+        try await self.contract.v1.perimeters.create(query, request)
     }
 }

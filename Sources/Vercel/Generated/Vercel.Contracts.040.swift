@@ -1,21 +1,29 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
 extension Vercel.Path.V1 {
-    public struct EnvStep: Sendable {
+    public struct Projects: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
     }
 }
 
 extension Vercel.Path.V1 {
-    public func env(_ id: String) -> Vercel.Path.V1.EnvStep { .init(contract: contract, id: id) }
+    public var projects: Vercel.Path.V1.Projects { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.EnvStep {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V1.Env.Reply.Get {
-        try await self.contract.v1.env.get(id: self.id, VercelContracts6.V1.Env.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Projects {
+    public struct Traces: Sendable {
+        package let contract: VercelContracts.API
+    }
+}
+
+extension Vercel.Path.V1.Projects {
+    public var traces: Vercel.Path.V1.Projects.Traces { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Projects.Traces {
+    public func list(projectId: String, requestId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Traces.Reply.List {
+        try await self.contract.v1.projects.traces.list(VercelContracts2.V1.Projects.Traces.Request.ListQuery(projectId: projectId, requestId: requestId, teamId: teamId, slug: slug))
     }
 }

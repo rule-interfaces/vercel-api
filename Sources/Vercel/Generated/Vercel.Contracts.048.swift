@@ -1,12 +1,23 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Team {
-    public struct Members: Sendable {
+extension Vercel.Path.V1.Registrar.Domains {
+    public struct Buy: Sendable {
         package let contract: VercelContracts.API
-        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Team {
-    public var members: Vercel.Path.V1.Team.Members { .init(contract: contract, teamId: teamId) }
+extension Vercel.Path.V1.Registrar.Domains {
+    public var buy: Vercel.Path.V1.Registrar.Domains.Buy { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Registrar.Domains.Buy {
+    public func create(
+        _ query: VercelContracts2.V1.Registrar.Domains.Buy.Request.CreateQuery,
+        _ request: VercelContracts2.V1.Registrar.Domains.Buy.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.BuySingleDomainReply {
+        try await self.contract.v1.registrar.domains.buy.create(query, request)
+    }
 }

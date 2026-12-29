@@ -1,46 +1,31 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V2.Team.FeatureFlags {
-    public struct Flags: Sendable {
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition {
+    public struct Run: Sendable {
         package let contract: VercelContracts.API
-        package let teamId: String
+        package let invocationId: String
+        package let attempt: String
+        package let jobDefinitionId: String
+        package let runAttempt: String
     }
 }
 
-extension Vercel.Path.V2.Team.FeatureFlags {
-    public var flags: Vercel.Path.V2.Team.FeatureFlags.Flags { .init(contract: contract, teamId: teamId) }
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition {
+    public func run(_ runAttempt: String) -> Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run {
+        .init(contract: contract, invocationId: invocationId, attempt: attempt, jobDefinitionId: jobDefinitionId, runAttempt: runAttempt)
+    }
 }
 
-extension Vercel.Path.V2.Team.FeatureFlags.Flags {
-    public func list(
-        state: VercelContracts9.V2.Teams.FeatureFlags.Flags.Request.ListQuery.State? = nil,
-        limit: Int64? = nil,
-        cursor: String? = nil,
-        search: String? = nil,
-        kind: VercelContracts9.V2.Teams.FeatureFlags.Flags.Request.ListQuery.Kind? = nil,
-        tags: [String]? = nil,
-        createdBy: String? = nil,
-        maintainerIds: [String]? = nil,
-        includeMarketplaceFlags: Bool? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Teams.FeatureFlags.Flags.Reply.List {
-        try await self.contract.v2.teams.featureFlags.flags.list(
-            teamId: self.teamId,
-            VercelContracts9.V2.Teams.FeatureFlags.Flags.Request.ListQuery(
-                state: state,
-                limit: limit,
-                cursor: cursor,
-                search: search,
-                kind: kind,
-                tags: tags,
-                createdBy: createdBy,
-                maintainerIds: maintainerIds,
-                includeMarketplaceFlags: includeMarketplaceFlags,
-                slug: slug
-            )
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Reply.Get {
+        try await self.contract.v1.vercelCi.invocations.attempts.jobDefinitions.runs.get(
+            invocationId: self.invocationId,
+            attempt: self.attempt,
+            jobDefinitionId: self.jobDefinitionId,
+            runAttempt: self.runAttempt,
+            VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Request.GetQuery(teamId: teamId, slug: slug)
         )
     }
 }

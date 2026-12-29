@@ -1,5 +1,6 @@
 {
  "namespace": "Vercel",
+ "shared": true,
  "steps": {
   "/v1/perimeters/{perimeterId}": "perimeter",
   "/v1/perimeters/{perimeterId}/versions/{number}": "version",

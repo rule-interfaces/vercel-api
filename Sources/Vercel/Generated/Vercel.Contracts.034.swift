@@ -1,26 +1,27 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Types_2
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public struct Tokens: Sendable {
+extension Vercel.Path.V1.Networking.Privatelink {
+    public struct Endpoints: Sendable {
         package let contract: VercelContracts.API
-        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public var tokens: Vercel.Path.V1.GlobalConfigStep.Tokens { .init(contract: contract, edgeConfigId: edgeConfigId) }
+extension Vercel.Path.V1.Networking.Privatelink {
+    public var endpoints: Vercel.Path.V1.Networking.Privatelink.Endpoints { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep.Tokens {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.GlobalConfigToken] {
-        try await self.contract.v1.globalConfig.tokens.list(edgeConfigId: self.edgeConfigId, VercelContracts6.V1.GlobalConfig.Tokens.Request.ListQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Networking.Privatelink.Endpoints {
+    public func list(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.PrivateLinkEndpoint] {
+        try await self.contract.v1.networking.privatelink.endpoints.list(VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.ListQuery(projectId: projectId, teamId: teamId, slug: slug))
     }
 
-    public func delete(_ query: VercelContracts6.V1.GlobalConfig.Tokens.Request.DeleteQuery, _ request: VercelContracts6.V1.GlobalConfig.Tokens.Request.Delete) async throws(Vercel.Failure) {
-        try await self.contract.v1.globalConfig.tokens.delete(edgeConfigId: self.edgeConfigId, query, request)
+    public func create(
+        _ query: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.CreateQuery,
+        _ request: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.PrivateLinkEndpoint {
+        try await self.contract.v1.networking.privatelink.endpoints.create(query, request)
     }
 }

@@ -1,13 +1,50 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
+public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V2.Project.RollingReleaseStep {
-    public struct Stages: Sendable {
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Run {
+    public struct Logs: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let releaseId: String
+        package let invocationId: String
+        package let attempt: String
+        package let jobDefinitionId: String
+        package let runAttempt: String
+        package let taskDefinitionId: String
+        package let taskRunAttempt: String
     }
 }
 
-extension Vercel.Path.V2.Project.RollingReleaseStep {
-    public var stages: Vercel.Path.V2.Project.RollingReleaseStep.Stages { .init(contract: contract, idOrName: idOrName, releaseId: releaseId) }
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Run {
+    public var logs: Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Run.Logs {
+        .init(
+            contract: contract,
+            invocationId: invocationId,
+            attempt: attempt,
+            jobDefinitionId: jobDefinitionId,
+            runAttempt: runAttempt,
+            taskDefinitionId: taskDefinitionId,
+            taskRunAttempt: taskRunAttempt
+        )
+    }
+}
+
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Run.Logs {
+    public func get(
+        follow: Double? = nil,
+        since: Double? = nil,
+        level: [VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.TaskDefinitions.Runs.Logs.Request.GetQuery.Level]? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiInvocationLogsReply {
+        try await self.contract.v1.vercelCi.invocations.attempts.jobDefinitions.runs.taskDefinitions.runs.logs.get(
+            invocationId: self.invocationId,
+            attempt: self.attempt,
+            jobDefinitionId: self.jobDefinitionId,
+            runAttempt: self.runAttempt,
+            taskDefinitionId: self.taskDefinitionId,
+            taskRunAttempt: self.taskRunAttempt,
+            VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.TaskDefinitions.Runs.Logs.Request.GetQuery(follow: follow, since: since, level: level, teamId: teamId, slug: slug)
+        )
+    }
 }

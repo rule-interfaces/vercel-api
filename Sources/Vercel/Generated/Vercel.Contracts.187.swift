@@ -1,23 +1,30 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension Vercel.Path.V3.User {
-    public struct Token: Sendable {
+extension Vercel.Path.V1.Deployment {
+    public struct Checks: Sendable {
         package let contract: VercelContracts.API
-        package let tokenId: String
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V3.User {
-    public func token(_ tokenId: String) -> Vercel.Path.V3.User.Token { .init(contract: contract, tokenId: tokenId) }
+extension Vercel.Path.V1.Deployment {
+    public var checks: Vercel.Path.V1.Deployment.Checks { .init(contract: contract, deploymentId: deploymentId) }
 }
 
-extension Vercel.Path.V3.User.Token {
-    public func delete(
-        reason: String? = nil,
-        logoutSource: VercelContracts11.V3.User.Tokens.Request.DeleteQuery.LogoutSource? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts11.V3.User.Tokens.Reply.Delete {
-        try await self.contract.v3.user.tokens.delete(tokenId: self.tokenId, VercelContracts11.V3.User.Tokens.Request.DeleteQuery(reason: reason, logoutSource: logoutSource))
+extension Vercel.Path.V1.Deployment.Checks {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Deployments.Checks.Reply.List {
+        try await self.contract.v1.deployments.checks.list(deploymentId: self.deploymentId, VercelContracts1.V1.Deployments.Checks.Request.ListQuery(teamId: teamId, slug: slug))
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func create(
+        _ query: VercelContracts1.V1.Deployments.Checks.Request.CreateQuery,
+        _ request: VercelContracts1.V1.Deployments.Checks.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.CreateCheckReply {
+        try await self.contract.v1.deployments.checks.create(deploymentId: self.deploymentId, query, request)
     }
 }

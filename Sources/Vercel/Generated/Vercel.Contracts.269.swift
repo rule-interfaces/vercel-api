@@ -1,39 +1,31 @@
-public import JSON
-public import Vercel_Calls_1
-import Vercel_Contracts_10
-import Vercel_Contracts_18
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.Repository {
-    public struct Manifest: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct Token: Sendable {
         package let contract: VercelContracts.API
-        package let teamSlug: String
-        package let projectSlug: String
-        package let repositoryName: String
-        package let reference: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.Repository {
-    public func manifest(_ reference: String) -> Vercel.Path.Repository.Manifest {
-        .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName, reference: reference)
-    }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public var token: Vercel.Path.V1.GlobalConfigStep.Token { .init(contract: contract, edgeConfigId: edgeConfigId) }
 }
 
-extension Vercel.Path.Repository.Manifest {
-    public func get() async throws(Vercel.Failure) {
-        try await self.contract.v2.manifests.get(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
+extension Vercel.Path.V1.GlobalConfigStep.Token {
+    public func get(
+        _ query: VercelContracts3.V1.GlobalConfig.Token.Request.GetEdgeConfigIdQuery,
+        _ headers: VercelContracts3.V1.GlobalConfig.Token.Request.GetEdgeConfigIdQueryHeaders
+    ) async throws(Vercel.Failure) -> Vercel.GlobalConfigTokenMetadata {
+        try await self.contract.v1.globalConfig.token.get(edgeConfigId: self.edgeConfigId, query, headers)
     }
 
-    public func replace() async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.manifests.replace(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
-    }
-
-    public func delete() async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v2.manifests.delete(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
-    }
-
-    public func head() async throws(Vercel.Failure) {
-        try await self.contract.v2.manifests.head(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
+    public func create(
+        _ query: VercelContracts3.V1.GlobalConfig.Token.Request.CreateQuery,
+        _ request: VercelContracts3.V1.GlobalConfig.Token.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts3.V1.GlobalConfig.Token.Reply.Create {
+        try await self.contract.v1.globalConfig.token.create(edgeConfigId: self.edgeConfigId, query, request)
     }
 }

@@ -1,11 +1,20 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path.V5.User {
-    public struct Tokens: Sendable {
+extension Vercel.Path.V1.Project.RollingRelease {
+    public struct Billing: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V5.User {
-    public var tokens: Vercel.Path.V5.User.Tokens { .init(contract: contract) }
+extension Vercel.Path.V1.Project.RollingRelease {
+    public var billing: Vercel.Path.V1.Project.RollingRelease.Billing { .init(contract: contract, idOrName: idOrName) }
+}
+
+extension Vercel.Path.V1.Project.RollingRelease.Billing {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.RollingRelease.Billing.Reply.Get {
+        try await self.contract.v1.projects.rollingRelease.billing.get(idOrName: self.idOrName, VercelContracts2.V1.Projects.RollingRelease.Billing.Request.GetQuery(teamId: teamId, slug: slug))
+    }
 }

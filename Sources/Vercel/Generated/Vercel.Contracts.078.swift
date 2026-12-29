@@ -1,15 +1,21 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path.V1.Installation.Product {
+extension Vercel.Path.V1.Integrations {
     public struct Resources: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let integrationProductIdOrSlug: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Product {
-    public var resources: Vercel.Path.V1.Installation.Product.Resources {
-        .init(contract: contract, integrationConfigurationId: integrationConfigurationId, integrationProductIdOrSlug: integrationProductIdOrSlug)
+extension Vercel.Path.V1.Integrations {
+    public var resources: Vercel.Path.V1.Integrations.Resources { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Integrations {
+    public struct Integration: Sendable {
+        package let contract: VercelContracts.API
     }
+}
+
+extension Vercel.Path.V1.Integrations {
+    public var integration: Vercel.Path.V1.Integrations.Integration { .init(contract: contract) }
 }

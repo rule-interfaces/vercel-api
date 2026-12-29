@@ -10,120 +10,85 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_2
 
-extension VercelContracts5.V1.Registrar.Domains {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Availability: Availability.Interface, Sendable {
+    public struct Tasks: Tasks.Interface, Sendable {
         public protocol Interface {
-            func get(
-                domain: String,
-                _ query: VercelContracts5.V1.Registrar.Domains.Availability.Request.GetQuery
-            ) async throws(Vercel.Failure) -> VercelContracts5.V1.Registrar.Domains.Availability.Reply.Get
-            func create(
-                _ query: VercelContracts5.V1.Registrar.Domains.Availability.Request.CreateQuery,
-                _ request: VercelContracts5.V1.Registrar.Domains.Availability.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts5.V1.Registrar.Domains.Availability.Reply.Create
+            func list(
+                analysisId: String,
+                _ query: VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Request.ListQuery
+            ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply.List
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability: HTTP.Interface {}
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks: HTTP.Interface {}
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Get: HTTP.Operation {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/registrar/domains"
-        \.domain
-        "availability"
-        HTTP.Query.form(VercelContracts5.V1.Registrar.Domains.Availability.Request.GetQuery.self)
+        "v1/vercel-ci/task-analyses"
+        \.analysisId
+        "tasks"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v1/registrar/domains/availability"
-        HTTP.Query.form(VercelContracts5.V1.Registrar.Domains.Availability.Request.CreateQuery.self)
-        HTTP.Body.json(VercelContracts5.V1.Registrar.Domains.Availability.Request.Create.self)
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Domains.Availability {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks {
     public enum Request {}
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Request {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var cursor: String?
+        public var limit: String?
         @Named("teamId")
         public var teamId: String?
+        public var slug: String?
 
-        public init(teamId: String? = nil) {
+        public init(cursor: String? = nil, limit: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.cursor = cursor
+            self.limit = limit
             self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("teamId")
-        public var teamId: String?
-
-        public init(teamId: String? = nil) {
-            self.teamId = teamId
-        }
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Domains.Availability.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var domains: [String]
-
-        public init(domains: [String]) {
-            self.domains = domains
-        }
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Domains.Availability {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks {
     public enum Reply {}
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Reply {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        public var available: Bool
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var tasks: [VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply.List.Tasks]
+        public var pagination: Vercel.Pagination8
 
-        public init(available: Bool) {
-            self.available = available
+        public init(tasks: [VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply.List.Tasks], pagination: Vercel.Pagination8) {
+            self.tasks = tasks
+            self.pagination = pagination
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.Availability.Reply {
+extension VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply.List {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var results: [VercelContracts5.V1.Registrar.Domains.Availability.Reply.Create.Results]
+    public struct Tasks: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        @Named("configPath")
+        public var configPath: String
+        @Named("recommendationReasons")
+        public var recommendationReasons: [String]
 
-        public init(results: [VercelContracts5.V1.Registrar.Domains.Availability.Reply.Create.Results]) {
-            self.results = results
-        }
-    }
-}
-
-extension VercelContracts5.V1.Registrar.Domains.Availability.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Results: Hashable, Sendable, JSON.Coded {
-        public var domain: String
-        public var available: Bool
-
-        public init(domain: String, available: Bool) {
-            self.domain = domain
-            self.available = available
+        public init(name: String, configPath: String, recommendationReasons: [String]) {
+            self.name = name
+            self.configPath = configPath
+            self.recommendationReasons = recommendationReasons
         }
     }
 }

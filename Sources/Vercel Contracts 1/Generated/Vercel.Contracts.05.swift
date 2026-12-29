@@ -11,201 +11,406 @@ public import JSON
 public import JSON_Macros
 public import Vercel_Types
 
-extension VercelContracts1.V1.Projects {
+extension VercelContracts1.V1.Observability.Metrics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Traces: Traces.Interface, Sendable {
+    public struct Metadata: Metadata.Interface, Sendable {
         public protocol Interface {
-            var session: VercelContracts1.V1.Projects.Traces.Session { get }
-            func list(_ query: VercelContracts1.V1.Projects.Traces.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Traces.Reply.List
+            func get(_ query: VercelContracts1.V1.Observability.Metrics.Metadata.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get
+            func replace(
+                _ query: VercelContracts1.V1.Observability.Metrics.Metadata.Request.ReplaceQuery,
+                _ request: VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace
+            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace
+            func delete(_ query: VercelContracts1.V1.Observability.Metrics.Metadata.Request.DeleteQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Delete
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces: HTTP.Interface {}
+extension VercelContracts1.V1.Observability.Metrics.Metadata: HTTP.Interface {}
 
-extension VercelContracts1.V1.Projects.Traces.List: HTTP.Operation {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/projects/traces"
-        HTTP.Query.form(VercelContracts1.V1.Projects.Traces.Request.ListQuery.self)
+        "v1/observability/metrics/metadata"
+        HTTP.Query.form(VercelContracts1.V1.Observability.Metrics.Metadata.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "v1/observability/metrics/metadata"
+        HTTP.Query.form(VercelContracts1.V1.Observability.Metrics.Metadata.Request.ReplaceQuery.self)
+        HTTP.Body.json(VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace.self)
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/observability/metrics/metadata"
+        HTTP.Query.form(VercelContracts1.V1.Observability.Metrics.Metadata.Request.DeleteQuery.self)
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata {
     public enum Request {}
 }
 
-extension VercelContracts1.V1.Projects.Traces.Request {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("projectId")
-        public var projectId: String
-        @Named("requestId")
-        public var requestId: String
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
+        public var teamId: String
+        public var metric: String
 
-        public init(projectId: String, requestId: String, teamId: String? = nil, slug: String? = nil) {
-            self.projectId = projectId
-            self.requestId = requestId
+        public init(teamId: String, metric: String) {
             self.teamId = teamId
-            self.slug = slug
+            self.metric = metric
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String
+        public var metric: String
+
+        public init(teamId: String, metric: String) {
+            self.teamId = teamId
+            self.metric = metric
+        }
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var unit: VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace.Unit
+        public var description: String?
+
+        public init(unit: VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace.Unit, description: String? = nil) {
+            self.unit = unit
+            self.description = description
+        }
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String
+        public var metric: String
+
+        public init(teamId: String, metric: String) {
+            self.teamId = teamId
+            self.metric = metric
+        }
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata {
     public enum Reply {}
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var trace: VercelContracts1.V1.Projects.Traces.Reply.List.Trace
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply {
+    @Coded(keys: .snake)
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var metadata: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata?
 
-        public init(trace: VercelContracts1.V1.Projects.Traces.Reply.List.Trace) {
-            self.trace = trace
+        public init(metadata: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata? = nil) {
+            self.metadata = metadata
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Events: Hashable, Sendable, JSON.Coded {
-        public var attributes: JSON
-        public var name: String
-        public var timestamp: [Double]
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var metadata: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata
 
-        public init(attributes: JSON, name: String, timestamp: [Double]) {
-            self.attributes = attributes
-            self.name = name
-            self.timestamp = timestamp
+        public init(metadata: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata) {
+            self.metadata = metadata
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans {
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Library: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var version: String?
+    public struct Delete: Hashable, Sendable, JSON.Coded {
+        public var deleted: Bool
 
-        public init(name: String, version: String? = nil) {
-            self.name = name
-            self.version = version
+        public init(deleted: Bool) {
+            self.deleted = deleted
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Status: Hashable, Sendable, JSON.Coded {
-        public var code: Double
-        public var message: String?
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "count": .count
+            case "units": .units
+            case "bytes": .bytes
+            case "kilobytes": .kilobytes
+            case "megabytes": .megabytes
+            case "gigabytes": .gigabytes
+            case "terabytes": .terabytes
+            case "petabytes": .petabytes
+            case "nanoseconds": .nanoseconds
+            case "microseconds": .microseconds
+            case "milliseconds": .milliseconds
+            case "seconds": .seconds
+            case "minutes": .minutes
+            case "hours": .hours
+            case "days": .days
+            case "gigabyte_hour": .gigabyteHour
+            case "percent": .percent
+            default: .other(rawValue)
+            }
+    }
 
-        public init(code: Double, message: String? = nil) {
-            self.code = code
-            self.message = message
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .count: "count"
+        case .units: "units"
+        case .bytes: "bytes"
+        case .kilobytes: "kilobytes"
+        case .megabytes: "megabytes"
+        case .gigabytes: "gigabytes"
+        case .terabytes: "terabytes"
+        case .petabytes: "petabytes"
+        case .nanoseconds: "nanoseconds"
+        case .microseconds: "microseconds"
+        case .milliseconds: "milliseconds"
+        case .seconds: "seconds"
+        case .minutes: "minutes"
+        case .hours: "hours"
+        case .days: "days"
+        case .gigabyteHour: "gigabyte_hour"
+        case .percent: "percent"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List.Trace {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Resources: Hashable, Sendable, JSON.Coded {
-        public var attributes: [String: String]
-        public var name: String
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case count
+        case units
+        case bytes
+        case kilobytes
+        case megabytes
+        case gigabytes
+        case terabytes
+        case petabytes
+        case nanoseconds
+        case microseconds
+        case milliseconds
+        case seconds
+        case minutes
+        case hours
+        case days
+        case gigabyteHour
+        case percent
+        case other(String)
+    }
+}
 
-        public init(attributes: [String: String], name: String) {
-            self.attributes = attributes
-            self.name = name
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Metadata: Hashable, Sendable, JSON.Coded {
+        public var metric: String
+        public var unit: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata.Unit
+        @Named("createdAt")
+        public var createdAt: String
+        @Named("updatedAt")
+        public var updatedAt: String
+        public var description: String?
+
+        public init(metric: String, unit: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get.Metadata.Unit, createdAt: String, updatedAt: String, description: String? = nil) {
+            self.metric = metric
+            self.unit = unit
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.description = description
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List.Trace {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Spans: Hashable, Sendable, JSON.Coded {
-        public var attributes: JSON
-        public var duration: [Double]
-        @Named("endTime")
-        public var endTime: [Double]
-        public var events: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Events]
-        public var kind: Double
-        public var library: VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Library
-        public var links: [JSON]
-        public var name: String
-        public var resource: String
-        @Named("spanId")
-        public var spanId: String
-        @Named("startTime")
-        public var startTime: [Double]
-        public var status: VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Status
-        @Named("traceFlags")
-        public var traceFlags: Double
-        @Named("parentSpanId")
-        public var parentSpanId: String?
-        @Named("traceState")
-        public var traceState: String?
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "count": .count
+            case "units": .units
+            case "bytes": .bytes
+            case "kilobytes": .kilobytes
+            case "megabytes": .megabytes
+            case "gigabytes": .gigabytes
+            case "terabytes": .terabytes
+            case "petabytes": .petabytes
+            case "nanoseconds": .nanoseconds
+            case "microseconds": .microseconds
+            case "milliseconds": .milliseconds
+            case "seconds": .seconds
+            case "minutes": .minutes
+            case "hours": .hours
+            case "days": .days
+            case "gigabyte_hour": .gigabyteHour
+            case "percent": .percent
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            attributes: JSON,
-            duration: [Double],
-            endTime: [Double],
-            events: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Events],
-            kind: Double,
-            library: VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Library,
-            links: [JSON],
-            name: String,
-            resource: String,
-            spanId: String,
-            startTime: [Double],
-            status: VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans.Status,
-            traceFlags: Double,
-            parentSpanId: String? = nil,
-            traceState: String? = nil
-        ) {
-            self.attributes = attributes
-            self.duration = duration
-            self.endTime = endTime
-            self.events = events
-            self.kind = kind
-            self.library = library
-            self.links = links
-            self.name = name
-            self.resource = resource
-            self.spanId = spanId
-            self.startTime = startTime
-            self.status = status
-            self.traceFlags = traceFlags
-            self.parentSpanId = parentSpanId
-            self.traceState = traceState
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .count: "count"
+        case .units: "units"
+        case .bytes: "bytes"
+        case .kilobytes: "kilobytes"
+        case .megabytes: "megabytes"
+        case .gigabytes: "gigabytes"
+        case .terabytes: "terabytes"
+        case .petabytes: "petabytes"
+        case .nanoseconds: "nanoseconds"
+        case .microseconds: "microseconds"
+        case .milliseconds: "milliseconds"
+        case .seconds: "seconds"
+        case .minutes: "minutes"
+        case .hours: "hours"
+        case .days: "days"
+        case .gigabyteHour: "gigabyte_hour"
+        case .percent: "percent"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Traces.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Trace: Hashable, Sendable, JSON.Coded {
-        public var spans: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans]
-        @Named("traceId")
-        public var traceId: String
-        public var resources: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Resources]?
-        @Named("rootSpanId")
-        public var rootSpanId: String?
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case count
+        case units
+        case bytes
+        case kilobytes
+        case megabytes
+        case gigabytes
+        case terabytes
+        case petabytes
+        case nanoseconds
+        case microseconds
+        case milliseconds
+        case seconds
+        case minutes
+        case hours
+        case days
+        case gigabyteHour
+        case percent
+        case other(String)
+    }
+}
 
-        public init(
-            spans: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Spans],
-            traceId: String,
-            resources: [VercelContracts1.V1.Projects.Traces.Reply.List.Trace.Resources]? = nil,
-            rootSpanId: String? = nil
-        ) {
-            self.spans = spans
-            self.traceId = traceId
-            self.resources = resources
-            self.rootSpanId = rootSpanId
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "count": .count
+            case "units": .units
+            case "bytes": .bytes
+            case "kilobytes": .kilobytes
+            case "megabytes": .megabytes
+            case "gigabytes": .gigabytes
+            case "terabytes": .terabytes
+            case "petabytes": .petabytes
+            case "nanoseconds": .nanoseconds
+            case "microseconds": .microseconds
+            case "milliseconds": .milliseconds
+            case "seconds": .seconds
+            case "minutes": .minutes
+            case "hours": .hours
+            case "days": .days
+            case "gigabyte_hour": .gigabyteHour
+            case "percent": .percent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .count: "count"
+        case .units: "units"
+        case .bytes: "bytes"
+        case .kilobytes: "kilobytes"
+        case .megabytes: "megabytes"
+        case .gigabytes: "gigabytes"
+        case .terabytes: "terabytes"
+        case .petabytes: "petabytes"
+        case .nanoseconds: "nanoseconds"
+        case .microseconds: "microseconds"
+        case .milliseconds: "milliseconds"
+        case .seconds: "seconds"
+        case .minutes: "minutes"
+        case .hours: "hours"
+        case .days: "days"
+        case .gigabyteHour: "gigabyte_hour"
+        case .percent: "percent"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case count
+        case units
+        case bytes
+        case kilobytes
+        case megabytes
+        case gigabytes
+        case terabytes
+        case petabytes
+        case nanoseconds
+        case microseconds
+        case milliseconds
+        case seconds
+        case minutes
+        case hours
+        case days
+        case gigabyteHour
+        case percent
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Metadata: Hashable, Sendable, JSON.Coded {
+        public var metric: String
+        public var unit: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata.Unit
+        @Named("createdAt")
+        public var createdAt: String
+        @Named("updatedAt")
+        public var updatedAt: String
+        public var description: String?
+
+        public init(metric: String, unit: VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace.Metadata.Unit, createdAt: String, updatedAt: String, description: String? = nil) {
+            self.metric = metric
+            self.unit = unit
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.description = description
         }
     }
 }

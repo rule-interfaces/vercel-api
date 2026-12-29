@@ -1,13 +1,27 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path.V2.Project {
-    public struct RollingReleaseStep: Sendable {
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition {
+    public struct Run: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let releaseId: String
+        package let invocationId: String
+        package let attempt: String
+        package let jobDefinitionId: String
+        package let runAttempt: String
+        package let taskDefinitionId: String
+        package let taskRunAttempt: String
     }
 }
 
-extension Vercel.Path.V2.Project {
-    public func rollingRelease(_ releaseId: String) -> Vercel.Path.V2.Project.RollingReleaseStep { .init(contract: contract, idOrName: idOrName, releaseId: releaseId) }
+extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition {
+    public func run(_ taskRunAttempt: String) -> Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Run {
+        .init(
+            contract: contract,
+            invocationId: invocationId,
+            attempt: attempt,
+            jobDefinitionId: jobDefinitionId,
+            runAttempt: runAttempt,
+            taskDefinitionId: taskDefinitionId,
+            taskRunAttempt: taskRunAttempt
+        )
+    }
 }

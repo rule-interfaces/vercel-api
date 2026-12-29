@@ -2,14 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension VercelContracts6.V1.Installations {
+extension VercelContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Credentials: Credentials.Interface, Sendable {
+    public struct V10: V10.Interface, Sendable {
         public protocol Interface {
-            var rotate: VercelContracts6.V1.Installations.Credentials.Rotate { get }
-            var revoke: VercelContracts6.V1.Installations.Credentials.Revoke { get }
+            var projects: VercelContracts6.V10.Projects { get }
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Credentials: HTTP.Interface {}
+extension VercelContracts6.V10: HTTP.Interface {}

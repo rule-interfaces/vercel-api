@@ -1,52 +1,33 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation.Resource.Experimentation {
-    public struct Item: Sendable {
+extension Vercel.Path.V1 {
+    public struct Integrations: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let resourceId: String
-        package let itemId: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Resource.Experimentation {
-    public func item(_ itemId: String) -> Vercel.Path.V1.Installation.Resource.Experimentation.Item {
-        .init(contract: contract, integrationConfigurationId: integrationConfigurationId, resourceId: resourceId, itemId: itemId)
+extension Vercel.Path.V1 {
+    public var integrations: Vercel.Path.V1.Integrations { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Integrations {
+    public struct GitNamespaces: Sendable {
+        package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V1.Installation.Resource.Experimentation.Item {
-    public func update(
-        slug: String,
-        origin: String,
-        name: String? = nil,
-        category: VercelContracts6.V1.Installations.Resources.Experimentation.Items.Request.Update.Category? = nil,
-        description: String? = nil,
-        isArchived: Bool? = nil,
-        createdAt: Double? = nil,
-        updatedAt: Double? = nil
-    ) async throws(Vercel.Failure) {
-        try await self.contract.v1.installations.resources.experimentation.items.update(
-            integrationConfigurationId: self.integrationConfigurationId,
-            resourceId: self.resourceId,
-            itemId: self.itemId,
-            VercelContracts6.V1.Installations.Resources.Experimentation.Items.Request.Update(
-                slug: slug,
-                origin: origin,
-                name: name,
-                category: category,
-                description: description,
-                isArchived: isArchived,
-                createdAt: createdAt,
-                updatedAt: updatedAt
-            )
-        )
-    }
+extension Vercel.Path.V1.Integrations {
+    public var gitNamespaces: Vercel.Path.V1.Integrations.GitNamespaces { .init(contract: contract) }
+}
 
-    public func delete() async throws(Vercel.Failure) {
-        try await self.contract.v1.installations.resources.experimentation.items.delete(integrationConfigurationId: self.integrationConfigurationId, resourceId: self.resourceId, itemId: self.itemId)
+extension Vercel.Path.V1.Integrations.GitNamespaces {
+    public func list(
+        host: String? = nil,
+        provider: VercelContracts3.V1.Integrations.GitNamespaces.Request.ListQuery.Provider? = nil,
+        viewerMetadata: Bool? = nil
+    ) async throws(Vercel.Failure) -> [VercelContracts3.V1.Integrations.GitNamespaces.Reply.List] {
+        try await self.contract.v1.integrations.gitNamespaces.list(VercelContracts3.V1.Integrations.GitNamespaces.Request.ListQuery(host: host, provider: provider, viewerMetadata: viewerMetadata))
     }
 }

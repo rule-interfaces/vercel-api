@@ -1,24 +1,20 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation.Credentials {
-    public struct Rotate: Sendable {
+extension Vercel.Path.V1.Registrar {
+    public struct Tld: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
+        package let tld: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Credentials {
-    public var rotate: Vercel.Path.V1.Installation.Credentials.Rotate { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1.Registrar {
+    public func tld(_ tld: String) -> Vercel.Path.V1.Registrar.Tld { .init(contract: contract, tld: tld) }
 }
 
-extension Vercel.Path.V1.Installation.Credentials.Rotate {
-    public func create(clientSecret: String, clientId: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create {
-        try await self.contract.v1.installations.credentials.rotate.create(
-            integrationConfigurationId: self.integrationConfigurationId,
-            VercelContracts6.V1.Installations.Credentials.Rotate.Request.Create(clientSecret: clientSecret, clientId: clientId)
-        )
+extension Vercel.Path.V1.Registrar.Tld {
+    public func get(teamId: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Tlds.Reply.Get {
+        try await self.contract.v1.registrar.tlds.get(tld: self.tld, VercelContracts2.V1.Registrar.Tlds.Request.GetQuery(teamId: teamId))
     }
 }

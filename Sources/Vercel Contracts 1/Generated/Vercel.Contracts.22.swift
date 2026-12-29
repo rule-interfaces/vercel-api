@@ -5,64 +5,156 @@ public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
+public import Vercel_Types_3
+public import Vercel_Types_4
 
-extension VercelContracts1.V1.Projects.FeatureFlags {
+extension VercelContracts1.V1.Deployments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Settings: Settings.Interface, Sendable {
+    public struct Checks: Checks.Interface, Sendable {
         public protocol Interface {
-            func get(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.GetQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get
+            func list(deploymentId: String, _ query: VercelContracts1.V1.Deployments.Checks.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.Deployments.Checks.Reply.List
+            func create(
+                deploymentId: String,
+                _ query: VercelContracts1.V1.Deployments.Checks.Request.CreateQuery,
+                _ request: VercelContracts1.V1.Deployments.Checks.Request.Create
+            ) async throws(Vercel.Failure) -> Vercel.CreateCheckReply
+            func get(deploymentId: String, checkId: String, _ query: VercelContracts1.V1.Deployments.Checks.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.CreateCheckReply
             func update(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.UpdateQuery,
-                _ request: VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update
-            ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update>
+                deploymentId: String,
+                checkId: String,
+                _ query: VercelContracts1.V1.Deployments.Checks.Request.UpdateQuery,
+                _ request: VercelContracts1.V1.Deployments.Checks.Request.Update
+            ) async throws(Vercel.Failure) -> Vercel.CreateCheckReply
+            func rerequest(deploymentId: String, checkId: String, _ query: VercelContracts1.V1.Deployments.Checks.Request.RerequestQuery) async throws(Vercel.Failure) -> JSON
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings: HTTP.Interface {}
+extension VercelContracts1.V1.Deployments.Checks: HTTP.Interface {}
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Get: HTTP.Operation {
+extension VercelContracts1.V1.Deployments.Checks.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/projects"
-        \.idOrName
-        "feature-flags/settings"
-        HTTP.Query.form(VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.GetQuery.self)
+        "v1/deployments"
+        \.deploymentId
+        "checks"
+        HTTP.Query.form(VercelContracts1.V1.Deployments.Checks.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Update: HTTP.Operation {
+extension VercelContracts1.V1.Deployments.Checks.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/deployments"
+        \.deploymentId
+        "checks"
+        HTTP.Query.form(VercelContracts1.V1.Deployments.Checks.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts1.V1.Deployments.Checks.Request.Create.self)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/deployments"
+        \.deploymentId
+        "checks"
+        \.checkId
+        HTTP.Query.form(VercelContracts1.V1.Deployments.Checks.Request.GetQuery.self)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "v1/projects"
-        \.idOrName
-        "feature-flags/settings"
-        HTTP.Query.form(VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.UpdateQuery.self)
-        HTTP.Body.json(VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.self)
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.JSON<VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Codec>>, Vercel.Failure.Refusal> {
-        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.JSON(VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.coder)), or: Vercel.Failure.refusal)
+        "v1/deployments"
+        \.deploymentId
+        "checks"
+        \.checkId
+        HTTP.Query.form(VercelContracts1.V1.Deployments.Checks.Request.UpdateQuery.self)
+        HTTP.Body.json(VercelContracts1.V1.Deployments.Checks.Request.Update.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings {
+extension VercelContracts1.V1.Deployments.Checks.Rerequest: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/deployments"
+        \.deploymentId
+        "checks"
+        \.checkId
+        "rerequest"
+        HTTP.Query.form(VercelContracts1.V1.Deployments.Checks.Request.RerequestQuery.self)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks {
     public enum Request {}
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request {
+extension VercelContracts1.V1.Deployments.Checks.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var blocking: Bool
+        public var path: String?
+        @Named("detailsUrl")
+        public var detailsUrl: String?
+        @Named("externalId")
+        public var externalId: String?
+        public var rerequestable: Bool?
+
+        public init(name: String, blocking: Bool, path: String? = nil, detailsUrl: String? = nil, externalId: String? = nil, rerequestable: Bool? = nil) {
+            self.name = name
+            self.blocking = blocking
+            self.path = path
+            self.detailsUrl = detailsUrl
+            self.externalId = externalId
+            self.rerequestable = rerequestable
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
@@ -76,7 +168,7 @@ extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request {
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request {
+extension VercelContracts1.V1.Deployments.Checks.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
@@ -90,348 +182,370 @@ extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request {
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request {
+extension VercelContracts1.V1.Deployments.Checks.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities]?
-        public var environments: [String]?
+        public var name: String?
+        public var path: String?
+        public var status: VercelContracts1.V1.Deployments.Checks.Request.Update.Status?
+        public var conclusion: VercelContracts1.V1.Deployments.Checks.Request.Update.Conclusion?
+        @Named("detailsUrl")
+        public var detailsUrl: String?
+        public var output: VercelContracts1.V1.Deployments.Checks.Request.Update.Output?
+        @Named("externalId")
+        public var externalId: String?
 
-        public init(entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities]? = nil, environments: [String]? = nil) {
-            self.entities = entities
-            self.environments = environments
+        public init(
+            name: String? = nil,
+            path: String? = nil,
+            status: VercelContracts1.V1.Deployments.Checks.Request.Update.Status? = nil,
+            conclusion: VercelContracts1.V1.Deployments.Checks.Request.Update.Conclusion? = nil,
+            detailsUrl: String? = nil,
+            output: VercelContracts1.V1.Deployments.Checks.Request.Update.Output? = nil,
+            externalId: String? = nil
+        ) {
+            self.name = name
+            self.path = path
+            self.status = status
+            self.conclusion = conclusion
+            self.detailsUrl = detailsUrl
+            self.output = output
+            self.externalId = externalId
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings {
+extension VercelContracts1.V1.Deployments.Checks.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RerequestQuery: Hashable, Sendable, Form.Coded {
+        @Named("autoUpdate")
+        public var autoUpdate: Bool?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(autoUpdate: Bool? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.autoUpdate = autoUpdate
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks {
     public enum Reply {}
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply {
+extension VercelContracts1.V1.Deployments.Checks.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities]
-        public var environments: [String]
-        public var metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Metadata
-        @Named("projectId")
-        public var projectId: String
-        @Named("typeName")
-        public let typeName: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.TypeName
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var checks: [VercelContracts1.V1.Deployments.Checks.Reply.List.Checks]
+
+        public init(checks: [VercelContracts1.V1.Deployments.Checks.Reply.List.Checks]) {
+            self.checks = checks
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Conclusion {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "canceled": .canceled
+            case "failed": .failed
+            case "neutral": .neutral
+            case "skipped": .skipped
+            case "stale": .stale
+            case "succeeded": .succeeded
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .canceled: "canceled"
+        case .failed: "failed"
+        case .neutral: "neutral"
+        case .skipped: "skipped"
+        case .stale: "stale"
+        case .succeeded: "succeeded"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "completed": .completed
+            case "registered": .registered
+            case "running": .running
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .completed: "completed"
+        case .registered: "registered"
+        case .running: "running"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Reply.List.Checks {
+    public enum Conclusion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case canceled
+        case failed
+        case neutral
+        case skipped
+        case stale
+        case succeeded
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Reply.List.Checks {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case completed
+        case registered
+        case running
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Reply.List {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Checks: Hashable, Sendable, JSON.Coded {
+        public var blocking: Bool
         @Named("createdAt")
-        public var createdAt: Double?
-        @Named("ownerId")
-        public var ownerId: String?
+        public var createdAt: Double
+        public var id: String
+        @Named("integrationId")
+        public var integrationId: String
+        public var name: String
+        public var rerequestable: Bool
+        public var status: VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Status
         @Named("updatedAt")
-        public var updatedAt: Double?
+        public var updatedAt: Double
+        @Named("completedAt")
+        public var completedAt: Double?
+        public var conclusion: VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Conclusion?
+        @Named("detailsUrl")
+        public var detailsUrl: String?
+        public var output: Vercel.Output3?
+        public var path: String?
+        @Named("startedAt")
+        public var startedAt: Double?
 
         public init(
-            enabled: Bool,
-            entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities],
-            environments: [String],
-            metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Metadata,
-            projectId: String,
-            createdAt: Double? = nil,
-            ownerId: String? = nil,
-            updatedAt: Double? = nil
+            blocking: Bool,
+            createdAt: Double,
+            id: String,
+            integrationId: String,
+            name: String,
+            rerequestable: Bool,
+            status: VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Status,
+            updatedAt: Double,
+            completedAt: Double? = nil,
+            conclusion: VercelContracts1.V1.Deployments.Checks.Reply.List.Checks.Conclusion? = nil,
+            detailsUrl: String? = nil,
+            output: Vercel.Output3? = nil,
+            path: String? = nil,
+            startedAt: Double? = nil
         ) {
-            self.enabled = enabled
-            self.entities = entities
-            self.environments = environments
-            self.metadata = metadata
-            self.projectId = projectId
+            self.blocking = blocking
             self.createdAt = createdAt
-            self.ownerId = ownerId
+            self.id = id
+            self.integrationId = integrationId
+            self.name = name
+            self.rerequestable = rerequestable
+            self.status = status
             self.updatedAt = updatedAt
-            self.typeName = .settings
-        }
-
-        private init(
-            enabled: Bool,
-            entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities],
-            environments: [String],
-            metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Metadata,
-            projectId: String,
-            typeName: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.TypeName,
-            createdAt: Double?,
-            ownerId: String?,
-            updatedAt: Double?
-        ) {
-            self.enabled = enabled
-            self.entities = entities
-            self.environments = environments
-            self.metadata = metadata
-            self.projectId = projectId
-            self.typeName = typeName
-            self.createdAt = createdAt
-            self.ownerId = ownerId
-            self.updatedAt = updatedAt
+            self.completedAt = completedAt
+            self.conclusion = conclusion
+            self.detailsUrl = detailsUrl
+            self.output = output
+            self.path = path
+            self.startedAt = startedAt
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities]
-        public var environments: [String]
-        public var metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Metadata
-        @Named("projectId")
-        public var projectId: String
-        @Named("typeName")
-        public let typeName: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.TypeName
-        @Named("createdAt")
-        public var createdAt: Double?
-        @Named("ownerId")
-        public var ownerId: String?
-        @Named("updatedAt")
-        public var updatedAt: Double?
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "running": .running
+            case "completed": .completed
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            enabled: Bool,
-            entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities],
-            environments: [String],
-            metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Metadata,
-            projectId: String,
-            createdAt: Double? = nil,
-            ownerId: String? = nil,
-            updatedAt: Double? = nil
-        ) {
-            self.enabled = enabled
-            self.entities = entities
-            self.environments = environments
-            self.metadata = metadata
-            self.projectId = projectId
-            self.createdAt = createdAt
-            self.ownerId = ownerId
-            self.updatedAt = updatedAt
-            self.typeName = .settings
-        }
+    public var rawValue: String { description }
 
-        private init(
-            enabled: Bool,
-            entities: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities],
-            environments: [String],
-            metadata: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Metadata,
-            projectId: String,
-            typeName: VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.TypeName,
-            createdAt: Double?,
-            ownerId: String?,
-            updatedAt: Double?
-        ) {
-            self.enabled = enabled
-            self.entities = entities
-            self.environments = environments
-            self.metadata = metadata
-            self.projectId = projectId
-            self.typeName = typeName
-            self.createdAt = createdAt
-            self.ownerId = ownerId
-            self.updatedAt = updatedAt
+    public var description: String {
+        switch self {
+        case .running: "running"
+        case .completed: "completed"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities.Attributes {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Labels: Hashable, Sendable, JSON.Coded {
-        public var label: String
-        public var value: String
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Conclusion {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "canceled": .canceled
+            case "failed": .failed
+            case "neutral": .neutral
+            case "succeeded": .succeeded
+            case "skipped": .skipped
+            default: .other(rawValue)
+            }
+    }
 
-        public init(label: String, value: String) {
-            self.label = label
-            self.value = value
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .canceled: "canceled"
+        case .failed: "failed"
+        case .neutral: "neutral"
+        case .succeeded: "succeeded"
+        case .skipped: "skipped"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attributes: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var type: String
-        public var labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities.Attributes.Labels]?
-
-        public init(key: String, type: String, labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities.Attributes.Labels]? = nil) {
-            self.key = key
-            self.type = type
-            self.labels = labels
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.TypeName {
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT.Source {
     public var description: String { rawValue }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Entities: Hashable, Sendable, JSON.Coded {
-        public var attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities.Attributes]
-        public var kind: String
-        public var label: String
-
-        public init(attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get.Entities.Attributes], kind: String, label: String) {
-            self.attributes = attributes
-            self.kind = kind
-            self.label = label
-        }
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT {
+    public enum Source: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webVitals = "web-vitals"
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Metadata: Hashable, Sendable, JSON.Coded {
-        @Named("activeFlagCount")
-        public var activeFlagCount: Double
-        @Named("archivedFlagCount")
-        public var archivedFlagCount: Double
-        @Named("packSizeInBytes")
-        public var packSizeInBytes: Double
-        @Named("segmentCount")
-        public var segmentCount: Double
-        @Named("configUpdatedAt")
-        public var configUpdatedAt: Double?
-        @Named("packRevision")
-        public var packRevision: Double?
-
-        public init(activeFlagCount: Double, archivedFlagCount: Double, packSizeInBytes: Double, segmentCount: Double, configUpdatedAt: Double? = nil, packRevision: Double? = nil) {
-            self.activeFlagCount = activeFlagCount
-            self.archivedFlagCount = archivedFlagCount
-            self.packSizeInBytes = packSizeInBytes
-            self.segmentCount = segmentCount
-            self.configUpdatedAt = configUpdatedAt
-            self.packRevision = packRevision
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Get {
-    public enum TypeName: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case settings
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities.Attributes {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Labels: Hashable, Sendable, JSON.Coded {
-        public var label: String
-        public var value: String
-
-        public init(label: String, value: String) {
-            self.label = label
-            self.value = value
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attributes: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var type: String
-        public var labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities.Attributes.Labels]?
-
-        public init(key: String, type: String, labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities.Attributes.Labels]? = nil) {
-            self.key = key
-            self.type = type
-            self.labels = labels
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Entities: Hashable, Sendable, JSON.Coded {
-        public var kind: String
-        public var label: String
-        public var attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities.Attributes]
-
-        public init(kind: String, label: String, attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Request.Update.Entities.Attributes]) {
-            self.kind = kind
-            self.label = label
-            self.attributes = attributes
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities.Attributes {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Labels: Hashable, Sendable, JSON.Coded {
-        public var label: String
-        public var value: String
-
-        public init(label: String, value: String) {
-            self.label = label
-            self.value = value
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attributes: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var type: String
-        public var labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities.Attributes.Labels]?
-
-        public init(key: String, type: String, labels: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities.Attributes.Labels]? = nil) {
-            self.key = key
-            self.type = type
-            self.labels = labels
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.TypeName {
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore.Source {
     public var description: String { rawValue }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Entities: Hashable, Sendable, JSON.Coded {
-        public var attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities.Attributes]
-        public var kind: String
-        public var label: String
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore {
+    public enum Source: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webVitals = "web-vitals"
+    }
+}
 
-        public init(attributes: [VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update.Entities.Attributes], kind: String, label: String) {
-            self.attributes = attributes
-            self.kind = kind
-            self.label = label
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TBT: Hashable, Sendable, JSON.Coded {
+        public let source: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT.Source
+        public var value: Double?
+        @Named("previousValue")
+        public var previousValue: Double?
+
+        public init(value: Double? = nil, previousValue: Double? = nil) {
+            self.value = value
+            self.previousValue = previousValue
+            self.source = .webVitals
+        }
+
+        private init(source: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT.Source, value: Double?, previousValue: Double?) {
+            self.source = source
+            self.value = value
+            self.previousValue = previousValue
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update {
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Metadata: Hashable, Sendable, JSON.Coded {
-        @Named("activeFlagCount")
-        public var activeFlagCount: Double
-        @Named("archivedFlagCount")
-        public var archivedFlagCount: Double
-        @Named("packSizeInBytes")
-        public var packSizeInBytes: Double
-        @Named("segmentCount")
-        public var segmentCount: Double
-        @Named("configUpdatedAt")
-        public var configUpdatedAt: Double?
-        @Named("packRevision")
-        public var packRevision: Double?
+    public struct VirtualExperienceScore: Hashable, Sendable, JSON.Coded {
+        public let source: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore.Source
+        public var value: Int64?
+        @Named("previousValue")
+        public var previousValue: Int64?
 
-        public init(activeFlagCount: Double, archivedFlagCount: Double, packSizeInBytes: Double, segmentCount: Double, configUpdatedAt: Double? = nil, packRevision: Double? = nil) {
-            self.activeFlagCount = activeFlagCount
-            self.archivedFlagCount = archivedFlagCount
-            self.packSizeInBytes = packSizeInBytes
-            self.segmentCount = segmentCount
-            self.configUpdatedAt = configUpdatedAt
-            self.packRevision = packRevision
+        public init(value: Int64? = nil, previousValue: Int64? = nil) {
+            self.value = value
+            self.previousValue = previousValue
+            self.source = .webVitals
+        }
+
+        private init(source: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore.Source, value: Int64?, previousValue: Int64?) {
+            self.source = source
+            self.value = value
+            self.previousValue = previousValue
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Settings.Reply.Update {
-    public enum TypeName: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case settings
+extension VercelContracts1.V1.Deployments.Checks.Request.Update.Output {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Metrics: Hashable, Sendable, JSON.Coded {
+        @Named("FCP")
+        public var fcp: Vercel.CLS
+        @Named("LCP")
+        public var lcp: Vercel.CLS
+        @Named("CLS")
+        public var cls: Vercel.CLS
+        @Named("TBT")
+        public var tbt: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT
+        @Named("virtualExperienceScore")
+        public var virtualExperienceScore: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore?
+
+        public init(
+            fcp: Vercel.CLS,
+            lcp: Vercel.CLS,
+            cls: Vercel.CLS,
+            tbt: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.TBT,
+            virtualExperienceScore: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics.VirtualExperienceScore? = nil
+        ) {
+            self.fcp = fcp
+            self.lcp = lcp
+            self.cls = cls
+            self.tbt = tbt
+            self.virtualExperienceScore = virtualExperienceScore
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request.Update {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case running
+        case completed
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request.Update {
+    public enum Conclusion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case canceled
+        case failed
+        case neutral
+        case succeeded
+        case skipped
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Checks.Request.Update {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Output: Hashable, Sendable, JSON.Coded {
+        public var metrics: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics?
+
+        public init(metrics: VercelContracts1.V1.Deployments.Checks.Request.Update.Output.Metrics? = nil) {
+            self.metrics = metrics
+        }
     }
 }

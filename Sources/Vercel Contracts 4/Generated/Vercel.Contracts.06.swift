@@ -1,161 +1,243 @@
-public import Coder
 import Coder_Macros
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension VercelContracts4.V1.Observability {
+extension VercelContracts4.V1.Kms {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Metrics: Metrics.Interface, Sendable {
+    public struct Issuers: Issuers.Interface, Sendable {
         public protocol Interface {
-            var schema: VercelContracts4.V1.Observability.Metrics.Schema { get }
-            var attributes: VercelContracts4.V1.Observability.Metrics.Attributes { get }
-            var metadata: VercelContracts4.V1.Observability.Metrics.Metadata { get }
-            func create(
-                _ query: VercelContracts4.V1.Observability.Metrics.Request.CreateQuery,
-                _ request: VercelContracts4.V1.Observability.Metrics.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts4.V1.Observability.Metrics.Reply.Create
+            var sign: VercelContracts4.V1.Kms.Issuers.Sign { get }
+            var keys: VercelContracts4.V1.Kms.Issuers.Keys { get }
+            var policies: VercelContracts4.V1.Kms.Issuers.Policies { get }
+            func list(_ query: VercelContracts4.V1.Kms.Issuers.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts4.V1.Kms.Issuers.Reply.List
+            func create(_ query: VercelContracts4.V1.Kms.Issuers.Request.CreateQuery, _ request: VercelContracts4.V1.Kms.Issuers.Request.Create) async throws(Vercel.Failure) -> Vercel.Issuers
+            func get(issuerId: String, _ query: VercelContracts4.V1.Kms.Issuers.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.Issuers
+            func update(
+                issuerId: String,
+                _ query: VercelContracts4.V1.Kms.Issuers.Request.UpdateQuery,
+                _ request: VercelContracts4.V1.Kms.Issuers.Request.Update
+            ) async throws(Vercel.Failure) -> Vercel.Issuers
+            func delete(issuerId: String, _ query: VercelContracts4.V1.Kms.Issuers.Request.DeleteQuery) async throws(Vercel.Failure)
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics: HTTP.Interface {}
+extension VercelContracts4.V1.Kms.Issuers: HTTP.Interface {}
 
-extension VercelContracts4.V1.Observability.Metrics.Create: HTTP.Operation {
+extension VercelContracts4.V1.Kms.Issuers.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/kms/issuers"
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Request.ListQuery.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/observability/metrics"
-        HTTP.Query.form(VercelContracts4.V1.Observability.Metrics.Request.CreateQuery.self)
-        HTTP.Body.json(VercelContracts4.V1.Observability.Metrics.Request.Create.self)
+        "v1/kms/issuers"
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Kms.Issuers.Request.Create.self)
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/kms/issuers"
+        \.issuerId
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Request.GetQuery.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "v1/kms/issuers"
+        \.issuerId
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Request.UpdateQuery.self)
+        HTTP.Body.json(VercelContracts4.V1.Kms.Issuers.Request.Update.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/kms/issuers"
+        \.issuerId
+        HTTP.Query.form(VercelContracts4.V1.Kms.Issuers.Request.DeleteQuery.self)
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers {
     public enum Request {}
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request {
+extension VercelContracts4.V1.Kms.Issuers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var next: String?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(limit: Int64? = nil, next: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.limit = limit
+            self.next = next
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
-        public var teamId: String
+        public var teamId: String?
+        public var slug: String?
 
-        public init(teamId: String) {
+        public init(teamId: String? = nil, slug: String? = nil) {
             self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request {
+extension VercelContracts4.V1.Kms.Issuers.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var metrics: [String: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics]
-        public var scope: VercelContracts4.V1.Observability.Metrics.Request.Create.Scope
-        @Named("timeRange")
-        public var timeRange: VercelContracts4.V1.Observability.Metrics.Request.Create.TimeRange
-        @Named("bucketSeconds")
-        public var bucketSeconds: Double?
-        @Named("calendarBucket")
-        public var calendarBucket: VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket?
-        @Named("groupBy")
-        public var groupBy: [String]?
-        public var filter: String?
-        public var formulas: [String: String]?
-        public var outputs: [String]?
-        @Named("rowLimit")
-        public var rowLimit: Double?
-        @Named("orderBy")
-        public var orderBy: [VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy]?
-        @Named("rowLimitPerGroup")
-        public var rowLimitPerGroup: VercelContracts4.V1.Observability.Metrics.Request.Create.RowLimitPerGroup?
-        @Named("seriesSelection")
-        public var seriesSelection: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection?
-        public var cursor: String?
+        public var name: String
+        public var algorithm: VercelContracts4.V1.Kms.Issuers.Request.Create.Algorithm?
+        @Named("claimsSchema")
+        public var claimsSchema: JSON?
+        public var policy: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy?
+        @Named("importKey")
+        public var importKey: String?
+        @Named("importKeyId")
+        public var importKeyId: String?
 
         public init(
-            metrics: [String: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics],
-            scope: VercelContracts4.V1.Observability.Metrics.Request.Create.Scope,
-            timeRange: VercelContracts4.V1.Observability.Metrics.Request.Create.TimeRange,
-            bucketSeconds: Double? = nil,
-            calendarBucket: VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket? = nil,
-            groupBy: [String]? = nil,
-            filter: String? = nil,
-            formulas: [String: String]? = nil,
-            outputs: [String]? = nil,
-            rowLimit: Double? = nil,
-            orderBy: [VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy]? = nil,
-            rowLimitPerGroup: VercelContracts4.V1.Observability.Metrics.Request.Create.RowLimitPerGroup? = nil,
-            seriesSelection: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection? = nil,
-            cursor: String? = nil
+            name: String,
+            algorithm: VercelContracts4.V1.Kms.Issuers.Request.Create.Algorithm? = nil,
+            claimsSchema: JSON? = nil,
+            policy: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy? = nil,
+            importKey: String? = nil,
+            importKeyId: String? = nil
         ) {
-            self.metrics = metrics
-            self.scope = scope
-            self.timeRange = timeRange
-            self.bucketSeconds = bucketSeconds
-            self.calendarBucket = calendarBucket
-            self.groupBy = groupBy
-            self.filter = filter
-            self.formulas = formulas
-            self.outputs = outputs
-            self.rowLimit = rowLimit
-            self.orderBy = orderBy
-            self.rowLimitPerGroup = rowLimitPerGroup
-            self.seriesSelection = seriesSelection
-            self.cursor = cursor
+            self.name = name
+            self.algorithm = algorithm
+            self.claimsSchema = claimsSchema
+            self.policy = policy
+            self.importKey = importKey
+            self.importKeyId = importKeyId
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        @Named("claimsSchema")
+        public var claimsSchema: JSON?
+
+        public init(name: String? = nil, claimsSchema: JSON? = nil) {
+            self.name = name
+            self.claimsSchema = claimsSchema
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
+
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
+        }
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers {
     public enum Reply {}
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Reply {
+extension VercelContracts4.V1.Kms.Issuers.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var summary: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Summary]
-        @Named("queryId")
-        public var queryId: String
-        public var meta: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta
-        public var series: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Series]?
-        public var pagination: VercelContracts4.V1.Observability.Metrics.Reply.Create.Pagination?
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var issuers: [Vercel.Issuers]
+        public var pagination: Vercel.Pagination2
 
-        public init(
-            summary: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Summary],
-            queryId: String,
-            meta: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta,
-            series: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Series]? = nil,
-            pagination: VercelContracts4.V1.Observability.Metrics.Reply.Create.Pagination? = nil
-        ) {
-            self.summary = summary
-            self.queryId = queryId
-            self.meta = meta
-            self.series = series
+        public init(issuers: [Vercel.Issuers], pagination: Vercel.Pagination2) {
+            self.issuers = issuers
             self.pagination = pagination
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket.Unit {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Algorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "day": .day
-            case "week": .week
-            case "month": .month
-            case "year": .year
+            case "RS256": .rs256
+            case "RS384": .rs384
+            case "RS512": .rs512
+            case "PS256": .ps256
+            case "PS384": .ps384
+            case "PS512": .ps512
+            case "ES256": .es256
+            case "ES384": .es384
+            case "ES512": .es512
             default: .other(rawValue)
             }
     }
@@ -164,117 +246,66 @@ extension VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucke
 
     public var description: String {
         switch self {
-        case .day: "day"
-        case .week: "week"
-        case .month: "month"
-        case .year: "year"
+        case .rs256: "RS256"
+        case .rs384: "RS384"
+        case .rs512: "RS512"
+        case .ps256: "PS256"
+        case .ps384: "PS384"
+        case .ps512: "PS512"
+        case .es256: "ES256"
+        case .es384: "ES384"
+        case .es512: "ES512"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket {
-    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case day
-        case week
-        case month
-        case year
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per.Aggregation {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "count": .count
-            case "sum": .sum
-            case "avg": .avg
-            case "min": .min
-            case "max": .max
-            case "p50": .p50
-            case "p75": .p75
-            case "p90": .p90
-            case "p95": .p95
-            case "p99": .p99
-            case "stddev": .stddev
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .count: "count"
-        case .sum: "sum"
-        case .avg: "avg"
-        case .min: "min"
-        case .max: "max"
-        case .p50: "p50"
-        case .p75: "p75"
-        case .p90: "p90"
-        case .p95: "p95"
-        case .p99: "p99"
-        case .stddev: "stddev"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per {
-    public enum Aggregation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case count
-        case sum
-        case avg
-        case min
-        case max
-        case p50
-        case p75
-        case p90
-        case p95
-        case p99
-        case stddev
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique.Aggregation {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant.Kind {
     public var description: String { rawValue }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique {
-    public enum Aggregation: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case unique
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case projectGrant = "project-grant"
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton.Aggregation {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant.Kind {
     public var description: String { rawValue }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton {
-    public enum Aggregation: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case singleton
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case connexGrant = "connex-grant"
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant.Kind {
+    public var description: String { rawValue }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant {
+    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case integrationTokensGrant = "integration-tokens-grant"
+    }
+}
+
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy {
     public static var coder: Vercel.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["aggregation"] == .string("unique") { return .unique(try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique.coder.parse(json: json)) }
-                if json.isObject && json["aggregation"] == .string("singleton") {
-                    return .singleton(try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton.coder.parse(json: json))
+                if json.isObject && json["kind"] == .string("project-grant") { return .projectGrant(try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant.coder.parse(json: json)) }
+                if json.isObject && json["kind"] == .string("connex-grant") { return .connexGrant(try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant.coder.parse(json: json)) }
+                if json.isObject && json["kind"] == .string("integration-tokens-grant") {
+                    return .integrationTokensGrant(try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant.coder.parse(json: json))
                 }
-                if json.isObject && Vercel.has(json, ["metric", "aggregation"]) { return .per(try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .per(let value): try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per.coder.json(value)
-                case .unique(let value): try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique.coder.json(value)
-                case .singleton(let value): try VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton.coder.json(value)
+                case .projectGrant(let value): try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant.coder.json(value)
+                case .connexGrant(let value): try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant.coder.json(value)
+                case .integrationTokensGrant(let value): try VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -282,707 +313,102 @@ extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics {
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Per: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public var aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per.Aggregation
-        public var per: String?
-        public var normalize: String?
-        public var filter: String?
+    public struct ProjectGrant: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant.Kind
+        @Named("teamId")
+        public var teamId: String
+        @Named("projectId")
+        public var projectId: String
+        public var environments: [String]
+        @Named("tokenClaims")
+        public var tokenClaims: JSON?
 
-        public init(
-            metric: String,
-            aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per.Aggregation,
-            per: String? = nil,
-            normalize: String? = nil,
-            filter: String? = nil
-        ) {
-            self.metric = metric
-            self.aggregation = aggregation
-            self.per = per
-            self.normalize = normalize
-            self.filter = filter
+        public init(teamId: String, projectId: String, environments: [String], tokenClaims: JSON? = nil) {
+            self.teamId = teamId
+            self.projectId = projectId
+            self.environments = environments
+            self.tokenClaims = tokenClaims
+            self.kind = .projectGrant
+        }
+
+        private init(kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant.Kind, teamId: String, projectId: String, environments: [String], tokenClaims: JSON?) {
+            self.kind = kind
+            self.teamId = teamId
+            self.projectId = projectId
+            self.environments = environments
+            self.tokenClaims = tokenClaims
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Unique: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public let aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique.Aggregation
-        public var dimensions: [String]
-        public var filter: String?
+    public struct ConnexGrant: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant.Kind
+        @Named("clientId")
+        public var clientId: String
+        @Named("tokenClaims")
+        public var tokenClaims: JSON?
 
-        public init(metric: String, dimensions: [String], filter: String? = nil) {
-            self.metric = metric
-            self.dimensions = dimensions
-            self.filter = filter
-            self.aggregation = .unique
+        public init(clientId: String, tokenClaims: JSON? = nil) {
+            self.clientId = clientId
+            self.tokenClaims = tokenClaims
+            self.kind = .connexGrant
         }
 
-        private init(metric: String, aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique.Aggregation, dimensions: [String], filter: String?) {
-            self.metric = metric
-            self.aggregation = aggregation
-            self.dimensions = dimensions
-            self.filter = filter
+        private init(kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant.Kind, clientId: String, tokenClaims: JSON?) {
+            self.kind = kind
+            self.clientId = clientId
+            self.tokenClaims = tokenClaims
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics {
+extension VercelContracts4.V1.Kms.Issuers.Request.Create.Policy {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Singleton: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public let aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton.Aggregation
-        public var dimensions: [String]
-        public var filter: String?
+    public struct IntegrationTokensGrant: Hashable, Sendable, JSON.Coded {
+        public let kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant.Kind
+        @Named("integrationId")
+        public var integrationId: String
+        @Named("tokenClaims")
+        public var tokenClaims: JSON?
 
-        public init(metric: String, dimensions: [String], filter: String? = nil) {
-            self.metric = metric
-            self.dimensions = dimensions
-            self.filter = filter
-            self.aggregation = .singleton
+        public init(integrationId: String, tokenClaims: JSON? = nil) {
+            self.integrationId = integrationId
+            self.tokenClaims = tokenClaims
+            self.kind = .integrationTokensGrant
         }
 
-        private init(metric: String, aggregation: VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton.Aggregation, dimensions: [String], filter: String?) {
-            self.metric = metric
-            self.aggregation = aggregation
-            self.dimensions = dimensions
-            self.filter = filter
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy.Direction {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
+        private init(kind: VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant.Kind, integrationId: String, tokenClaims: JSON?) {
+            self.kind = kind
+            self.integrationId = integrationId
+            self.tokenClaims = tokenClaims
         }
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy {
-    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
+extension VercelContracts4.V1.Kms.Issuers.Request.Create {
+    public enum Algorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rs256
+        case rs384
+        case rs512
+        case ps256
+        case ps384
+        case ps512
+        case es256
+        case es384
+        case es512
         case other(String)
     }
 }
 
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "exact": .exact
-            case "approximate": .approximate
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .exact: "exact"
-        case .approximate: "approximate"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy.Direction {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy {
-    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case exact
-        case approximate
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RankBy: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public var direction: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy.Direction
-
-        public init(metric: String, direction: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy.Direction) {
-            self.metric = metric
-            self.direction = direction
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CalendarBucket: Hashable, Sendable, JSON.Coded {
-        public var unit: VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket.Unit
-        public var count: Double
-        public var timezone: String
-
-        public init(unit: VercelContracts4.V1.Observability.Metrics.Request.Create.CalendarBucket.Unit, count: Double, timezone: String) {
-            self.unit = unit
-            self.count = count
-            self.timezone = timezone
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    public enum Metrics: Hashable, Sendable, JSON.Coded {
-        indirect case per(VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Per)
-        indirect case unique(VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Unique)
-        indirect case singleton(VercelContracts4.V1.Observability.Metrics.Request.Create.Metrics.Singleton)
+extension VercelContracts4.V1.Kms.Issuers.Request.Create {
+    public enum Policy: Hashable, Sendable, JSON.Coded {
+        indirect case projectGrant(VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ProjectGrant)
+        indirect case connexGrant(VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.ConnexGrant)
+        indirect case integrationTokensGrant(VercelContracts4.V1.Kms.Issuers.Request.Create.Policy.IntegrationTokensGrant)
         case other(JSON)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OrderBy: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public var direction: VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy.Direction
-
-        public init(metric: String, direction: VercelContracts4.V1.Observability.Metrics.Request.Create.OrderBy.Direction) {
-            self.metric = metric
-            self.direction = direction
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RowLimitPerGroup: Hashable, Sendable, JSON.Coded {
-        public var by: [String]
-        public var limit: Double
-
-        public init(by: [String], limit: Double) {
-            self.by = by
-            self.limit = limit
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SeriesSelection: Hashable, Sendable, JSON.Coded {
-        public var limit: Double
-        @Named("rankBy")
-        public var rankBy: [VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy]
-        public var mode: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.Mode?
-        public var remainder: String?
-
-        public init(
-            limit: Double,
-            rankBy: [VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.RankBy],
-            mode: VercelContracts4.V1.Observability.Metrics.Request.Create.SeriesSelection.Mode? = nil,
-            remainder: String? = nil
-        ) {
-            self.limit = limit
-            self.rankBy = rankBy
-            self.mode = mode
-            self.remainder = remainder
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Scope: Hashable, Sendable, JSON.Coded {
-        @Named("ownerId")
-        public var ownerId: String
-        @Named("projectIds")
-        public var projectIds: [String]?
-
-        public init(ownerId: String, projectIds: [String]? = nil) {
-            self.ownerId = ownerId
-            self.projectIds = projectIds
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TimeRange: Hashable, Sendable, JSON.Coded {
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-
-        public init(start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.start = start
-            self.end = end
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Kind {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Aggregation {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "count": .count
-            case "sum": .sum
-            case "avg": .avg
-            case "min": .min
-            case "max": .max
-            case "p50": .p50
-            case "p75": .p75
-            case "p90": .p90
-            case "p95": .p95
-            case "p99": .p99
-            case "stddev": .stddev
-            case "unique": .unique
-            case "singleton": .singleton
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .count: "count"
-        case .sum: "sum"
-        case .avg: "avg"
-        case .min: "min"
-        case .max: "max"
-        case .p50: "p50"
-        case .p75: "p75"
-        case .p90: "p90"
-        case .p95: "p95"
-        case .p99: "p99"
-        case .stddev: "stddev"
-        case .unique: "unique"
-        case .singleton: "singleton"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source.Kind {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "raw": .raw
-            case "aggregate": .aggregate
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .raw: "raw"
-        case .aggregate: "aggregate"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source {
-    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case raw
-        case aggregate
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric {
-    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case metric
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric {
-    public enum Aggregation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case count
-        case sum
-        case avg
-        case min
-        case max
-        case p50
-        case p75
-        case p90
-        case p95
-        case p99
-        case stddev
-        case unique
-        case singleton
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Source: Hashable, Sendable, JSON.Coded {
-        public var event: String
-        public var kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source.Kind
-        public var sampled: Bool?
-
-        public init(event: String, kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source.Kind, sampled: Bool? = nil) {
-            self.event = event
-            self.kind = kind
-            self.sampled = sampled
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula.Kind {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula {
-    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case formula
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["kind"] == .string("metric") { return .metric(try VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.coder.parse(json: json)) }
-                if json.isObject && json["kind"] == .string("formula") { return .formula(try VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .metric(let value): try VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.coder.json(value)
-                case .formula(let value): try VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Metric: Hashable, Sendable, JSON.Coded {
-        public let kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Kind
-        public var metric: String
-        public var aggregation: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Aggregation
-        public var unit: String
-        public var source: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source
-        public var per: String?
-        public var normalize: String?
-
-        public init(
-            metric: String,
-            aggregation: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Aggregation,
-            unit: String,
-            source: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source,
-            per: String? = nil,
-            normalize: String? = nil
-        ) {
-            self.metric = metric
-            self.aggregation = aggregation
-            self.unit = unit
-            self.source = source
-            self.per = per
-            self.normalize = normalize
-            self.kind = .metric
-        }
-
-        private init(
-            kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Kind,
-            metric: String,
-            aggregation: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Aggregation,
-            unit: String,
-            source: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric.Source,
-            per: String?,
-            normalize: String?
-        ) {
-            self.kind = kind
-            self.metric = metric
-            self.aggregation = aggregation
-            self.unit = unit
-            self.source = source
-            self.per = per
-            self.normalize = normalize
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Formula: Hashable, Sendable, JSON.Coded {
-        public let kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula.Kind
-        @Named("dependsOn")
-        public var dependsOn: [String]
-
-        public init(dependsOn: [String]) {
-            self.dependsOn = dependsOn
-            self.kind = .formula
-        }
-
-        private init(kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula.Kind, dependsOn: [String]) {
-            self.kind = kind
-            self.dependsOn = dependsOn
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources.Kind {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "raw": .raw
-            case "aggregate": .aggregate
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .raw: "raw"
-        case .aggregate: "aggregate"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources {
-    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case raw
-        case aggregate
-        case other(String)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Statistics: Hashable, Sendable, JSON.Coded {
-        @Named("elapsedMs")
-        public var elapsedMs: Double
-        @Named("databaseElapsedMs")
-        public var databaseElapsedMs: Double
-        @Named("rowsRead")
-        public var rowsRead: Double
-        @Named("bytesRead")
-        public var bytesRead: Double
-
-        public init(elapsedMs: Double, databaseElapsedMs: Double, rowsRead: Double, bytesRead: Double) {
-            self.elapsedMs = elapsedMs
-            self.databaseElapsedMs = databaseElapsedMs
-            self.rowsRead = rowsRead
-            self.bytesRead = bytesRead
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    public enum Outputs: Hashable, Sendable, JSON.Coded {
-        indirect case metric(VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Metric)
-        indirect case formula(VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs.Formula)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Sources: Hashable, Sendable, JSON.Coded {
-        public var event: String
-        public var kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources.Kind
-        public var statistics: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources.Statistics
-        public var sampled: Bool?
-
-        public init(
-            event: String,
-            kind: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources.Kind,
-            statistics: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources.Statistics,
-            sampled: Bool? = nil
-        ) {
-            self.event = event
-            self.kind = kind
-            self.statistics = statistics
-            self.sampled = sampled
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Statistics: Hashable, Sendable, JSON.Coded {
-        @Named("elapsedMs")
-        public var elapsedMs: Double
-        @Named("databaseElapsedMs")
-        public var databaseElapsedMs: Double
-        @Named("rowsRead")
-        public var rowsRead: Double
-        @Named("bytesRead")
-        public var bytesRead: Double
-
-        public init(elapsedMs: Double, databaseElapsedMs: Double, rowsRead: Double, bytesRead: Double) {
-            self.elapsedMs = elapsedMs
-            self.databaseElapsedMs = databaseElapsedMs
-            self.rowsRead = rowsRead
-            self.bytesRead = bytesRead
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Projects: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var name: String
-
-        public init(id: String, name: String) {
-            self.id = id
-            self.name = name
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ExcludedIntervals: Hashable, Sendable, JSON.Coded {
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-
-        public init(start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.start = start
-            self.end = end
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct EffectiveTimeRange: Hashable, Sendable, JSON.Coded {
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-
-        public init(start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.start = start
-            self.end = end
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Series: Hashable, Sendable, JSON.Coded {
-        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var dimensions: [String: String]
-        public var values: [String: Double]
-        @Named("isRemainder")
-        public var isRemainder: Bool?
-
-        public init(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, dimensions: [String: String], values: [String: Double], isRemainder: Bool? = nil) {
-            self.timestamp = timestamp
-            self.dimensions = dimensions
-            self.values = values
-            self.isRemainder = isRemainder
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Summary: Hashable, Sendable, JSON.Coded {
-        public var dimensions: [String: String]
-        public var values: [String: Double]
-        @Named("isRemainder")
-        public var isRemainder: Bool?
-
-        public init(dimensions: [String: String], values: [String: Double], isRemainder: Bool? = nil) {
-            self.dimensions = dimensions
-            self.values = values
-            self.isRemainder = isRemainder
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create {
-    @Coded(keys: .snake)
-    public struct Pagination: Hashable, Sendable, JSON.Coded {
-        @Named("hasMore")
-        public var hasMore: Bool
-        @Named("nextCursor")
-        public var nextCursor: String?
-
-        public init(hasMore: Bool, nextCursor: String? = nil) {
-            self.hasMore = hasMore
-            self.nextCursor = nextCursor
-        }
-    }
-}
-
-extension VercelContracts4.V1.Observability.Metrics.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Meta: Hashable, Sendable, JSON.Coded {
-        public var outputs: [String: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs]
-        public var sources: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources]
-        public var statistics: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Statistics?
-        public var projects: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Projects]?
-        @Named("excludedIntervals")
-        public var excludedIntervals: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.ExcludedIntervals]?
-        @Named("effectiveTimeRange")
-        public var effectiveTimeRange: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.EffectiveTimeRange?
-
-        public init(
-            outputs: [String: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Outputs],
-            sources: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Sources],
-            statistics: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Statistics? = nil,
-            projects: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.Projects]? = nil,
-            excludedIntervals: [VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.ExcludedIntervals]? = nil,
-            effectiveTimeRange: VercelContracts4.V1.Observability.Metrics.Reply.Create.Meta.EffectiveTimeRange? = nil
-        ) {
-            self.outputs = outputs
-            self.sources = sources
-            self.statistics = statistics
-            self.projects = projects
-            self.excludedIntervals = excludedIntervals
-            self.effectiveTimeRange = effectiveTimeRange
-        }
     }
 }

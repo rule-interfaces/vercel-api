@@ -1,1 +1,0 @@
-public enum VercelContracts18 {}

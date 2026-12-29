@@ -1,22 +1,24 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_12
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V4 {
-    public struct Sandboxes: Sendable {
+extension Vercel.Path.V1 {
+    public struct LogDrain: Sendable {
         package let contract: VercelContracts.API
+        package let id: String
     }
 }
 
-extension Vercel.Path.V4 {
-    public var sandboxes: Vercel.Path.V4.Sandboxes { .init(contract: contract) }
+extension Vercel.Path.V1 {
+    public func logDrain(_ id: String) -> Vercel.Path.V1.LogDrain { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V4.Sandboxes {
-    public func create(
-        _ query: VercelContracts12.V4.Sandboxes.Request.CreateQuery,
-        _ request: VercelContracts12.V4.Sandboxes.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts12.V4.Sandboxes.Reply.Create {
-        try await self.contract.v4.sandboxes.create(query, request)
+extension Vercel.Path.V1.LogDrain {
+    public func get(includeSecrets: Bool? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.LogDrains.Reply.Get {
+        try await self.contract.v1.logDrains.get(id: self.id, VercelContracts2.V1.LogDrains.Request.GetQuery(includeSecrets: includeSecrets, teamId: teamId, slug: slug))
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.logDrains.delete(id: self.id, VercelContracts2.V1.LogDrains.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

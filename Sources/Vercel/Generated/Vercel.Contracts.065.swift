@@ -1,44 +1,40 @@
-public import Coder
-public import IETF_RFC_3339
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension Vercel.Path.V1.Installation.Billing {
-    public struct Invoices: Sendable {
+extension Vercel.Path.V1 {
+    public struct Drains: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Billing {
-    public var invoices: Vercel.Path.V1.Installation.Billing.Invoices { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1 {
+    public var drains: Vercel.Path.V1.Drains { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Installation.Billing.Invoices {
-    public func create(
-        invoiceDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-        period: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Period,
-        items: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Items],
-        externalId: String? = nil,
-        memo: String? = nil,
-        discounts: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Discounts]? = nil,
-        final: Bool? = nil,
-        test: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Billing.Invoices.Reply.Create {
-        try await self.contract.v1.installations.billing.invoices.create(
-            integrationConfigurationId: self.integrationConfigurationId,
-            VercelContracts6.V1.Installations.Billing.Invoices.Request.Create(
-                invoiceDate: invoiceDate,
-                period: period,
-                items: items,
-                externalId: externalId,
-                memo: memo,
-                discounts: discounts,
-                final: final,
-                test: test
+extension Vercel.Path.V1.Drains {
+    public func list(
+        projectId: String? = nil,
+        includeMetadata: Bool? = nil,
+        includeDeliveryStats: Bool? = nil,
+        includeSecrets: Bool? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Drains.Reply.List {
+        try await self.contract.v1.drains.list(
+            VercelContracts2.V1.Drains.Request.ListQuery(
+                projectId: projectId,
+                includeMetadata: includeMetadata,
+                includeDeliveryStats: includeDeliveryStats,
+                includeSecrets: includeSecrets,
+                teamId: teamId,
+                slug: slug
             )
         )
+    }
+
+    public func create(_ query: VercelContracts2.V1.Drains.Request.CreateQuery, _ request: VercelContracts2.V1.Drains.Request.Create) async throws(Vercel.Failure) -> Vercel.CreateDrainReply {
+        try await self.contract.v1.drains.create(query, request)
     }
 }

@@ -1,37 +1,31 @@
-public import HTTP
-public import HTTP_Router_Stream
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension Vercel.Path.V2.Sandboxes.Session {
-    public struct Cmd: Sendable {
+extension Vercel.Path.V1.Vcr.RepositoryStep {
+    public struct Images: Sendable {
         package let contract: VercelContracts.API
-        package let sessionId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session {
-    public var cmd: Vercel.Path.V2.Sandboxes.Session.Cmd { .init(contract: contract, sessionId: sessionId) }
+extension Vercel.Path.V1.Vcr.RepositoryStep {
+    public var images: Vercel.Path.V1.Vcr.RepositoryStep.Images { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session.Cmd {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Cmd.Reply.GetSessionIdQuery {
-        try await self.contract.v2.sandboxes.sessions.cmd.get(sessionId: self.sessionId, VercelContracts9.V2.Sandboxes.Sessions.Cmd.Request.GetSessionIdQuery(teamId: teamId, slug: slug))
-    }
-
-    public func create(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Cmd.Request.CreateQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Cmd.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Cmd.Reply.Create {
-        try await self.contract.v2.sandboxes.sessions.cmd.create(sessionId: self.sessionId, query, request)
-    }
-
-    public func createStream(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Cmd.Request.CreateQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Cmd.Request.Create
-    ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts9.V2.Sandboxes.Sessions.Cmd.Reply.CreateStream, Vercel.Failure> {
-        try await self.contract.v2.sandboxes.sessions.cmd.createStream(sessionId: self.sessionId, query, request)
+extension Vercel.Path.V1.Vcr.RepositoryStep.Images {
+    public func list(
+        projectId: String,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        untagged: Bool? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.VcrImageList {
+        try await self.contract.v1.vcr.repository.images.list(
+            idOrName: self.idOrName,
+            VercelContracts4.V1.Vcr.Repository.Images.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, untagged: untagged, teamId: teamId, slug: slug)
+        )
     }
 }

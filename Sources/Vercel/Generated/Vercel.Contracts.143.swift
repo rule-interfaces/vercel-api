@@ -1,25 +1,24 @@
-public import Byte
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import JSON
+import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs {
-    public struct Read: Sendable {
+extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions {
+    public struct All: Sendable {
         package let contract: VercelContracts.API
-        package let sessionId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs {
-    public var read: Vercel.Path.V2.Sandboxes.Session.Fs.Read { .init(contract: contract, sessionId: sessionId) }
+extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions {
+    public var all: Vercel.Path.V1.Vcr.RepositoryStep.Permissions.All { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Session.Fs.Read {
-    public func create(
-        _ query: VercelContracts9.V2.Sandboxes.Sessions.Fs.Read.Request.CreateQuery,
-        _ request: VercelContracts9.V2.Sandboxes.Sessions.Fs.Read.Request.Create
-    ) async throws(Vercel.Failure) -> [Byte] {
-        try await self.contract.v2.sandboxes.sessions.fs.read.create(sessionId: self.sessionId, query, request)
+extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions.All {
+    public func delete(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.vcr.repository.permissions.all.delete(
+            idOrName: self.idOrName,
+            VercelContracts4.V1.Vcr.Repository.Permissions.All.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug)
+        )
     }
 }

@@ -11,71 +11,58 @@ public import JSON
 public import JSON_Macros
 public import Vercel_Types
 public import Vercel_Types_1
+public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension VercelContracts6.V1.GlobalConfig {
+extension VercelContracts6.V3 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Backups: Backups.Interface, Sendable {
+    public struct Sandboxes: Sandboxes.Interface, Sendable {
         public protocol Interface {
-            func get(
-                edgeConfigId: String,
-                edgeConfigBackupVersionId: String,
-                _ query: VercelContracts6.V1.GlobalConfig.Backups.Request.GetQuery
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.GlobalConfig.Backups.Reply.Get
-            func restore(
-                edgeConfigId: String,
-                edgeConfigBackupVersionId: String,
-                _ query: VercelContracts6.V1.GlobalConfig.Backups.Request.RestoreQuery
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.GlobalConfig.Backups.Reply.Restore
-            func list(edgeConfigId: String, _ query: VercelContracts6.V1.GlobalConfig.Backups.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts6.V1.GlobalConfig.Backups.Reply.List
+            var sessions: VercelContracts6.V3.Sandboxes.Sessions { get }
+            func create(
+                _ query: VercelContracts6.V3.Sandboxes.Request.CreateQuery,
+                _ request: VercelContracts6.V3.Sandboxes.Request.Create
+            ) async throws(Vercel.Failure) -> Vercel.CreateSandboxesV2Reply
+            func fork(
+                name: String,
+                _ query: VercelContracts6.V3.Sandboxes.Request.ForkQuery,
+                _ request: VercelContracts6.V3.Sandboxes.Request.Fork
+            ) async throws(Vercel.Failure) -> Vercel.CreateSandboxesV2Reply
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups: HTTP.Interface {}
+extension VercelContracts6.V3.Sandboxes: HTTP.Interface {}
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/global-config"
-        \.edgeConfigId
-        "backups"
-        \.edgeConfigBackupVersionId
-        HTTP.Query.form(VercelContracts6.V1.GlobalConfig.Backups.Request.GetQuery.self)
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Restore: HTTP.Operation {
+extension VercelContracts6.V3.Sandboxes.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/global-config"
-        \.edgeConfigId
-        "backups"
-        \.edgeConfigBackupVersionId
-        "restore"
-        HTTP.Query.form(VercelContracts6.V1.GlobalConfig.Backups.Request.RestoreQuery.self)
+        "v3/sandboxes"
+        HTTP.Query.form(VercelContracts6.V3.Sandboxes.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts6.V3.Sandboxes.Request.Create.self)
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.List: HTTP.Operation {
+extension VercelContracts6.V3.Sandboxes.Fork: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/global-config"
-        \.edgeConfigId
-        "backups"
-        HTTP.Query.form(VercelContracts6.V1.GlobalConfig.Backups.Request.ListQuery.self)
+        .post
+        "v3/sandboxes"
+        \.name
+        "fork"
+        HTTP.Query.form(VercelContracts6.V3.Sandboxes.Request.ForkQuery.self)
+        HTTP.Body.json(VercelContracts6.V3.Sandboxes.Request.Fork.self)
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups {
+extension VercelContracts6.V3.Sandboxes {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Request {
+extension VercelContracts6.V3.Sandboxes.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
@@ -87,377 +74,509 @@ extension VercelContracts6.V1.GlobalConfig.Backups.Request {
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Request {
+extension VercelContracts6.V3.Sandboxes.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        @Named("networkPolicy")
+        public var networkPolicy: Vercel.NetworkPolicy?
+        public var architecture: VercelContracts6.V3.Sandboxes.Request.Create.Architecture?
+        public var resources: Vercel.Resources2?
+        public var source: Vercel.Source4?
+        public var credentials: Vercel.Credentials?
+        @Named("projectId")
+        public var projectId: String?
+        public var ports: [Int64]?
+        public var image: String?
+        public var timeout: Int64?
+        public var env: [String: String]?
+        public var mounts: [String: Vercel.Mounts]?
+        public var region: VercelContracts6.V3.Sandboxes.Request.Create.Region?
+        @Named("failoverRegions")
+        public var failoverRegions: [VercelContracts6.V3.Sandboxes.Request.Create.FailoverRegions]?
+        @Named("networkId")
+        public var networkId: String?
+        public var name: String?
+        public var persistent: Bool?
+        @Named("snapshotExpiration")
+        public var snapshotExpiration: Int64?
+        @Named("expiryNotificationLeadTime")
+        public var expiryNotificationLeadTime: Int64?
+        @Named("keepLastSnapshots")
+        public var keepLastSnapshots: Vercel.KeepLastSnapshots?
+        public var tags: [String: String]?
+
+        public init(
+            networkPolicy: Vercel.NetworkPolicy? = nil,
+            architecture: VercelContracts6.V3.Sandboxes.Request.Create.Architecture? = nil,
+            resources: Vercel.Resources2? = nil,
+            source: Vercel.Source4? = nil,
+            credentials: Vercel.Credentials? = nil,
+            projectId: String? = nil,
+            ports: [Int64]? = nil,
+            image: String? = nil,
+            timeout: Int64? = nil,
+            env: [String: String]? = nil,
+            mounts: [String: Vercel.Mounts]? = nil,
+            region: VercelContracts6.V3.Sandboxes.Request.Create.Region? = nil,
+            failoverRegions: [VercelContracts6.V3.Sandboxes.Request.Create.FailoverRegions]? = nil,
+            networkId: String? = nil,
+            name: String? = nil,
+            persistent: Bool? = nil,
+            snapshotExpiration: Int64? = nil,
+            expiryNotificationLeadTime: Int64? = nil,
+            keepLastSnapshots: Vercel.KeepLastSnapshots? = nil,
+            tags: [String: String]? = nil
+        ) {
+            self.networkPolicy = networkPolicy
+            self.architecture = architecture
+            self.resources = resources
+            self.source = source
+            self.credentials = credentials
+            self.projectId = projectId
+            self.ports = ports
+            self.image = image
+            self.timeout = timeout
+            self.env = env
+            self.mounts = mounts
+            self.region = region
+            self.failoverRegions = failoverRegions
+            self.networkId = networkId
+            self.name = name
+            self.persistent = persistent
+            self.snapshotExpiration = snapshotExpiration
+            self.expiryNotificationLeadTime = expiryNotificationLeadTime
+            self.keepLastSnapshots = keepLastSnapshots
+            self.tags = tags
+        }
+    }
+}
+
+extension VercelContracts6.V3.Sandboxes.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct RestoreQuery: Hashable, Sendable, Form.Coded {
+    public struct ForkQuery: Hashable, Sendable, Form.Coded {
+        @Named("projectId")
+        public var projectId: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.projectId = projectId
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var next: String?
-        public var limit: Double?
-        public var metadata: String?
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(next: String? = nil, limit: Double? = nil, metadata: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.next = next
-            self.limit = limit
-            self.metadata = metadata
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups {
-    public enum Reply {}
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply {
-    public enum Get: Hashable, Sendable, JSON.Coded {
-        indirect case object(VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object)
-        indirect case object2(VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2)
-        case other(JSON)
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply {
+extension VercelContracts6.V3.Sandboxes.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Restore: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        @Named("previousDigest")
-        public var previousDigest: String
-        @Named("restoredFrom")
-        public var restoredFrom: String
-        public let status: VercelContracts6.V1.GlobalConfig.Backups.Reply.Restore.Status
-
-        public init(digest: String, previousDigest: String, restoredFrom: String) {
-            self.digest = digest
-            self.previousDigest = previousDigest
-            self.restoredFrom = restoredFrom
-            self.status = .ok
-        }
-
-        private init(digest: String, previousDigest: String, restoredFrom: String, status: VercelContracts6.V1.GlobalConfig.Backups.Reply.Restore.Status) {
-            self.digest = digest
-            self.previousDigest = previousDigest
-            self.restoredFrom = restoredFrom
-            self.status = status
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var backups: [VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Backups]
-        public var pagination: VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Pagination
-
-        public init(backups: [VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Backups], pagination: VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Pagination) {
-            self.backups = backups
-            self.pagination = pagination
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Backup {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Items: Hashable, Sendable, JSON.Coded {
-        @Named("createdAt")
-        public var createdAt: Double
-        @Named("updatedAt")
-        public var updatedAt: Double
-        public var description: String?
-        public var value: Vercel.GlobalConfigItemValue?
-
-        public init(createdAt: Double, updatedAt: Double, description: String? = nil, value: Vercel.GlobalConfigItemValue? = nil) {
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.description = description
-            self.value = value
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Backup: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        public var items: [String: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Backup.Items]
-        public var slug: String
-        @Named("updatedAt")
-        public var updatedAt: Double
-
-        public init(digest: String, items: [String: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Backup.Items], slug: String, updatedAt: Double) {
-            self.digest = digest
-            self.items = items
-            self.slug = slug
-            self.updatedAt = updatedAt
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Metadata: Hashable, Sendable, JSON.Coded {
-        @Named("itemsBytes")
-        public var itemsBytes: Double?
-        @Named("itemsCount")
-        public var itemsCount: Double?
-        @Named("updatedAt")
-        public var updatedAt: String?
-        @Named("updatedBy")
-        public var updatedBy: String?
-
-        public init(itemsBytes: Double? = nil, itemsCount: Double? = nil, updatedAt: String? = nil, updatedBy: String? = nil) {
-            self.itemsBytes = itemsBytes
-            self.itemsCount = itemsCount
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct User: Hashable, Sendable, JSON.Coded {
-        public var email: String
-        public var id: String
-        public var username: String
-        public var avatar: String?
+    public struct Fork: Hashable, Sendable, JSON.Coded {
+        @Named("networkPolicy")
+        public var networkPolicy: Vercel.NetworkPolicy?
+        public var resources: Vercel.Resources2?
+        public var ports: [Int64]?
+        public var image: String?
+        public var timeout: Int64?
+        public var env: [String: String]?
+        public var mounts: [String: Vercel.Mounts]?
+        public var region: VercelContracts6.V3.Sandboxes.Request.Fork.Region?
+        @Named("failoverRegions")
+        public var failoverRegions: [VercelContracts6.V3.Sandboxes.Request.Fork.FailoverRegions]?
+        @Named("networkId")
+        public var networkId: String?
         public var name: String?
+        public var persistent: Bool?
+        @Named("snapshotExpiration")
+        public var snapshotExpiration: Int64?
+        @Named("expiryNotificationLeadTime")
+        public var expiryNotificationLeadTime: Int64?
+        @Named("keepLastSnapshots")
+        public var keepLastSnapshots: Vercel.KeepLastSnapshots2?
+        public var tags: [String: String]?
 
-        public init(email: String, id: String, username: String, avatar: String? = nil, name: String? = nil) {
-            self.email = email
-            self.id = id
-            self.username = username
-            self.avatar = avatar
+        public init(
+            networkPolicy: Vercel.NetworkPolicy? = nil,
+            resources: Vercel.Resources2? = nil,
+            ports: [Int64]? = nil,
+            image: String? = nil,
+            timeout: Int64? = nil,
+            env: [String: String]? = nil,
+            mounts: [String: Vercel.Mounts]? = nil,
+            region: VercelContracts6.V3.Sandboxes.Request.Fork.Region? = nil,
+            failoverRegions: [VercelContracts6.V3.Sandboxes.Request.Fork.FailoverRegions]? = nil,
+            networkId: String? = nil,
+            name: String? = nil,
+            persistent: Bool? = nil,
+            snapshotExpiration: Int64? = nil,
+            expiryNotificationLeadTime: Int64? = nil,
+            keepLastSnapshots: Vercel.KeepLastSnapshots2? = nil,
+            tags: [String: String]? = nil
+        ) {
+            self.networkPolicy = networkPolicy
+            self.resources = resources
+            self.ports = ports
+            self.image = image
+            self.timeout = timeout
+            self.env = env
+            self.mounts = mounts
+            self.region = region
+            self.failoverRegions = failoverRegions
+            self.networkId = networkId
             self.name = name
+            self.persistent = persistent
+            self.snapshotExpiration = snapshotExpiration
+            self.expiryNotificationLeadTime = expiryNotificationLeadTime
+            self.keepLastSnapshots = keepLastSnapshots
+            self.tags = tags
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Backup {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Items: Hashable, Sendable, JSON.Coded {
-        @Named("createdAt")
-        public var createdAt: Double
-        @Named("updatedAt")
-        public var updatedAt: Double
-        public var description: String?
-        public var value: Vercel.GlobalConfigItemValue?
-
-        public init(createdAt: Double, updatedAt: Double, description: String? = nil, value: Vercel.GlobalConfigItemValue? = nil) {
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.description = description
-            self.value = value
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Backup: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        public var items: [String: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Backup.Items]
-        public var slug: String
-        @Named("updatedAt")
-        public var updatedAt: Double
-
-        public init(digest: String, items: [String: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Backup.Items], slug: String, updatedAt: Double) {
-            self.digest = digest
-            self.items = items
-            self.slug = slug
-            self.updatedAt = updatedAt
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Metadata: Hashable, Sendable, JSON.Coded {
-        @Named("itemsBytes")
-        public var itemsBytes: Double?
-        @Named("itemsCount")
-        public var itemsCount: Double?
-        @Named("updatedAt")
-        public var updatedAt: String?
-        @Named("updatedBy")
-        public var updatedBy: String?
-
-        public init(itemsBytes: Double? = nil, itemsCount: Double? = nil, updatedAt: String? = nil, updatedBy: String? = nil) {
-            self.itemsBytes = itemsBytes
-            self.itemsCount = itemsCount
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct User: Hashable, Sendable, JSON.Coded {
-        public var email: String
-        public var id: String
-        public var username: String
-        public var avatar: String?
-        public var name: String?
-
-        public init(email: String, id: String, username: String, avatar: String? = nil, name: String? = nil) {
-            self.email = email
-            self.id = id
-            self.username = username
-            self.avatar = avatar
-            self.name = name
-        }
-    }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get {
-    public static var coder: Vercel.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Vercel.has(json, ["backup", "id", "lastModified", "metadata", "user"]) {
-                    return .object2(try VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.coder.parse(json: json))
-                }
-                if json.isObject && Vercel.has(json, ["backup", "id", "lastModified", "metadata"]) {
-                    return .object(try VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .object(let value): try VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.coder.json(value)
-                case .object2(let value): try VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.coder.json(value)
-                case .other(let value): value
-                }
+extension VercelContracts6.V3.Sandboxes.Request.Create.Architecture {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "amd64": .amd64
+            case "arm64": .arm64
+            default: .other(rawValue)
             }
-        )
     }
-}
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public var backup: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Backup
-        public var id: String
-        @Named("lastModified")
-        public var lastModified: Double
-        public var metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Metadata
-        public var user: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.User?
+    public var rawValue: String { description }
 
-        public init(
-            backup: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Backup,
-            id: String,
-            lastModified: Double,
-            metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.Metadata,
-            user: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object.User? = nil
-        ) {
-            self.backup = backup
-            self.id = id
-            self.lastModified = lastModified
-            self.metadata = metadata
-            self.user = user
+    public var description: String {
+        switch self {
+        case .amd64: "amd64"
+        case .arm64: "arm64"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object2: Hashable, Sendable, JSON.Coded {
-        public var backup: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Backup
-        public var id: String
-        @Named("lastModified")
-        public var lastModified: Double
-        public var metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Metadata
-        public var user: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.User
+extension VercelContracts6.V3.Sandboxes.Request.Create.Region {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "iad1": .iad1
+            case "sfo1": .sfo1
+            case "cle1": .cle1
+            case "cdg1": .cdg1
+            case "fra1": .fra1
+            case "arn1": .arn1
+            case "sin1": .sin1
+            case "pdx1": .pdx1
+            case "lhr1": .lhr1
+            case "icn1": .icn1
+            case "bom1": .bom1
+            case "cpt1": .cpt1
+            case "dub1": .dub1
+            case "gru1": .gru1
+            case "hkg1": .hkg1
+            case "syd1": .syd1
+            case "yul1": .yul1
+            case "hnd1": .hnd1
+            case "kix1": .kix1
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            backup: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Backup,
-            id: String,
-            lastModified: Double,
-            metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.Metadata,
-            user: VercelContracts6.V1.GlobalConfig.Backups.Reply.Get.Object2.User
-        ) {
-            self.backup = backup
-            self.id = id
-            self.lastModified = lastModified
-            self.metadata = metadata
-            self.user = user
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .iad1: "iad1"
+        case .sfo1: "sfo1"
+        case .cle1: "cle1"
+        case .cdg1: "cdg1"
+        case .fra1: "fra1"
+        case .arn1: "arn1"
+        case .sin1: "sin1"
+        case .pdx1: "pdx1"
+        case .lhr1: "lhr1"
+        case .icn1: "icn1"
+        case .bom1: "bom1"
+        case .cpt1: "cpt1"
+        case .dub1: "dub1"
+        case .gru1: "gru1"
+        case .hkg1: "hkg1"
+        case .syd1: "syd1"
+        case .yul1: "yul1"
+        case .hnd1: "hnd1"
+        case .kix1: "kix1"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Restore.Status {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.Restore {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ok
+extension VercelContracts6.V3.Sandboxes.Request.Create.FailoverRegions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "iad1": .iad1
+            case "sfo1": .sfo1
+            case "cle1": .cle1
+            case "cdg1": .cdg1
+            case "fra1": .fra1
+            case "arn1": .arn1
+            case "sin1": .sin1
+            case "pdx1": .pdx1
+            case "lhr1": .lhr1
+            case "icn1": .icn1
+            case "bom1": .bom1
+            case "cpt1": .cpt1
+            case "dub1": .dub1
+            case "gru1": .gru1
+            case "hkg1": .hkg1
+            case "syd1": .syd1
+            case "yul1": .yul1
+            case "hnd1": .hnd1
+            case "kix1": .kix1
+            default: .other(rawValue)
+            }
     }
-}
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Backups {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Metadata: Hashable, Sendable, JSON.Coded {
-        @Named("itemsBytes")
-        public var itemsBytes: Double?
-        @Named("itemsCount")
-        public var itemsCount: Double?
-        @Named("updatedAt")
-        public var updatedAt: String?
-        @Named("updatedBy")
-        public var updatedBy: String?
+    public var rawValue: String { description }
 
-        public init(itemsBytes: Double? = nil, itemsCount: Double? = nil, updatedAt: String? = nil, updatedBy: String? = nil) {
-            self.itemsBytes = itemsBytes
-            self.itemsCount = itemsCount
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
+    public var description: String {
+        switch self {
+        case .iad1: "iad1"
+        case .sfo1: "sfo1"
+        case .cle1: "cle1"
+        case .cdg1: "cdg1"
+        case .fra1: "fra1"
+        case .arn1: "arn1"
+        case .sin1: "sin1"
+        case .pdx1: "pdx1"
+        case .lhr1: "lhr1"
+        case .icn1: "icn1"
+        case .bom1: "bom1"
+        case .cpt1: "cpt1"
+        case .dub1: "dub1"
+        case .gru1: "gru1"
+        case .hkg1: "hkg1"
+        case .syd1: "syd1"
+        case .yul1: "yul1"
+        case .hnd1: "hnd1"
+        case .kix1: "kix1"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Backups: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        @Named("lastModified")
-        public var lastModified: Double
-        public var metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Backups.Metadata?
+extension VercelContracts6.V3.Sandboxes.Request.Create {
+    public enum Architecture: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case amd64
+        case arm64
+        case other(String)
+    }
+}
 
-        public init(id: String, lastModified: Double, metadata: VercelContracts6.V1.GlobalConfig.Backups.Reply.List.Backups.Metadata? = nil) {
-            self.id = id
-            self.lastModified = lastModified
-            self.metadata = metadata
+extension VercelContracts6.V3.Sandboxes.Request.Create {
+    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case iad1
+        case sfo1
+        case cle1
+        case cdg1
+        case fra1
+        case arn1
+        case sin1
+        case pdx1
+        case lhr1
+        case icn1
+        case bom1
+        case cpt1
+        case dub1
+        case gru1
+        case hkg1
+        case syd1
+        case yul1
+        case hnd1
+        case kix1
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V3.Sandboxes.Request.Create {
+    public enum FailoverRegions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case iad1
+        case sfo1
+        case cle1
+        case cdg1
+        case fra1
+        case arn1
+        case sin1
+        case pdx1
+        case lhr1
+        case icn1
+        case bom1
+        case cpt1
+        case dub1
+        case gru1
+        case hkg1
+        case syd1
+        case yul1
+        case hnd1
+        case kix1
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V3.Sandboxes.Request.Fork.Region {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "iad1": .iad1
+            case "sfo1": .sfo1
+            case "cle1": .cle1
+            case "cdg1": .cdg1
+            case "fra1": .fra1
+            case "arn1": .arn1
+            case "sin1": .sin1
+            case "pdx1": .pdx1
+            case "lhr1": .lhr1
+            case "icn1": .icn1
+            case "bom1": .bom1
+            case "cpt1": .cpt1
+            case "dub1": .dub1
+            case "gru1": .gru1
+            case "hkg1": .hkg1
+            case "syd1": .syd1
+            case "yul1": .yul1
+            case "hnd1": .hnd1
+            case "kix1": .kix1
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .iad1: "iad1"
+        case .sfo1: "sfo1"
+        case .cle1: "cle1"
+        case .cdg1: "cdg1"
+        case .fra1: "fra1"
+        case .arn1: "arn1"
+        case .sin1: "sin1"
+        case .pdx1: "pdx1"
+        case .lhr1: "lhr1"
+        case .icn1: "icn1"
+        case .bom1: "bom1"
+        case .cpt1: "cpt1"
+        case .dub1: "dub1"
+        case .gru1: "gru1"
+        case .hkg1: "hkg1"
+        case .syd1: "syd1"
+        case .yul1: "yul1"
+        case .hnd1: "hnd1"
+        case .kix1: "kix1"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.GlobalConfig.Backups.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Pagination: Hashable, Sendable, JSON.Coded {
-        @Named("hasNext")
-        public var hasNext: Bool
-        public var next: String?
+extension VercelContracts6.V3.Sandboxes.Request.Fork.FailoverRegions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "iad1": .iad1
+            case "sfo1": .sfo1
+            case "cle1": .cle1
+            case "cdg1": .cdg1
+            case "fra1": .fra1
+            case "arn1": .arn1
+            case "sin1": .sin1
+            case "pdx1": .pdx1
+            case "lhr1": .lhr1
+            case "icn1": .icn1
+            case "bom1": .bom1
+            case "cpt1": .cpt1
+            case "dub1": .dub1
+            case "gru1": .gru1
+            case "hkg1": .hkg1
+            case "syd1": .syd1
+            case "yul1": .yul1
+            case "hnd1": .hnd1
+            case "kix1": .kix1
+            default: .other(rawValue)
+            }
+    }
 
-        public init(hasNext: Bool, next: String? = nil) {
-            self.hasNext = hasNext
-            self.next = next
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .iad1: "iad1"
+        case .sfo1: "sfo1"
+        case .cle1: "cle1"
+        case .cdg1: "cdg1"
+        case .fra1: "fra1"
+        case .arn1: "arn1"
+        case .sin1: "sin1"
+        case .pdx1: "pdx1"
+        case .lhr1: "lhr1"
+        case .icn1: "icn1"
+        case .bom1: "bom1"
+        case .cpt1: "cpt1"
+        case .dub1: "dub1"
+        case .gru1: "gru1"
+        case .hkg1: "hkg1"
+        case .syd1: "syd1"
+        case .yul1: "yul1"
+        case .hnd1: "hnd1"
+        case .kix1: "kix1"
+        case .other(let value): value
         }
+    }
+}
+
+extension VercelContracts6.V3.Sandboxes.Request.Fork {
+    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case iad1
+        case sfo1
+        case cle1
+        case cdg1
+        case fra1
+        case arn1
+        case sin1
+        case pdx1
+        case lhr1
+        case icn1
+        case bom1
+        case cpt1
+        case dub1
+        case gru1
+        case hkg1
+        case syd1
+        case yul1
+        case hnd1
+        case kix1
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V3.Sandboxes.Request.Fork {
+    public enum FailoverRegions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case iad1
+        case sfo1
+        case cle1
+        case cdg1
+        case fra1
+        case arn1
+        case sin1
+        case pdx1
+        case lhr1
+        case icn1
+        case bom1
+        case cpt1
+        case dub1
+        case gru1
+        case hkg1
+        case syd1
+        case yul1
+        case hnd1
+        case kix1
+        case other(String)
     }
 }

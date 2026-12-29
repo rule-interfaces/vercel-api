@@ -1,21 +1,32 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_5
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Flush: Sendable {
+extension Vercel.Path.V1.Connect {
+    public struct Network: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let networkId: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var flush: Vercel.Path.V1.Drive.Fs.Flush { .init(contract: contract, name: name) }
+extension Vercel.Path.V1.Connect {
+    public func network(_ networkId: String) -> Vercel.Path.V1.Connect.Network { .init(contract: contract, networkId: networkId) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Flush {
-    public func create(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts5.V1.Drives.Fs.Flush.Reply.Create {
-        try await self.contract.v1.drives.fs.flush.create(name: self.name, VercelContracts5.V1.Drives.Fs.Flush.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Connect.Network {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Network {
+        try await self.contract.v1.connect.networks.get(networkId: self.networkId, VercelContracts1.V1.Connect.Networks.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func update(
+        _ query: VercelContracts1.V1.Connect.Networks.Request.UpdateQuery,
+        _ request: VercelContracts1.V1.Connect.Networks.Request.Update
+    ) async throws(Vercel.Failure) -> Vercel.Network {
+        try await self.contract.v1.connect.networks.update(networkId: self.networkId, query, request)
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.connect.networks.delete(networkId: self.networkId, VercelContracts1.V1.Connect.Networks.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

@@ -1,14 +1,21 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path.V2.Project.RollingReleaseStep {
-    public struct Stage: Sendable {
+extension Vercel.Path.V1 {
+    public struct Query: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let releaseId: String
-        package let stageIndex: Int64
     }
 }
 
-extension Vercel.Path.V2.Project.RollingReleaseStep {
-    public func stage(_ stageIndex: Int64) -> Vercel.Path.V2.Project.RollingReleaseStep.Stage { .init(contract: contract, idOrName: idOrName, releaseId: releaseId, stageIndex: stageIndex) }
+extension Vercel.Path.V1 {
+    public var query: Vercel.Path.V1.Query { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Query {
+    public struct WebAnalytics: Sendable {
+        package let contract: VercelContracts.API
+    }
+}
+
+extension Vercel.Path.V1.Query {
+    public var webAnalytics: Vercel.Path.V1.Query.WebAnalytics { .init(contract: contract) }
 }

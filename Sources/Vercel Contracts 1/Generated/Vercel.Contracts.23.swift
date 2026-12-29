@@ -1,107 +1,177 @@
+public import Coder
 import Coder_Macros
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
+public import IETF_RFC_3986
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels {
+extension VercelContracts1.V1.Deployments.Integrations.Resources {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Counts: Counts.Interface, Sendable {
+    public struct Actions: Actions.Interface, Sendable {
         public protocol Interface {
-            func list(
-                idOrName: String,
-                _ query: VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Request.ListQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List
+            func update(
+                deploymentId: String,
+                integrationConfigurationId: String,
+                resourceId: String,
+                action: String,
+                _ request: VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update
+            ) async throws(Vercel.Failure)
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts: HTTP.Interface {}
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions: HTTP.Interface {}
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.List: HTTP.Operation {
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Update: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/projects"
-        \.idOrName
-        "feature-flags/labels/counts"
-        HTTP.Query.form(VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Request.ListQuery.self)
+        .patch
+        "v1/deployments"
+        \.deploymentId
+        "integrations"
+        \.integrationConfigurationId
+        "resources"
+        \.resourceId
+        "actions"
+        \.action
+        HTTP.Body.json(VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts {
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions {
     public enum Request {}
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("entityKind")
-        public var entityKind: String?
-        public var limit: Int64?
-        public var cursor: String?
-        @Named("teamId")
-        public var teamId: String?
-        public var slug: String?
-
-        public init(entityKind: String? = nil, limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.entityKind = entityKind
-            self.limit = limit
-            self.cursor = cursor
-            self.teamId = teamId
-            self.slug = slug
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts {
-    public enum Reply {}
-}
-
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply {
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var data: [VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List.Data]
-        public var pagination: VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List.Pagination
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var status: VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Status?
+        @Named("statusText")
+        public var statusText: String?
+        @Named("statusUrl")
+        public var statusUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var outcomes: [VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes]?
 
-        public init(data: [VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List.Data], pagination: VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List.Pagination) {
-            self.data = data
-            self.pagination = pagination
+        public init(
+            status: VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Status? = nil,
+            statusText: String? = nil,
+            statusUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            outcomes: [VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes]? = nil
+        ) {
+            self.status = status
+            self.statusText = statusText
+            self.statusUrl = statusUrl
+            self.outcomes = outcomes
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List {
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "running": .running
+            case "succeeded": .succeeded
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .running: "running"
+        case .succeeded: "succeeded"
+        case .failed: "failed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        @Named("attributeKey")
-        public var attributeKey: String
-        @Named("entityKind")
-        public var entityKind: String
-        public var count: Double
+    public struct SecretsValue: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var value: String
 
-        public init(attributeKey: String, entityKind: String, count: Double) {
-            self.attributeKey = attributeKey
-            self.entityKind = entityKind
-            self.count = count
+        public init(name: String, value: String) {
+            self.name = name
+            self.value = value
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.FeatureFlags.Labels.Counts.Reply.List {
-    @Coded(keys: .snake)
-    public struct Pagination: Hashable, Sendable, JSON.Coded {
-        public var next: String?
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Vercel.has(json, ["kind", "secrets"]) {
+                    return .secrets(try VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets.coder.parse(json: json))
+                }
+                if json.isObject && Vercel.has(json, ["kind", "claimRules"]) {
+                    return .claimRules(try VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.ClaimRules.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .secrets(let value): try VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets.coder.json(value)
+                case .claimRules(let value): try VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.ClaimRules.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
 
-        public init(next: String? = nil) {
-            self.next = next
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Secrets: Hashable, Sendable, JSON.Coded {
+        public var kind: String
+        public var secrets: [VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets.SecretsValue]
+
+        public init(kind: String, secrets: [VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets.SecretsValue]) {
+            self.kind = kind
+            self.secrets = secrets
         }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ClaimRules: Hashable, Sendable, JSON.Coded {
+        public var kind: String
+        @Named("claimRules")
+        public var claimRules: [Vercel.ClaimRules]
+
+        public init(kind: String, claimRules: [Vercel.ClaimRules]) {
+            self.kind = kind
+            self.claimRules = claimRules
+        }
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case running
+        case succeeded
+        case failed
+        case other(String)
+    }
+}
+
+extension VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update {
+    public enum Outcomes: Hashable, Sendable, JSON.Coded {
+        indirect case secrets(VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.Secrets)
+        indirect case claimRules(VercelContracts1.V1.Deployments.Integrations.Resources.Actions.Request.Update.Outcomes.ClaimRules)
+        case other(JSON)
     }
 }

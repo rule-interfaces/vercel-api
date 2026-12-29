@@ -1,22 +1,22 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V3 {
-    public struct Sandboxes: Sendable {
+extension Vercel.Path.V1.Perimeter {
+    public struct Version: Sendable {
         package let contract: VercelContracts.API
+        package let perimeterId: String
+        package let number: Int64
     }
 }
 
-extension Vercel.Path.V3 {
-    public var sandboxes: Vercel.Path.V3.Sandboxes { .init(contract: contract) }
+extension Vercel.Path.V1.Perimeter {
+    public func version(_ number: Int64) -> Vercel.Path.V1.Perimeter.Version { .init(contract: contract, perimeterId: perimeterId, number: number) }
 }
 
-extension Vercel.Path.V3.Sandboxes {
-    public func create(
-        _ query: VercelContracts11.V3.Sandboxes.Request.CreateQuery,
-        _ request: VercelContracts11.V3.Sandboxes.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts11.V3.Sandboxes.Reply.Create {
-        try await self.contract.v3.sandboxes.create(query, request)
+extension Vercel.Path.V1.Perimeter.Version {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Perimeter {
+        try await self.contract.v1.perimeters.versions.get(perimeterId: self.perimeterId, number: self.number, VercelContracts1.V1.Perimeters.Versions.Request.GetQuery(teamId: teamId, slug: slug))
     }
 }

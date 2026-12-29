@@ -1,20 +1,29 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V6 {
-    public struct Domain: Sendable {
+extension Vercel.Path.V1.Project.FeatureFlags.Labels {
+    public struct Counts: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V6 {
-    public func domain(_ domain: String) -> Vercel.Path.V6.Domain { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Project.FeatureFlags.Labels {
+    public var counts: Vercel.Path.V1.Project.FeatureFlags.Labels.Counts { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V6.Domain {
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts11.V6.Domains.Reply.Delete {
-        try await self.contract.v6.domains.delete(domain: self.domain, VercelContracts11.V6.Domains.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Project.FeatureFlags.Labels.Counts {
+    public func list(
+        entityKind: String? = nil,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.FeatureFlags.Labels.Counts.Reply.List {
+        try await self.contract.v1.projects.featureFlags.labels.counts.list(
+            idOrName: self.idOrName,
+            VercelContracts2.V1.Projects.FeatureFlags.Labels.Counts.Request.ListQuery(entityKind: entityKind, limit: limit, cursor: cursor, teamId: teamId, slug: slug)
+        )
     }
 }

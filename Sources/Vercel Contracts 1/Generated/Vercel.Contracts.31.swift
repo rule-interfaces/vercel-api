@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension VercelContracts1.V1.Projects {
+extension VercelContracts1.V1.Connect.Connectors {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Deployments: Deployments.Interface, Sendable {
+    public struct Managed: Managed.Interface, Sendable {
         public protocol Interface {
-            var runtimeLogs: VercelContracts1.V1.Projects.Deployments.RuntimeLogs { get }
+            var eject: VercelContracts1.V1.Connect.Connectors.Managed.Eject { get }
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Deployments: HTTP.Interface {}
+extension VercelContracts1.V1.Connect.Connectors.Managed: HTTP.Interface {}

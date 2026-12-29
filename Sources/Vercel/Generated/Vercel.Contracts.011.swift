@@ -1,12 +1,47 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
+public import Vercel_Types
+public import Vercel_Types_3
 
 extension Vercel.Path.V1 {
-    public struct Domain: Sendable {
+    public struct AccessGroups: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
     }
 }
 
 extension Vercel.Path.V1 {
-    public func domain(_ domain: String) -> Vercel.Path.V1.Domain { .init(contract: contract, domain: domain) }
+    public var accessGroups: Vercel.Path.V1.AccessGroups { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.AccessGroups {
+    public func list(
+        projectId: String? = nil,
+        search: String? = nil,
+        membersLimit: Int64? = nil,
+        projectsLimit: Int64? = nil,
+        limit: Int64? = nil,
+        next: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts1.V1.AccessGroups.Reply.List {
+        try await self.contract.v1.accessGroups.list(
+            VercelContracts1.V1.AccessGroups.Request.ListQuery(
+                projectId: projectId,
+                search: search,
+                membersLimit: membersLimit,
+                projectsLimit: projectsLimit,
+                limit: limit,
+                next: next,
+                teamId: teamId,
+                slug: slug
+            )
+        )
+    }
+
+    public func create(
+        _ query: VercelContracts1.V1.AccessGroups.Request.CreateQuery,
+        _ request: VercelContracts1.V1.AccessGroups.Request.Create
+    ) async throws(Vercel.Failure) -> Vercel.UpdateAccessGroupReply {
+        try await self.contract.v1.accessGroups.create(query, request)
+    }
 }

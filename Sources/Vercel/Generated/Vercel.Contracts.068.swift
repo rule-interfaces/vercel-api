@@ -1,26 +1,32 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation.Billing {
-    public struct Invoice: Sendable {
+extension Vercel.Path.V1 {
+    public struct EdgeCache: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let invoiceId: String
     }
 }
 
-extension Vercel.Path.V1.Installation.Billing {
-    public func invoice(_ invoiceId: String) -> Vercel.Path.V1.Installation.Billing.Invoice { .init(contract: contract, integrationConfigurationId: integrationConfigurationId, invoiceId: invoiceId) }
+extension Vercel.Path.V1 {
+    public var edgeCache: Vercel.Path.V1.EdgeCache { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Installation.Billing.Invoice {
-    public func get() async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get {
-        try await self.contract.v1.installations.billing.invoices.get(integrationConfigurationId: self.integrationConfigurationId, invoiceId: self.invoiceId)
+extension Vercel.Path.V1.EdgeCache {
+    public struct InvalidateByTags: Sendable {
+        package let contract: VercelContracts.API
     }
+}
 
-    public func actions(_ request: VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody) async throws(Vercel.Failure) {
-        try await self.contract.v1.installations.billing.invoices.actions(integrationConfigurationId: self.integrationConfigurationId, invoiceId: self.invoiceId, request)
+extension Vercel.Path.V1.EdgeCache {
+    public var invalidateByTags: Vercel.Path.V1.EdgeCache.InvalidateByTags { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.EdgeCache.InvalidateByTags {
+    public func create(
+        _ query: VercelContracts3.V1.EdgeCache.InvalidateByTags.Request.CreateQuery,
+        _ request: VercelContracts3.V1.EdgeCache.InvalidateByTags.Request.Create
+    ) async throws(Vercel.Failure) {
+        try await self.contract.v1.edgeCache.invalidateByTags.create(query, request)
     }
 }

@@ -2,66 +2,90 @@ import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension VercelContracts5.V1.Registrar.Domains {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AutoRenew: AutoRenew.Interface, Sendable {
+    public struct Logs: Logs.Interface, Sendable {
         public protocol Interface {
-            func update(
-                domain: String,
-                _ query: VercelContracts5.V1.Registrar.Domains.AutoRenew.Request.UpdateQuery,
-                _ request: VercelContracts5.V1.Registrar.Domains.AutoRenew.Request.Update
-            ) async throws(Vercel.Failure)
+            func get(
+                invocationId: String,
+                attempt: String,
+                jobDefinitionId: String,
+                runAttempt: String,
+                _ query: VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery
+            ) async throws(Vercel.Failure) -> Vercel.GetVercelCiInvocationLogsReply
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.AutoRenew: HTTP.Interface {}
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs: HTTP.Interface {}
 
-extension VercelContracts5.V1.Registrar.Domains.AutoRenew.Update: HTTP.Acknowledged {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "v1/registrar/domains"
-        \.domain
-        "auto-renew"
-        HTTP.Query.form(VercelContracts5.V1.Registrar.Domains.AutoRenew.Request.UpdateQuery.self)
-        HTTP.Body.json(VercelContracts5.V1.Registrar.Domains.AutoRenew.Request.Update.self)
+        .get
+        "v1/vercel-ci/invocations"
+        \.invocationId
+        HTTP.Segment.Value<String>(after: "attempts")
+        HTTP.Segment.Value<String>(after: "job-definitions")
+        HTTP.Segment.Value<String>(after: "runs")
+        "logs"
+        HTTP.Query.form(VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery.self).minimum(1, "level") { $0.level?.count }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.AutoRenew {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs {
     public enum Request {}
 }
 
-extension VercelContracts5.V1.Registrar.Domains.AutoRenew.Request {
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var follow: Double?
+        public var since: Double?
+        public var level: [VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery.Level]?
         @Named("teamId")
         public var teamId: String?
+        public var slug: String?
 
-        public init(teamId: String? = nil) {
+        public init(
+            follow: Double? = nil,
+            since: Double? = nil,
+            level: [VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery.Level]? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
+        ) {
+            self.follow = follow
+            self.since = since
+            self.level = level
             self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts5.V1.Registrar.Domains.AutoRenew.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        @Named("autoRenew")
-        public var autoRenew: Bool
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery.Level {
+    public var description: String { rawValue }
+}
 
-        public init(autoRenew: Bool) {
-            self.autoRenew = autoRenew
-        }
+extension VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Runs.Logs.Request.GetQuery {
+    public enum Level: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case trace
+        case debug
+        case command
+        case info
+        case warn
+        case error
+        case systemError
+        case fatal
     }
 }

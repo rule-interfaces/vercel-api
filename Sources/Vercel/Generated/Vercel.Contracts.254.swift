@@ -1,22 +1,32 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_12
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.Storage.Stores {
-    public struct Blob: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct List: Sendable {
         package let contract: VercelContracts.API
+        package let name: String
     }
 }
 
-extension Vercel.Path.Storage.Stores {
-    public var blob: Vercel.Path.Storage.Stores.Blob { .init(contract: contract) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var list: Vercel.Path.V1.Drive.Fs.List { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.Storage.Stores.Blob {
-    public func create(
-        _ query: VercelContracts12.Storage.Stores.Blob.Request.CreateQuery,
-        _ request: VercelContracts12.Storage.Stores.Blob.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts12.Storage.Stores.Blob.Reply.Create {
-        try await self.contract.storage.stores.blob.create(query, request)
+extension Vercel.Path.V1.Drive.Fs.List {
+    public func get(
+        projectId: String? = nil,
+        ref: String? = nil,
+        path: String? = nil,
+        recursive: Bool? = nil,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts3.V1.Drives.Fs.List.Reply.Get {
+        try await self.contract.v1.drives.fs.list.get(
+            name: self.name,
+            VercelContracts3.V1.Drives.Fs.List.Request.GetQuery(projectId: projectId, ref: ref, path: path, recursive: recursive, limit: limit, cursor: cursor, teamId: teamId, slug: slug)
+        )
     }
 }

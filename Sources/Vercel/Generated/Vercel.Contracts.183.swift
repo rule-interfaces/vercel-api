@@ -1,23 +1,29 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V3.Sandboxes {
-    public struct Session: Sendable {
+extension Vercel.Path.V1.AccessGroup {
+    public struct Members: Sendable {
         package let contract: VercelContracts.API
-        package let sessionId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V3.Sandboxes {
-    public func session(_ sessionId: String) -> Vercel.Path.V3.Sandboxes.Session { .init(contract: contract, sessionId: sessionId) }
+extension Vercel.Path.V1.AccessGroup {
+    public var members: Vercel.Path.V1.AccessGroup.Members { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V3.Sandboxes.Session {
-    public func snapshot(
-        _ query: VercelContracts11.V3.Sandboxes.Sessions.Request.SnapshotQuery,
-        _ request: VercelContracts11.V3.Sandboxes.Sessions.Request.Snapshot
-    ) async throws(Vercel.Failure) -> VercelContracts11.V3.Sandboxes.Sessions.Reply.Snapshot {
-        try await self.contract.v3.sandboxes.sessions.snapshot(sessionId: self.sessionId, query, request)
+extension Vercel.Path.V1.AccessGroup.Members {
+    public func list(
+        limit: Int64? = nil,
+        next: String? = nil,
+        search: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts1.V1.AccessGroups.Members.Reply.List {
+        try await self.contract.v1.accessGroups.members.list(
+            idOrName: self.idOrName,
+            VercelContracts1.V1.AccessGroups.Members.Request.ListQuery(limit: limit, next: next, search: search, teamId: teamId, slug: slug)
+        )
     }
 }

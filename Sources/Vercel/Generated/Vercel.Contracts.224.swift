@@ -1,21 +1,25 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_10
-import Vercel_Contracts_19
+import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V9.Domain {
-    public struct Verification: Sendable {
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public struct SdkKey: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let idOrName: String
+        package let hashKey: String
     }
 }
 
-extension Vercel.Path.V9.Domain {
-    public var verification: Vercel.Path.V9.Domain.Verification { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public func sdkKey(_ hashKey: String) -> Vercel.Path.V1.Project.FeatureFlags.SdkKey { .init(contract: contract, idOrName: idOrName, hashKey: hashKey) }
 }
 
-extension Vercel.Path.V9.Domain.Verification {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts10.V9.Domains.Verification.Reply.Get {
-        try await self.contract.v9.domains.verification.get(domain: self.domain, VercelContracts10.V9.Domains.Verification.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Project.FeatureFlags.SdkKey {
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.projects.featureFlags.sdkKeys.delete(
+            idOrName: self.idOrName,
+            hashKey: self.hashKey,
+            VercelContracts2.V1.Projects.FeatureFlags.SdkKeys.Request.DeleteQuery(teamId: teamId, slug: slug)
+        )
     }
 }

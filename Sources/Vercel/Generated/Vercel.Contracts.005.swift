@@ -1,23 +1,31 @@
-public import Vercel_Calls_1
+public import Coder
+public import IETF_RFC_3339
 public import Vercel_Contracts_1
-import Vercel_Contracts_19
-import Vercel_Contracts_20
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Project {
-    public struct EnvStep: Sendable {
+extension Vercel.Path.V1.Observability.Metrics {
+    public struct Schema: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public func env(_ id: String) -> Vercel.Path.V1.Project.EnvStep { .init(contract: contract, idOrName: idOrName, id: id) }
+extension Vercel.Path.V1.Observability.Metrics {
+    public var schema: Vercel.Path.V1.Observability.Metrics.Schema { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.EnvStep {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Env.Reply.Get {
-        try await self.contract.v1.projects.env.get(idOrName: self.idOrName, id: self.id, VercelContracts1.V1.Projects.Env.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Observability.Metrics.Schema {
+    public func get(
+        teamId: String,
+        projectId: [String]? = nil,
+        search: String? = nil,
+        activeSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        kind: VercelContracts1.V1.Observability.Metrics.Schema.Request.GetQuery.Kind? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Schema.Reply.Get {
+        try await self.contract.v1.observability.metrics.schema.get(
+            VercelContracts1.V1.Observability.Metrics.Schema.Request.GetQuery(teamId: teamId, projectId: projectId, search: search, activeSince: activeSince, limit: limit, cursor: cursor, kind: kind)
+        )
     }
 }

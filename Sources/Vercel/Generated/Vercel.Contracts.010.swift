@@ -1,27 +1,23 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_19
-import Vercel_Contracts_2
-import Vercel_Contracts_20
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Project.RollbackStep {
-    public struct UpdateDescription: Sendable {
+extension Vercel.Path.V1.Observability.Manage.Configuration {
+    public struct Project: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let deploymentId: String
+        package let projectIdOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project.RollbackStep {
-    public var updateDescription: Vercel.Path.V1.Project.RollbackStep.UpdateDescription { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
+extension Vercel.Path.V1.Observability.Manage.Configuration {
+    public func project(_ projectIdOrName: String) -> Vercel.Path.V1.Observability.Manage.Configuration.Project { .init(contract: contract, projectIdOrName: projectIdOrName) }
 }
 
-extension Vercel.Path.V1.Project.RollbackStep.UpdateDescription {
-    public func update(description: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.projects.rollback.updateDescription.update(
-            idOrName: self.idOrName,
-            deploymentId: self.deploymentId,
-            VercelContracts2.V1.Projects.Rollback.UpdateDescription.Request.Update(description: description)
-        )
+extension Vercel.Path.V1.Observability.Manage.Configuration.Project {
+    public func replace(
+        _ query: VercelContracts1.V1.Observability.Manage.Configuration.Projects.Request.ReplaceQuery,
+        _ request: VercelContracts1.V1.Observability.Manage.Configuration.Projects.Request.Replace
+    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Manage.Configuration.Projects.Reply.Replace {
+        try await self.contract.v1.observability.manage.configuration.projects.replace(projectIdOrName: self.projectIdOrName, query, request)
     }
 }

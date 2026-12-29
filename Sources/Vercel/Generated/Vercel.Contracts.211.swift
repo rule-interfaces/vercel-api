@@ -1,11 +1,23 @@
-public import Vercel_Calls_1
+public import Vercel_Types
 
-extension Vercel.Path {
-    public struct V6: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct FeatureFlags: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path {
-    public var v6: Vercel.Path.V6 { .init(contract: contract) }
+extension Vercel.Path.V1.Project {
+    public var featureFlags: Vercel.Path.V1.Project.FeatureFlags { .init(contract: contract, idOrName: idOrName) }
+}
+
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public struct Overrides: Sendable {
+        package let contract: VercelContracts.API
+        package let idOrName: String
+    }
+}
+
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public var overrides: Vercel.Path.V1.Project.FeatureFlags.Overrides { .init(contract: contract, idOrName: idOrName) }
 }

@@ -1,23 +1,41 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import JSON
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension Vercel.Path.V3 {
-    public struct Domain: Sendable {
+extension Vercel.Path.V1.Deployment {
+    public struct Check: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let deploymentId: String
+        package let checkId: String
     }
 }
 
-extension Vercel.Path.V3 {
-    public func domain(_ domain: String) -> Vercel.Path.V3.Domain { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Deployment {
+    public func check(_ checkId: String) -> Vercel.Path.V1.Deployment.Check { .init(contract: contract, deploymentId: deploymentId, checkId: checkId) }
 }
 
-extension Vercel.Path.V3.Domain {
+extension Vercel.Path.V1.Deployment.Check {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.CreateCheckReply {
+        try await self.contract.v1.deployments.checks.get(deploymentId: self.deploymentId, checkId: self.checkId, VercelContracts1.V1.Deployments.Checks.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func update(
-        _ query: VercelContracts11.V3.Domains.Request.UpdateQuery,
-        _ request: VercelContracts11.V3.Domains.Request.UpdateBody
-    ) async throws(Vercel.Failure) -> VercelContracts11.V3.Domains.Reply.Update {
-        try await self.contract.v3.domains.update(domain: self.domain, query, request)
+        _ query: VercelContracts1.V1.Deployments.Checks.Request.UpdateQuery,
+        _ request: VercelContracts1.V1.Deployments.Checks.Request.Update
+    ) async throws(Vercel.Failure) -> Vercel.CreateCheckReply {
+        try await self.contract.v1.deployments.checks.update(deploymentId: self.deploymentId, checkId: self.checkId, query, request)
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func rerequest(autoUpdate: Bool? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.deployments.checks.rerequest(
+            deploymentId: self.deploymentId,
+            checkId: self.checkId,
+            VercelContracts1.V1.Deployments.Checks.Request.RerequestQuery(autoUpdate: autoUpdate, teamId: teamId, slug: slug)
+        )
     }
 }

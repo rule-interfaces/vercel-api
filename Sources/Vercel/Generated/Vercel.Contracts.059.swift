@@ -1,12 +1,23 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path.V1.Installation {
-    public struct Member: Sendable {
+extension Vercel.Path.V1.Registrar.Domain {
+    public struct Nameservers: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Installation {
-    public var member: Vercel.Path.V1.Installation.Member { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1.Registrar.Domain {
+    public var nameservers: Vercel.Path.V1.Registrar.Domain.Nameservers { .init(contract: contract, domain: domain) }
+}
+
+extension Vercel.Path.V1.Registrar.Domain.Nameservers {
+    public func update(
+        _ query: VercelContracts2.V1.Registrar.Domains.Nameservers.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Registrar.Domains.Nameservers.Request.Update
+    ) async throws(Vercel.Failure) {
+        try await self.contract.v1.registrar.domains.nameservers.update(domain: self.domain, query, request)
+    }
 }

@@ -2,14 +2,24 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension VercelContracts6.V1.Teams {
+extension VercelContracts6.V12 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FeatureFlags: FeatureFlags.Interface, Sendable {
+    public struct Deployments: Deployments.Interface, Sendable {
         public protocol Interface {
-            var settings: VercelContracts6.V1.Teams.FeatureFlags.Settings { get }
-            var flags: VercelContracts6.V1.Teams.FeatureFlags.Flags { get }
+            var cancel: VercelContracts6.V12.Deployments.Cancel { get }
         }
     }
 }
 
-extension VercelContracts6.V1.Teams.FeatureFlags: HTTP.Interface {}
+extension VercelContracts6.V12.Deployments: HTTP.Interface {}
+
+extension VercelContracts6 {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct V12: V12.Interface, Sendable {
+        public protocol Interface {
+            var deployments: VercelContracts6.V12.Deployments { get }
+        }
+    }
+}
+
+extension VercelContracts6.V12: HTTP.Interface {}

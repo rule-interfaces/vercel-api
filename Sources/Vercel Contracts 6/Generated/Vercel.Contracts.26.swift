@@ -2,24 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension VercelContracts6.V1.Integrations.Integration {
+extension VercelContracts6.V6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Products: Products.Interface, Sendable {
+    public struct Deployments: Deployments.Interface, Sendable {
         public protocol Interface {
-            var plans: VercelContracts6.V1.Integrations.Integration.Products.Plans { get }
+            var files: VercelContracts6.V6.Deployments.Files { get }
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Integration.Products: HTTP.Interface {}
-
-extension VercelContracts6.V1.Integrations {
-    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Integration: Integration.Interface, Sendable {
-        public protocol Interface {
-            var products: VercelContracts6.V1.Integrations.Integration.Products { get }
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Integration: HTTP.Interface {}
+extension VercelContracts6.V6.Deployments: HTTP.Interface {}

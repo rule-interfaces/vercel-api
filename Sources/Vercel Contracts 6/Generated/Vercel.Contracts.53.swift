@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension VercelContracts6.V1.Installations {
+extension VercelContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Products: Products.Interface, Sendable {
+    public struct Storage: Storage.Interface, Sendable {
         public protocol Interface {
-            var resources: VercelContracts6.V1.Installations.Products.Resources { get }
+            var stores: VercelContracts6.Storage.Stores { get }
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Products: HTTP.Interface {}
+extension VercelContracts6.Storage: HTTP.Interface {}

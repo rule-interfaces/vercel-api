@@ -1,22 +1,37 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import HTTP
+public import HTTP_Router_Reply
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V6.User {
-    public struct Tokens: Sendable {
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public struct Settings: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V6.User {
-    public var tokens: Vercel.Path.V6.User.Tokens { .init(contract: contract) }
+extension Vercel.Path.V1.Project.FeatureFlags {
+    public var settings: Vercel.Path.V1.Project.FeatureFlags.Settings { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V6.User.Tokens {
-    public func list(
-        kind: VercelContracts11.V6.User.Tokens.Request.ListQuery.Kind? = nil,
-        status: VercelContracts11.V6.User.Tokens.Request.ListQuery.Status? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts11.V6.User.Tokens.Reply.List {
-        try await self.contract.v6.user.tokens.list(VercelContracts11.V6.User.Tokens.Request.ListQuery(kind: kind, status: status))
+extension Vercel.Path.V1.Project.FeatureFlags.Settings {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Data2 {
+        try await self.contract.v1.projects.featureFlags.settings.get(idOrName: self.idOrName, VercelContracts2.V1.Projects.FeatureFlags.Settings.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func update(
+        _ query: VercelContracts2.V1.Projects.FeatureFlags.Settings.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Projects.FeatureFlags.Settings.Request.Update
+    ) async throws(Vercel.Failure) -> Vercel.Data2 {
+        try await self.contract.v1.projects.featureFlags.settings.update(idOrName: self.idOrName, query, request).body
+    }
+
+    public func updateReply(
+        _ query: VercelContracts2.V1.Projects.FeatureFlags.Settings.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Projects.FeatureFlags.Settings.Request.Update
+    ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Vercel.Data2> {
+        try await self.contract.v1.projects.featureFlags.settings.update(idOrName: self.idOrName, query, request)
     }
 }

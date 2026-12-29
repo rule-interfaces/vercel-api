@@ -10,48 +10,57 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
 
-extension VercelContracts6.V1.Integrations {
+extension VercelContracts6.V9.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Configuration: Configuration.Interface, Sendable {
+    public struct Env: Env.Interface, Sendable {
         public protocol Interface {
-            var resolve: VercelContracts6.V1.Integrations.Configuration.Resolve { get }
-            var products: VercelContracts6.V1.Integrations.Configuration.Products { get }
-            func get(id: String, _ query: VercelContracts6.V1.Integrations.Configuration.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts6.V1.Integrations.Configuration.Reply.Get
-            func delete(id: String, _ query: VercelContracts6.V1.Integrations.Configuration.Request.DeleteQuery) async throws(Vercel.Failure)
+            func update(
+                idOrName: String,
+                id: String,
+                _ query: VercelContracts6.V9.Projects.Env.Request.UpdateQuery,
+                _ request: VercelContracts6.V9.Projects.Env.Request.Update
+            ) async throws(Vercel.Failure) -> VercelContracts6.V9.Projects.Env.Reply.Update?
+            func delete(idOrName: String, id: String, _ query: VercelContracts6.V9.Projects.Env.Request.DeleteQuery) async throws(Vercel.Failure) -> VercelContracts6.V9.Projects.Env.Reply.Delete
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration: HTTP.Interface {}
+extension VercelContracts6.V9.Projects.Env: HTTP.Interface {}
 
-extension VercelContracts6.V1.Integrations.Configuration.Get: HTTP.Operation {
+extension VercelContracts6.V9.Projects.Env.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/integrations/configuration"
+        .patch
+        "v9/projects"
+        \.idOrName
+        "env"
         \.id
-        HTTP.Query.form(VercelContracts6.V1.Integrations.Configuration.Request.GetQuery.self)
+        HTTP.Query.form(VercelContracts6.V9.Projects.Env.Request.UpdateQuery.self)
+        HTTP.Body.json(VercelContracts6.V9.Projects.Env.Request.Update.self)
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Delete: HTTP.Acknowledged {
+extension VercelContracts6.V9.Projects.Env.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "v1/integrations/configuration"
+        "v9/projects"
+        \.idOrName
+        "env"
         \.id
-        HTTP.Query.form(VercelContracts6.V1.Integrations.Configuration.Request.DeleteQuery.self)
+        HTTP.Query.form(VercelContracts6.V9.Projects.Env.Request.DeleteQuery.self)
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration {
+extension VercelContracts6.V9.Projects.Env {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Request {
+extension VercelContracts6.V9.Projects.Env.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
@@ -63,42 +72,162 @@ extension VercelContracts6.V1.Integrations.Configuration.Request {
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Request {
+extension VercelContracts6.V9.Projects.Env.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        public var target: [VercelContracts6.V9.Projects.Env.Request.Update.Target]?
+        @Named("gitBranch")
+        public var gitBranch: String?
+        public var type: VercelContracts6.V9.Projects.Env.Request.Update.TypeValue?
+        public var value: String?
+        @Named("customEnvironmentIds")
+        public var customEnvironmentIds: [String]?
+        public var comment: String?
+
+        public init(
+            key: String? = nil,
+            target: [VercelContracts6.V9.Projects.Env.Request.Update.Target]? = nil,
+            gitBranch: String? = nil,
+            type: VercelContracts6.V9.Projects.Env.Request.Update.TypeValue? = nil,
+            value: String? = nil,
+            customEnvironmentIds: [String]? = nil,
+            comment: String? = nil
+        ) {
+            self.key = key
+            self.target = target
+            self.gitBranch = gitBranch
+            self.type = type
+            self.value = value
+            self.customEnvironmentIds = customEnvironmentIds
+            self.comment = comment
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("customEnvironmentId")
+        public var customEnvironmentId: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(teamId: String? = nil, slug: String? = nil) {
+        public init(customEnvironmentId: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.customEnvironmentId = customEnvironmentId
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration {
+extension VercelContracts6.V9.Projects.Env {
     public enum Reply {}
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply {
-    public enum Get: Hashable, Sendable, JSON.Coded {
-        indirect case notification(VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification)
-        indirect case integrationConfiguration(VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration)
+extension VercelContracts6.V9.Projects.Env.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var type: VercelContracts6.V9.Projects.Env.Reply.Update.TypeValue
+        public var value: String
+        public var comment: String?
+        @Named("configurationId")
+        public var configurationId: String?
+        @Named("contentHint")
+        public var contentHint: Vercel.ContentHint?
+        @Named("createdAt")
+        public var createdAt: Double?
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("customEnvironmentIds")
+        public var customEnvironmentIds: [String]?
+        public var decrypted: Bool?
+        @Named("edgeConfigId")
+        public var edgeConfigId: String?
+        @Named("edgeConfigTokenId")
+        public var edgeConfigTokenId: String?
+        @Named("gitBranch")
+        public var gitBranch: String?
+        public var id: String?
+        @Named("internalContentHint")
+        public var internalContentHint: Vercel.InternalContentHint?
+        @Named("legacyValue")
+        public var legacyValue: String?
+        @Named("sunsetSecretId")
+        public var sunsetSecretId: String?
+        public var target: VercelContracts6.V9.Projects.Env.Reply.Update.Target?
+        @Named("updatedAt")
+        public var updatedAt: Double?
+        @Named("updatedBy")
+        public var updatedBy: String?
+        public var visibility: VercelContracts6.V9.Projects.Env.Reply.Update.Visibility?
+
+        public init(
+            key: String,
+            type: VercelContracts6.V9.Projects.Env.Reply.Update.TypeValue,
+            value: String,
+            comment: String? = nil,
+            configurationId: String? = nil,
+            contentHint: Vercel.ContentHint? = nil,
+            createdAt: Double? = nil,
+            createdBy: String? = nil,
+            customEnvironmentIds: [String]? = nil,
+            decrypted: Bool? = nil,
+            edgeConfigId: String? = nil,
+            edgeConfigTokenId: String? = nil,
+            gitBranch: String? = nil,
+            id: String? = nil,
+            internalContentHint: Vercel.InternalContentHint? = nil,
+            legacyValue: String? = nil,
+            sunsetSecretId: String? = nil,
+            target: VercelContracts6.V9.Projects.Env.Reply.Update.Target? = nil,
+            updatedAt: Double? = nil,
+            updatedBy: String? = nil,
+            visibility: VercelContracts6.V9.Projects.Env.Reply.Update.Visibility? = nil
+        ) {
+            self.key = key
+            self.type = type
+            self.value = value
+            self.comment = comment
+            self.configurationId = configurationId
+            self.contentHint = contentHint
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.customEnvironmentIds = customEnvironmentIds
+            self.decrypted = decrypted
+            self.edgeConfigId = edgeConfigId
+            self.edgeConfigTokenId = edgeConfigTokenId
+            self.gitBranch = gitBranch
+            self.id = id
+            self.internalContentHint = internalContentHint
+            self.legacyValue = legacyValue
+            self.sunsetSecretId = sunsetSecretId
+            self.target = target
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
+            self.visibility = visibility
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply {
+    public enum Delete: Hashable, Sendable, JSON.Coded {
+        indirect case list([VercelContracts6.V9.Projects.Env.Reply.Delete.List])
+        indirect case system(VercelContracts6.V9.Projects.Env.Reply.Delete.System)
+        indirect case object(VercelContracts6.V9.Projects.Env.Reply.Delete.Object)
         case other(JSON)
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.DisabledReason {
+extension VercelContracts6.V9.Projects.Env.Request.Update.Target {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "account-plan-downgrade": .accountPlanDowngrade
-            case "disabled-by-admin": .disabledByAdmin
-            case "disabled-by-owner": .disabledByOwner
-            case "feature-not-available": .featureNotAvailable
-            case "original-owner-left-the-team": .originalOwnerLeftTheTeam
-            case "original-owner-role-downgraded": .originalOwnerRoleDowngraded
+            case "production": .production
+            case "preview": .preview
+            case "development": .development
             default: .other(rawValue)
             }
     }
@@ -107,23 +236,22 @@ extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.
 
     public var description: String {
         switch self {
-        case .accountPlanDowngrade: "account-plan-downgrade"
-        case .disabledByAdmin: "disabled-by-admin"
-        case .disabledByOwner: "disabled-by-owner"
-        case .featureNotAvailable: "feature-not-available"
-        case .originalOwnerLeftTheTeam: "original-owner-left-the-team"
-        case .originalOwnerRoleDowngraded: "original-owner-role-downgraded"
+        case .production: "production"
+        case .preview: "preview"
+        case .development: "development"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.InstallationType {
+extension VercelContracts6.V9.Projects.Env.Request.Update.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "external": .external
-            case "marketplace": .marketplace
+            case "system": .system
+            case "encrypted": .encrypted
+            case "plain": .plain
+            case "sensitive": .sensitive
             default: .other(rawValue)
             }
     }
@@ -132,20 +260,41 @@ extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.
 
     public var description: String {
         switch self {
-        case .external: "external"
-        case .marketplace: "marketplace"
+        case .system: "system"
+        case .encrypted: "encrypted"
+        case .plain: "plain"
+        case .sensitive: "sensitive"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue.Level {
+extension VercelContracts6.V9.Projects.Env.Request.Update {
+    public enum Target: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case production
+        case preview
+        case development
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Request.Update {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case system
+        case encrypted
+        case plain
+        case sensitive
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Target.List {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "error": .error
-            case "info": .info
-            case "warn": .warn
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
             default: .other(rawValue)
             }
     }
@@ -154,29 +303,21 @@ extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.
 
     public var description: String {
         switch self {
-        case .error: "error"
-        case .info: "info"
-        case .warn: "warn"
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue {
-    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case error
-        case info
-        case warn
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.ProjectSelection {
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Target.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "all": .all
-            case "selected": .selected
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
             default: .other(rawValue)
             }
     }
@@ -185,366 +326,28 @@ extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.
 
     public var description: String {
         switch self {
-        case .all: "all"
-        case .selected: "selected"
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Source {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "backoffice": .backoffice
-            case "cli": .cli
-            case "deploy-button": .deployButton
-            case "external": .external
-            case "import-recommended-integrations": .importRecommendedIntegrations
-            case "marketplace": .marketplace
-            case "oauth": .oauth
-            case "organization": .organization
-            case "project-overview-recommended-integrations": .projectOverviewRecommendedIntegrations
-            case "resource-claims": .resourceClaims
-            case "v0": .v0
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .backoffice: "backoffice"
-        case .cli: "cli"
-        case .deployButton: "deploy-button"
-        case .external: "external"
-        case .importRecommendedIntegrations: "import-recommended-integrations"
-        case .marketplace: "marketplace"
-        case .oauth: "oauth"
-        case .organization: "organization"
-        case .projectOverviewRecommendedIntegrations: "project-overview-recommended-integrations"
-        case .resourceClaims: "resource-claims"
-        case .v0: "v0"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "error": .error
-            case "onboarding": .onboarding
-            case "pending": .pending
-            case "ready": .ready
-            case "resumed": .resumed
-            case "suspended": .suspended
-            case "uninstalled": .uninstalled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .error: "error"
-        case .onboarding: "onboarding"
-        case .pending: "pending"
-        case .ready: "ready"
-        case .resumed: "resumed"
-        case .suspended: "suspended"
-        case .uninstalled: "uninstalled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum DisabledReason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accountPlanDowngrade
-        case disabledByAdmin
-        case disabledByOwner
-        case featureNotAvailable
-        case originalOwnerLeftTheTeam
-        case originalOwnerRoleDowngraded
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum InstallationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case external
-        case marketplace
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct NotificationValue: Hashable, Sendable, JSON.Coded {
-        public var level: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue.Level
-        public var title: String
-        public var href: String?
-        public var message: String?
-
-        public init(level: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue.Level, title: String, href: String? = nil, message: String? = nil) {
-            self.level = level
-            self.title = title
-            self.href = href
-            self.message = message
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum ProjectSelection: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case all
-        case selected
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case backoffice
-        case cli
-        case deployButton
-        case external
-        case importRecommendedIntegrations
-        case marketplace
-        case oauth
-        case organization
-        case projectOverviewRecommendedIntegrations
-        case resourceClaims
-        case v0
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case error
-        case onboarding
-        case pending
-        case ready
-        case resumed
-        case suspended
-        case uninstalled
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case integrationConfiguration = "integration-configuration"
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.DisabledReason {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "account-plan-downgrade": .accountPlanDowngrade
-            case "disabled-by-admin": .disabledByAdmin
-            case "disabled-by-owner": .disabledByOwner
-            case "feature-not-available": .featureNotAvailable
-            case "original-owner-left-the-team": .originalOwnerLeftTheTeam
-            case "original-owner-role-downgraded": .originalOwnerRoleDowngraded
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .accountPlanDowngrade: "account-plan-downgrade"
-        case .disabledByAdmin: "disabled-by-admin"
-        case .disabledByOwner: "disabled-by-owner"
-        case .featureNotAvailable: "feature-not-available"
-        case .originalOwnerLeftTheTeam: "original-owner-left-the-team"
-        case .originalOwnerRoleDowngraded: "original-owner-role-downgraded"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.InstallationType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "external": .external
-            case "marketplace": .marketplace
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .external: "external"
-        case .marketplace: "marketplace"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Source {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "backoffice": .backoffice
-            case "cli": .cli
-            case "deploy-button": .deployButton
-            case "external": .external
-            case "import-recommended-integrations": .importRecommendedIntegrations
-            case "marketplace": .marketplace
-            case "oauth": .oauth
-            case "organization": .organization
-            case "project-overview-recommended-integrations": .projectOverviewRecommendedIntegrations
-            case "resource-claims": .resourceClaims
-            case "v0": .v0
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .backoffice: "backoffice"
-        case .cli: "cli"
-        case .deployButton: "deploy-button"
-        case .external: "external"
-        case .importRecommendedIntegrations: "import-recommended-integrations"
-        case .marketplace: "marketplace"
-        case .oauth: "oauth"
-        case .organization: "organization"
-        case .projectOverviewRecommendedIntegrations: "project-overview-recommended-integrations"
-        case .resourceClaims: "resource-claims"
-        case .v0: "v0"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "error": .error
-            case "onboarding": .onboarding
-            case "pending": .pending
-            case "ready": .ready
-            case "resumed": .resumed
-            case "suspended": .suspended
-            case "uninstalled": .uninstalled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .error: "error"
-        case .onboarding: "onboarding"
-        case .pending: "pending"
-        case .ready: "ready"
-        case .resumed: "resumed"
-        case .suspended: "suspended"
-        case .uninstalled: "uninstalled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration {
-    public enum DisabledReason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accountPlanDowngrade
-        case disabledByAdmin
-        case disabledByOwner
-        case featureNotAvailable
-        case originalOwnerLeftTheTeam
-        case originalOwnerRoleDowngraded
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration {
-    public enum InstallationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case external
-        case marketplace
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration {
-    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case backoffice
-        case cli
-        case deployButton
-        case external
-        case importRecommendedIntegrations
-        case marketplace
-        case oauth
-        case organization
-        case projectOverviewRecommendedIntegrations
-        case resourceClaims
-        case v0
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case error
-        case onboarding
-        case pending
-        case ready
-        case resumed
-        case suspended
-        case uninstalled
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case integrationConfiguration = "integration-configuration"
-    }
-}
-
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get {
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Target {
     public static var coder: Vercel.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("integration-configuration") {
-                    do throws(JSON.Error) {
-                        return .notification(try VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.coder.parse(json: json))
-                    } catch {}
+                if json.isString && [.string("development"), .string("preview"), .string("production")].contains(json) {
+                    return .choice(try VercelContracts6.V9.Projects.Env.Reply.Update.Target.Choice.coder.parse(json: json))
                 }
-                if json.isObject && json["type"] == .string("integration-configuration") {
-                    return .integrationConfiguration(try VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.coder.parse(json: json))
-                }
+                if json.isArray { return .list(try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Update.Target.List.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .notification(let value): try VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.coder.json(value)
-                case .integrationConfiguration(let value): try VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.coder.json(value)
+                case .list(let value): try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Update.Target.List.coder).json(value)
+                case .choice(let value): try VercelContracts6.V9.Projects.Env.Reply.Update.Target.Choice.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -552,295 +355,857 @@ extension VercelContracts6.V1.Integrations.Configuration.Reply.Get {
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Notification: Hashable, Sendable, JSON.Coded {
-        @Named("createdAt")
-        public var createdAt: Double
-        public var id: String
-        @Named("integrationId")
-        public var integrationId: String
-        public var notification: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue
-        @Named("ownerId")
-        public var ownerId: String
-        @Named("projectSelection")
-        public var projectSelection: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.ProjectSelection
-        public var scopes: [String]
-        public var slug: String
-        public let type: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.TypeValue
-        @Named("updatedAt")
-        public var updatedAt: Double
-        @Named("userId")
-        public var userId: String
-        @Named("acceptedPoliciesInheritedFromInstallationId")
-        public var acceptedPoliciesInheritedFromInstallationId: String?
-        @Named("canConfigureOpenTelemetry")
-        public var canConfigureOpenTelemetry: Bool?
-        @Named("completedAt")
-        public var completedAt: Double?
-        @Named("customerDeleteRequestedAt")
-        public var customerDeleteRequestedAt: Double?
-        @Named("deletedAt")
-        public var deletedAt: Double?
-        @Named("deleteRequestedAt")
-        public var deleteRequestedAt: Double?
-        @Named("disabledAt")
-        public var disabledAt: Double?
-        @Named("disabledReason")
-        public var disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.DisabledReason?
-        @Named("externalId")
-        public var externalId: String?
-        @Named("installationType")
-        public var installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.InstallationType?
-        public var projects: [String]?
-        public var source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Source?
-        public var status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Status?
-        @Named("teamId")
-        public var teamId: String?
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Target {
+    public enum List: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
 
-        public init(
-            createdAt: Double,
-            id: String,
-            integrationId: String,
-            notification: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue,
-            ownerId: String,
-            projectSelection: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.ProjectSelection,
-            scopes: [String],
-            slug: String,
-            updatedAt: Double,
-            userId: String,
-            acceptedPoliciesInheritedFromInstallationId: String? = nil,
-            canConfigureOpenTelemetry: Bool? = nil,
-            completedAt: Double? = nil,
-            customerDeleteRequestedAt: Double? = nil,
-            deletedAt: Double? = nil,
-            deleteRequestedAt: Double? = nil,
-            disabledAt: Double? = nil,
-            disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.DisabledReason? = nil,
-            externalId: String? = nil,
-            installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.InstallationType? = nil,
-            projects: [String]? = nil,
-            source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Source? = nil,
-            status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Status? = nil,
-            teamId: String? = nil
-        ) {
-            self.createdAt = createdAt
-            self.id = id
-            self.integrationId = integrationId
-            self.notification = notification
-            self.ownerId = ownerId
-            self.projectSelection = projectSelection
-            self.scopes = scopes
-            self.slug = slug
-            self.updatedAt = updatedAt
-            self.userId = userId
-            self.acceptedPoliciesInheritedFromInstallationId = acceptedPoliciesInheritedFromInstallationId
-            self.canConfigureOpenTelemetry = canConfigureOpenTelemetry
-            self.completedAt = completedAt
-            self.customerDeleteRequestedAt = customerDeleteRequestedAt
-            self.deletedAt = deletedAt
-            self.deleteRequestedAt = deleteRequestedAt
-            self.disabledAt = disabledAt
-            self.disabledReason = disabledReason
-            self.externalId = externalId
-            self.installationType = installationType
-            self.projects = projects
-            self.source = source
-            self.status = status
-            self.teamId = teamId
-            self.type = .integrationConfiguration
-        }
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Target {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
 
-        private init(
-            createdAt: Double,
-            id: String,
-            integrationId: String,
-            notification: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.NotificationValue,
-            ownerId: String,
-            projectSelection: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.ProjectSelection,
-            scopes: [String],
-            slug: String,
-            type: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.TypeValue,
-            updatedAt: Double,
-            userId: String,
-            acceptedPoliciesInheritedFromInstallationId: String?,
-            canConfigureOpenTelemetry: Bool?,
-            completedAt: Double?,
-            customerDeleteRequestedAt: Double?,
-            deletedAt: Double?,
-            deleteRequestedAt: Double?,
-            disabledAt: Double?,
-            disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.DisabledReason?,
-            externalId: String?,
-            installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.InstallationType?,
-            projects: [String]?,
-            source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Source?,
-            status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.Notification.Status?,
-            teamId: String?
-        ) {
-            self.createdAt = createdAt
-            self.id = id
-            self.integrationId = integrationId
-            self.notification = notification
-            self.ownerId = ownerId
-            self.projectSelection = projectSelection
-            self.scopes = scopes
-            self.slug = slug
-            self.type = type
-            self.updatedAt = updatedAt
-            self.userId = userId
-            self.acceptedPoliciesInheritedFromInstallationId = acceptedPoliciesInheritedFromInstallationId
-            self.canConfigureOpenTelemetry = canConfigureOpenTelemetry
-            self.completedAt = completedAt
-            self.customerDeleteRequestedAt = customerDeleteRequestedAt
-            self.deletedAt = deletedAt
-            self.deleteRequestedAt = deleteRequestedAt
-            self.disabledAt = disabledAt
-            self.disabledReason = disabledReason
-            self.externalId = externalId
-            self.installationType = installationType
-            self.projects = projects
-            self.source = source
-            self.status = status
-            self.teamId = teamId
+extension VercelContracts6.V9.Projects.Env.Reply.Update.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "encrypted": .encrypted
+            case "plain": .plain
+            case "secret": .secret
+            case "sensitive": .sensitive
+            case "system": .system
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .encrypted: "encrypted"
+        case .plain: "plain"
+        case .secret: "secret"
+        case .sensitive: "sensitive"
+        case .system: "system"
+        case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Integrations.Configuration.Reply.Get {
+extension VercelContracts6.V9.Projects.Env.Reply.Update.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "config": .config
+            case "secret": .secret
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .config: "config"
+        case .secret: "secret"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Update {
+    public enum Target: Hashable, Sendable, JSON.Coded {
+        indirect case list([VercelContracts6.V9.Projects.Env.Reply.Update.Target.List])
+        indirect case choice(VercelContracts6.V9.Projects.Env.Reply.Update.Target.Choice)
+        case other(JSON)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Update {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case encrypted
+        case plain
+        case secret
+        case sensitive
+        case system
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Update {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case config
+        case secret
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.List {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("development"), .string("preview"), .string("production")].contains(json) {
+                    return .choice(try VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.Choice.coder.parse(json: json))
+                }
+                if json.isArray { return .list(try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.List.coder).json(value)
+                case .choice(let value): try VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target {
+    public enum List: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "encrypted": .encrypted
+            case "plain": .plain
+            case "secret": .secret
+            case "sensitive": .sensitive
+            case "system": .system
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .encrypted: "encrypted"
+        case .plain: "plain"
+        case .secret: "secret"
+        case .sensitive: "sensitive"
+        case .system: "system"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "config": .config
+            case "secret": .secret
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .config: "config"
+        case .secret: "secret"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List {
+    public enum Target: Hashable, Sendable, JSON.Coded {
+        indirect case list([VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.List])
+        indirect case choice(VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target.Choice)
+        case other(JSON)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case encrypted
+        case plain
+        case secret
+        case sensitive
+        case system
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.List {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case config
+        case secret
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.List {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("development"), .string("preview"), .string("production")].contains(json) {
+                    return .choice(try VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.Choice.coder.parse(json: json))
+                }
+                if json.isArray { return .list(try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.List.coder).json(value)
+                case .choice(let value): try VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target {
+    public enum List: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "encrypted": .encrypted
+            case "plain": .plain
+            case "secret": .secret
+            case "sensitive": .sensitive
+            case "system": .system
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .encrypted: "encrypted"
+        case .plain: "plain"
+        case .secret: "secret"
+        case .sensitive: "sensitive"
+        case .system: "system"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "config": .config
+            case "secret": .secret
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .config: "config"
+        case .secret: "secret"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System {
+    public enum Target: Hashable, Sendable, JSON.Coded {
+        indirect case list([VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.List])
+        indirect case choice(VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target.Choice)
+        case other(JSON)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case encrypted
+        case plain
+        case secret
+        case sensitive
+        case system
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.System {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case config
+        case secret
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.List {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "development": .development
+            case "preview": .preview
+            case "production": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .development: "development"
+        case .preview: "preview"
+        case .production: "production"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("development"), .string("preview"), .string("production")].contains(json) {
+                    return .choice(try VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.Choice.coder.parse(json: json))
+                }
+                if json.isArray { return .list(try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.List.coder).json(value)
+                case .choice(let value): try VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target {
+    public enum List: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case development
+        case preview
+        case production
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "encrypted": .encrypted
+            case "plain": .plain
+            case "secret": .secret
+            case "sensitive": .sensitive
+            case "system": .system
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .encrypted: "encrypted"
+        case .plain: "plain"
+        case .secret: "secret"
+        case .sensitive: "sensitive"
+        case .system: "system"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "config": .config
+            case "secret": .secret
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .config: "config"
+        case .secret: "secret"
+        case .other(let value): value
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object {
+    public enum Target: Hashable, Sendable, JSON.Coded {
+        indirect case list([VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.List])
+        indirect case choice(VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target.Choice)
+        case other(JSON)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case encrypted
+        case plain
+        case secret
+        case sensitive
+        case system
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete.Object {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case config
+        case secret
+        case other(String)
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete {
+    public static var coder: Vercel.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Vercel.has(json, ["key", "system", "type", "value"]) { return .system(try VercelContracts6.V9.Projects.Env.Reply.Delete.System.coder.parse(json: json)) }
+                if json.isObject && Vercel.has(json, ["key", "type", "value"]) { return .object(try VercelContracts6.V9.Projects.Env.Reply.Delete.Object.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(VercelContracts6.V9.Projects.Env.Reply.Delete.List.coder).json(value)
+                case .system(let value): try VercelContracts6.V9.Projects.Env.Reply.Delete.System.coder.json(value)
+                case .object(let value): try VercelContracts6.V9.Projects.Env.Reply.Delete.Object.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IntegrationConfiguration: Hashable, Sendable, JSON.Coded {
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var type: VercelContracts6.V9.Projects.Env.Reply.Delete.List.TypeValue
+        public var value: String
+        public var comment: String?
+        @Named("configurationId")
+        public var configurationId: String?
+        @Named("contentHint")
+        public var contentHint: Vercel.ContentHint?
         @Named("createdAt")
-        public var createdAt: Double
-        public var id: String
-        @Named("integrationId")
-        public var integrationId: String
-        @Named("ownerId")
-        public var ownerId: String
-        public var scopes: [String]
-        public var slug: String
-        public let type: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.TypeValue
+        public var createdAt: Double?
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("customEnvironmentIds")
+        public var customEnvironmentIds: [String]?
+        public var decrypted: Bool?
+        @Named("edgeConfigId")
+        public var edgeConfigId: String?
+        @Named("edgeConfigTokenId")
+        public var edgeConfigTokenId: String?
+        @Named("gitBranch")
+        public var gitBranch: String?
+        public var id: String?
+        @Named("internalContentHint")
+        public var internalContentHint: Vercel.InternalContentHint?
+        @Named("legacyValue")
+        public var legacyValue: String?
+        @Named("sunsetSecretId")
+        public var sunsetSecretId: String?
+        public var target: VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target?
         @Named("updatedAt")
-        public var updatedAt: Double
-        @Named("userId")
-        public var userId: String
-        @Named("acceptedPoliciesInheritedFromInstallationId")
-        public var acceptedPoliciesInheritedFromInstallationId: String?
-        @Named("completedAt")
-        public var completedAt: Double?
-        @Named("customerDeleteRequestedAt")
-        public var customerDeleteRequestedAt: Double?
-        @Named("deletedAt")
-        public var deletedAt: Double?
-        @Named("deleteRequestedAt")
-        public var deleteRequestedAt: Double?
-        @Named("disabledAt")
-        public var disabledAt: Double?
-        @Named("disabledReason")
-        public var disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.DisabledReason?
-        @Named("externalId")
-        public var externalId: String?
-        @Named("installationType")
-        public var installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.InstallationType?
-        public var projects: [String]?
-        public var source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Source?
-        public var status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Status?
-        @Named("teamId")
-        public var teamId: String?
+        public var updatedAt: Double?
+        @Named("updatedBy")
+        public var updatedBy: String?
+        public var visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.List.Visibility?
 
         public init(
-            createdAt: Double,
-            id: String,
-            integrationId: String,
-            ownerId: String,
-            scopes: [String],
-            slug: String,
-            updatedAt: Double,
-            userId: String,
-            acceptedPoliciesInheritedFromInstallationId: String? = nil,
-            completedAt: Double? = nil,
-            customerDeleteRequestedAt: Double? = nil,
-            deletedAt: Double? = nil,
-            deleteRequestedAt: Double? = nil,
-            disabledAt: Double? = nil,
-            disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.DisabledReason? = nil,
-            externalId: String? = nil,
-            installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.InstallationType? = nil,
-            projects: [String]? = nil,
-            source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Source? = nil,
-            status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Status? = nil,
-            teamId: String? = nil
+            key: String,
+            type: VercelContracts6.V9.Projects.Env.Reply.Delete.List.TypeValue,
+            value: String,
+            comment: String? = nil,
+            configurationId: String? = nil,
+            contentHint: Vercel.ContentHint? = nil,
+            createdAt: Double? = nil,
+            createdBy: String? = nil,
+            customEnvironmentIds: [String]? = nil,
+            decrypted: Bool? = nil,
+            edgeConfigId: String? = nil,
+            edgeConfigTokenId: String? = nil,
+            gitBranch: String? = nil,
+            id: String? = nil,
+            internalContentHint: Vercel.InternalContentHint? = nil,
+            legacyValue: String? = nil,
+            sunsetSecretId: String? = nil,
+            target: VercelContracts6.V9.Projects.Env.Reply.Delete.List.Target? = nil,
+            updatedAt: Double? = nil,
+            updatedBy: String? = nil,
+            visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.List.Visibility? = nil
         ) {
-            self.createdAt = createdAt
-            self.id = id
-            self.integrationId = integrationId
-            self.ownerId = ownerId
-            self.scopes = scopes
-            self.slug = slug
-            self.updatedAt = updatedAt
-            self.userId = userId
-            self.acceptedPoliciesInheritedFromInstallationId = acceptedPoliciesInheritedFromInstallationId
-            self.completedAt = completedAt
-            self.customerDeleteRequestedAt = customerDeleteRequestedAt
-            self.deletedAt = deletedAt
-            self.deleteRequestedAt = deleteRequestedAt
-            self.disabledAt = disabledAt
-            self.disabledReason = disabledReason
-            self.externalId = externalId
-            self.installationType = installationType
-            self.projects = projects
-            self.source = source
-            self.status = status
-            self.teamId = teamId
-            self.type = .integrationConfiguration
-        }
-
-        private init(
-            createdAt: Double,
-            id: String,
-            integrationId: String,
-            ownerId: String,
-            scopes: [String],
-            slug: String,
-            type: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.TypeValue,
-            updatedAt: Double,
-            userId: String,
-            acceptedPoliciesInheritedFromInstallationId: String?,
-            completedAt: Double?,
-            customerDeleteRequestedAt: Double?,
-            deletedAt: Double?,
-            deleteRequestedAt: Double?,
-            disabledAt: Double?,
-            disabledReason: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.DisabledReason?,
-            externalId: String?,
-            installationType: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.InstallationType?,
-            projects: [String]?,
-            source: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Source?,
-            status: VercelContracts6.V1.Integrations.Configuration.Reply.Get.IntegrationConfiguration.Status?,
-            teamId: String?
-        ) {
-            self.createdAt = createdAt
-            self.id = id
-            self.integrationId = integrationId
-            self.ownerId = ownerId
-            self.scopes = scopes
-            self.slug = slug
+            self.key = key
             self.type = type
+            self.value = value
+            self.comment = comment
+            self.configurationId = configurationId
+            self.contentHint = contentHint
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.customEnvironmentIds = customEnvironmentIds
+            self.decrypted = decrypted
+            self.edgeConfigId = edgeConfigId
+            self.edgeConfigTokenId = edgeConfigTokenId
+            self.gitBranch = gitBranch
+            self.id = id
+            self.internalContentHint = internalContentHint
+            self.legacyValue = legacyValue
+            self.sunsetSecretId = sunsetSecretId
+            self.target = target
             self.updatedAt = updatedAt
-            self.userId = userId
-            self.acceptedPoliciesInheritedFromInstallationId = acceptedPoliciesInheritedFromInstallationId
-            self.completedAt = completedAt
-            self.customerDeleteRequestedAt = customerDeleteRequestedAt
-            self.deletedAt = deletedAt
-            self.deleteRequestedAt = deleteRequestedAt
-            self.disabledAt = disabledAt
-            self.disabledReason = disabledReason
-            self.externalId = externalId
-            self.installationType = installationType
-            self.projects = projects
-            self.source = source
-            self.status = status
-            self.teamId = teamId
+            self.updatedBy = updatedBy
+            self.visibility = visibility
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct System: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var system: Bool
+        public var type: VercelContracts6.V9.Projects.Env.Reply.Delete.System.TypeValue
+        public var value: String
+        public var comment: String?
+        @Named("configurationId")
+        public var configurationId: String?
+        @Named("contentHint")
+        public var contentHint: Vercel.ContentHint?
+        @Named("createdAt")
+        public var createdAt: Double?
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("customEnvironmentIds")
+        public var customEnvironmentIds: [String]?
+        public var decrypted: Bool?
+        @Named("edgeConfigId")
+        public var edgeConfigId: String?
+        @Named("edgeConfigTokenId")
+        public var edgeConfigTokenId: String?
+        @Named("gitBranch")
+        public var gitBranch: String?
+        public var id: String?
+        @Named("internalContentHint")
+        public var internalContentHint: Vercel.InternalContentHint?
+        @Named("legacyValue")
+        public var legacyValue: String?
+        @Named("sunsetSecretId")
+        public var sunsetSecretId: String?
+        public var target: VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target?
+        @Named("updatedAt")
+        public var updatedAt: Double?
+        @Named("updatedBy")
+        public var updatedBy: String?
+        public var visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.System.Visibility?
+
+        public init(
+            key: String,
+            system: Bool,
+            type: VercelContracts6.V9.Projects.Env.Reply.Delete.System.TypeValue,
+            value: String,
+            comment: String? = nil,
+            configurationId: String? = nil,
+            contentHint: Vercel.ContentHint? = nil,
+            createdAt: Double? = nil,
+            createdBy: String? = nil,
+            customEnvironmentIds: [String]? = nil,
+            decrypted: Bool? = nil,
+            edgeConfigId: String? = nil,
+            edgeConfigTokenId: String? = nil,
+            gitBranch: String? = nil,
+            id: String? = nil,
+            internalContentHint: Vercel.InternalContentHint? = nil,
+            legacyValue: String? = nil,
+            sunsetSecretId: String? = nil,
+            target: VercelContracts6.V9.Projects.Env.Reply.Delete.System.Target? = nil,
+            updatedAt: Double? = nil,
+            updatedBy: String? = nil,
+            visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.System.Visibility? = nil
+        ) {
+            self.key = key
+            self.system = system
+            self.type = type
+            self.value = value
+            self.comment = comment
+            self.configurationId = configurationId
+            self.contentHint = contentHint
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.customEnvironmentIds = customEnvironmentIds
+            self.decrypted = decrypted
+            self.edgeConfigId = edgeConfigId
+            self.edgeConfigTokenId = edgeConfigTokenId
+            self.gitBranch = gitBranch
+            self.id = id
+            self.internalContentHint = internalContentHint
+            self.legacyValue = legacyValue
+            self.sunsetSecretId = sunsetSecretId
+            self.target = target
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
+            self.visibility = visibility
+        }
+    }
+}
+
+extension VercelContracts6.V9.Projects.Env.Reply.Delete {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Object: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var type: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.TypeValue
+        public var value: String
+        public var comment: String?
+        @Named("configurationId")
+        public var configurationId: String?
+        @Named("contentHint")
+        public var contentHint: Vercel.ContentHint?
+        @Named("createdAt")
+        public var createdAt: Double?
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("customEnvironmentIds")
+        public var customEnvironmentIds: [String]?
+        public var decrypted: Bool?
+        @Named("edgeConfigId")
+        public var edgeConfigId: String?
+        @Named("edgeConfigTokenId")
+        public var edgeConfigTokenId: String?
+        @Named("gitBranch")
+        public var gitBranch: String?
+        public var id: String?
+        @Named("internalContentHint")
+        public var internalContentHint: Vercel.InternalContentHint?
+        @Named("legacyValue")
+        public var legacyValue: String?
+        @Named("sunsetSecretId")
+        public var sunsetSecretId: String?
+        public var target: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target?
+        @Named("updatedAt")
+        public var updatedAt: Double?
+        @Named("updatedBy")
+        public var updatedBy: String?
+        public var visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Visibility?
+
+        public init(
+            key: String,
+            type: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.TypeValue,
+            value: String,
+            comment: String? = nil,
+            configurationId: String? = nil,
+            contentHint: Vercel.ContentHint? = nil,
+            createdAt: Double? = nil,
+            createdBy: String? = nil,
+            customEnvironmentIds: [String]? = nil,
+            decrypted: Bool? = nil,
+            edgeConfigId: String? = nil,
+            edgeConfigTokenId: String? = nil,
+            gitBranch: String? = nil,
+            id: String? = nil,
+            internalContentHint: Vercel.InternalContentHint? = nil,
+            legacyValue: String? = nil,
+            sunsetSecretId: String? = nil,
+            target: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Target? = nil,
+            updatedAt: Double? = nil,
+            updatedBy: String? = nil,
+            visibility: VercelContracts6.V9.Projects.Env.Reply.Delete.Object.Visibility? = nil
+        ) {
+            self.key = key
+            self.type = type
+            self.value = value
+            self.comment = comment
+            self.configurationId = configurationId
+            self.contentHint = contentHint
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.customEnvironmentIds = customEnvironmentIds
+            self.decrypted = decrypted
+            self.edgeConfigId = edgeConfigId
+            self.edgeConfigTokenId = edgeConfigTokenId
+            self.gitBranch = gitBranch
+            self.id = id
+            self.internalContentHint = internalContentHint
+            self.legacyValue = legacyValue
+            self.sunsetSecretId = sunsetSecretId
+            self.target = target
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
+            self.visibility = visibility
         }
     }
 }

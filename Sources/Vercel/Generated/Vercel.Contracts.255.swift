@@ -1,20 +1,33 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_12
+public import Byte
+public import HTTP
+public import HTTP_Router_Reply
+import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.Storage.Stores {
-    public struct BlobStep: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Read: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
+        package let name: String
     }
 }
 
-extension Vercel.Path.Storage.Stores {
-    public func blob(_ id: String) -> Vercel.Path.Storage.Stores.BlobStep { .init(contract: contract, id: id) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var read: Vercel.Path.V1.Drive.Fs.Read { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.Storage.Stores.BlobStep {
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts12.Storage.Stores.Blob.Reply.Delete {
-        try await self.contract.storage.stores.blob.delete(id: self.id, VercelContracts12.Storage.Stores.Blob.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Drive.Fs.Read {
+    public func get(path: String, projectId: String? = nil, ref: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Byte] {
+        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug)).body
+    }
+
+    public func getReply(
+        path: String,
+        projectId: String? = nil,
+        ref: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
+        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug))
     }
 }

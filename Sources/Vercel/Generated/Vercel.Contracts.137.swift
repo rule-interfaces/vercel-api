@@ -1,30 +1,22 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-public import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V2.Sandboxes {
-    public struct Sessions: Sendable {
+extension Vercel.Path.V1.Storage.Stores.Integration {
+    public struct Direct: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V2.Sandboxes {
-    public var sessions: Vercel.Path.V2.Sandboxes.Sessions { .init(contract: contract) }
+extension Vercel.Path.V1.Storage.Stores.Integration {
+    public var direct: Vercel.Path.V1.Storage.Stores.Integration.Direct { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Sandboxes.Sessions {
-    public func list(
-        project: String? = nil,
-        name: String? = nil,
-        limit: Double? = nil,
-        cursor: String? = nil,
-        sortOrder: VercelContracts9.V2.Sandboxes.Sessions.Request.ListQuery.SortOrder? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts9.V2.Sandboxes.Sessions.Reply.List {
-        try await self.contract.v2.sandboxes.sessions.list(
-            VercelContracts9.V2.Sandboxes.Sessions.Request.ListQuery(project: project, name: name, limit: limit, cursor: cursor, sortOrder: sortOrder, teamId: teamId, slug: slug)
-        )
+extension Vercel.Path.V1.Storage.Stores.Integration.Direct {
+    public func create(
+        _ query: VercelContracts4.V1.Storage.Stores.Integration.Direct.Request.CreateQuery,
+        _ request: VercelContracts4.V1.Storage.Stores.Integration.Direct.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Storage.Stores.Integration.Direct.Reply.Create {
+        try await self.contract.v1.storage.stores.integration.direct.create(query, request)
     }
 }

@@ -1,37 +1,29 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_10
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Types_3
 
-extension Vercel.Path.AiGateway {
-    public struct Budgets: Sendable {
+extension Vercel.Path.V1.Kms.Issuer {
+    public struct Key: Sendable {
         package let contract: VercelContracts.API
+        package let issuerId: String
+        package let keyId: String
     }
 }
 
-extension Vercel.Path.AiGateway {
-    public var budgets: Vercel.Path.AiGateway.Budgets { .init(contract: contract) }
+extension Vercel.Path.V1.Kms.Issuer {
+    public func key(_ keyId: String) -> Vercel.Path.V1.Kms.Issuer.Key { .init(contract: contract, issuerId: issuerId, keyId: keyId) }
 }
 
-extension Vercel.Path.AiGateway.Budgets {
-    public func replace(
-        _ query: VercelContracts10.AiGateway.Budgets.Request.ReplaceQuery,
-        _ request: VercelContracts10.AiGateway.Budgets.Request.Replace
-    ) async throws(Vercel.Failure) -> Vercel.AiGatewayBudget {
-        try await self.contract.aiGateway.budgets.replace(query, request)
+extension Vercel.Path.V1.Kms.Issuer.Key {
+    public func activate(
+        _ query: VercelContracts4.V1.Kms.Issuers.Keys.Request.ActivateQuery,
+        _ request: VercelContracts4.V1.Kms.Issuers.Keys.Request.Activate
+    ) async throws(Vercel.Failure) -> Vercel.SigningKeys {
+        try await self.contract.v1.kms.issuers.keys.activate(issuerId: self.issuerId, keyId: self.keyId, query, request)
     }
 
-    public func delete(
-        scopeType: VercelContracts10.AiGateway.Budgets.Request.DeleteQuery.ScopeType,
-        projectId: String? = nil,
-        userId: String? = nil,
-        appId: String? = nil,
-        justification: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> Vercel.AiGatewayBudget {
-        try await self.contract.aiGateway.budgets.delete(
-            VercelContracts10.AiGateway.Budgets.Request.DeleteQuery(scopeType: scopeType, projectId: projectId, userId: userId, appId: appId, justification: justification, teamId: teamId, slug: slug)
-        )
+    public func revoke(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Issuers {
+        try await self.contract.v1.kms.issuers.keys.revoke(issuerId: self.issuerId, keyId: self.keyId, VercelContracts4.V1.Kms.Issuers.Keys.Request.RevokeQuery(teamId: teamId, slug: slug))
     }
 }

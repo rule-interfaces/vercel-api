@@ -7,66 +7,72 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension VercelContracts5.V1.Drives.Fs {
+extension VercelContracts5.AiGateway.VirtualModelConfigs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rm: Rm.Interface, Sendable {
+    public struct List: List.Interface, Sendable {
         public protocol Interface {
-            func create(name: String, _ query: VercelContracts5.V1.Drives.Fs.Rm.Request.CreateQuery, _ request: VercelContracts5.V1.Drives.Fs.Rm.Request.Create) async throws(Vercel.Failure) -> JSON
+            func get(_ query: VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.AiGatewayVirtualModelConfigList
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Rm: HTTP.Interface {}
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List: HTTP.Interface {}
 
-extension VercelContracts5.V1.Drives.Fs.Rm.Create: HTTP.Operation {
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/drives"
-        \.name
-        "fs/rm"
-        HTTP.Query.form(VercelContracts5.V1.Drives.Fs.Rm.Request.CreateQuery.self)
-        HTTP.Body.json(VercelContracts5.V1.Drives.Fs.Rm.Request.Create.self)
+        .get
+        "ai-gateway/virtual-model-configs/list"
+        HTTP.Query.form(VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Rm {
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List {
     public enum Request {}
 }
 
-extension VercelContracts5.V1.Drives.Fs.Rm.Request {
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("projectId")
-        public var projectId: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("ownerId")
+        public var ownerId: String?
+        public var limit: Int64?
+        public var cursor: String?
+        @Named("includeArchived")
+        public var includeArchived: VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery.IncludeArchived?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.projectId = projectId
+        public init(
+            ownerId: String? = nil,
+            limit: Int64? = nil,
+            cursor: String? = nil,
+            includeArchived: VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery.IncludeArchived? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
+        ) {
+            self.ownerId = ownerId
+            self.limit = limit
+            self.cursor = cursor
+            self.includeArchived = includeArchived
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts5.V1.Drives.Fs.Rm.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var path: String
-        public var recursive: Bool?
-        @Named("ifRevision")
-        public var ifRevision: String?
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery.IncludeArchived {
+    public var description: String { rawValue }
+}
 
-        public init(path: String, recursive: Bool? = nil, ifRevision: String? = nil) {
-            self.path = path
-            self.recursive = recursive
-            self.ifRevision = ifRevision
-        }
+extension VercelContracts5.AiGateway.VirtualModelConfigs.List.Request.GetQuery {
+    public enum IncludeArchived: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case `true`
+        case `false`
     }
 }

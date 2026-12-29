@@ -1,25 +1,33 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_18
-import Vercel_Contracts_9
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
-public import Vercel_Types_2
 
-extension Vercel.Path.V2.Connect.Connector {
-    public struct Projects: Sendable {
+extension Vercel.Path.V1.Security.PageIntegrity.Config {
+    public struct ScriptSrcPreview: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
     }
 }
 
-extension Vercel.Path.V2.Connect.Connector {
-    public var projects: Vercel.Path.V2.Connect.Connector.Projects { .init(contract: contract, connector: connector) }
+extension Vercel.Path.V1.Security.PageIntegrity.Config {
+    public var scriptSrcPreview: Vercel.Path.V1.Security.PageIntegrity.Config.ScriptSrcPreview { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.Connect.Connector.Projects {
-    public func list(limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ConnectConnectorProjectConnectionList {
-        try await self.contract.v2.connect.connectors.projects.list(
-            connector: self.connector,
-            VercelContracts9.V2.Connect.Connectors.Projects.Request.ListQuery(limit: limit, cursor: cursor, teamId: teamId, slug: slug)
+extension Vercel.Path.V1.Security.PageIntegrity.Config.ScriptSrcPreview {
+    public func get(
+        projectId: String,
+        mode: VercelContracts4.V1.Security.PageIntegrity.Config.ScriptSrcPreview.Request.GetQuery.Mode? = nil,
+        newResourceBlockingPolicy: VercelContracts4.V1.Security.PageIntegrity.Config.ScriptSrcPreview.Request.GetQuery.NewResourceBlockingPolicy? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.PageIntegrity.Config.ScriptSrcPreview.Reply.Get {
+        try await self.contract.v1.security.pageIntegrity.config.scriptSrcPreview.get(
+            VercelContracts4.V1.Security.PageIntegrity.Config.ScriptSrcPreview.Request.GetQuery(
+                projectId: projectId,
+                mode: mode,
+                newResourceBlockingPolicy: newResourceBlockingPolicy,
+                teamId: teamId,
+                slug: slug
+            )
         )
     }
 }

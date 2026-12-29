@@ -1,54 +1,25 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_10
-import Vercel_Contracts_18
+public import Vercel_Contracts_5
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V2.VercelCi {
-    public struct Invocations: Sendable {
+extension Vercel.Path.V1.VercelCi {
+    public struct LogSearch: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V2.VercelCi {
-    public var invocations: Vercel.Path.V2.VercelCi.Invocations { .init(contract: contract) }
+extension Vercel.Path.V1.VercelCi {
+    public var logSearch: Vercel.Path.V1.VercelCi.LogSearch { .init(contract: contract) }
 }
 
-extension Vercel.Path.V2.VercelCi.Invocations {
+extension Vercel.Path.V1.VercelCi.LogSearch {
     public func list(
-        provider: VercelContracts10.V2.VercelCi.Invocations.Request.ListQuery.Provider? = nil,
-        repository: String? = nil,
-        branchName: String? = nil,
-        snapshot: String? = nil,
-        status: [VercelContracts10.V2.VercelCi.Invocations.Request.ListQuery.Status]? = nil,
-        conclusion: [VercelContracts10.V2.VercelCi.Invocations.Request.ListQuery.Conclusion]? = nil,
-        source: [VercelContracts10.V2.VercelCi.Invocations.Request.ListQuery.Source]? = nil,
-        authorGitHubId: String? = nil,
-        author: String? = nil,
-        createdAfter: Double? = nil,
-        createdBefore: Double? = nil,
-        limit: Double? = nil,
-        cursor: String? = nil,
+        invocation: [String],
+        search: String,
+        level: [VercelContracts5.V1.VercelCi.LogSearch.Request.ListQuery.Level]? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts10.V2.VercelCi.Invocations.Reply.List {
-        try await self.contract.v2.vercelCi.invocations.list(
-            VercelContracts10.V2.VercelCi.Invocations.Request.ListQuery(
-                provider: provider,
-                repository: repository,
-                branchName: branchName,
-                snapshot: snapshot,
-                status: status,
-                conclusion: conclusion,
-                source: source,
-                authorGitHubId: authorGitHubId,
-                author: author,
-                createdAfter: createdAfter,
-                createdBefore: createdBefore,
-                limit: limit,
-                cursor: cursor,
-                teamId: teamId,
-                slug: slug
-            )
-        )
+    ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.LogSearch.Reply.List {
+        try await self.contract.v1.vercelCi.logSearch.list(VercelContracts5.V1.VercelCi.LogSearch.Request.ListQuery(invocation: invocation, search: search, level: level, teamId: teamId, slug: slug))
     }
 }

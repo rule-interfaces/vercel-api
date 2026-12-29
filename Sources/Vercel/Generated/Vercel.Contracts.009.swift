@@ -1,27 +1,19 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_19
-import Vercel_Contracts_2
-import Vercel_Contracts_20
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Project {
-    public struct RollbackStep: Sendable {
+extension Vercel.Path.V1.Observability.Manage.Configuration {
+    public struct Projects: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public func rollback(_ deploymentId: String) -> Vercel.Path.V1.Project.RollbackStep { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
+extension Vercel.Path.V1.Observability.Manage.Configuration {
+    public var projects: Vercel.Path.V1.Observability.Manage.Configuration.Projects { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.RollbackStep {
-    public func update(description: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.projects.rollback.update(
-            idOrName: self.idOrName,
-            deploymentId: self.deploymentId,
-            VercelContracts2.V1.Projects.Rollback.Request.UpdateQuery(description: description, teamId: teamId, slug: slug)
-        )
+extension Vercel.Path.V1.Observability.Manage.Configuration.Projects {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Manage.Configuration.Projects.Reply.List {
+        try await self.contract.v1.observability.manage.configuration.projects.list(VercelContracts1.V1.Observability.Manage.Configuration.Projects.Request.ListQuery(teamId: teamId, slug: slug))
     }
 }

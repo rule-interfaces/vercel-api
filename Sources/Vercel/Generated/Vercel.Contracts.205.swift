@@ -1,18 +1,28 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V5.User {
-    public struct Token: Sendable {
+extension Vercel.Path.V1.Project.RollingRelease {
+    public struct Config: Sendable {
         package let contract: VercelContracts.API
-        package let tokenId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V5.User {
-    public func token(_ tokenId: String) -> Vercel.Path.V5.User.Token { .init(contract: contract, tokenId: tokenId) }
+extension Vercel.Path.V1.Project.RollingRelease {
+    public var config: Vercel.Path.V1.Project.RollingRelease.Config { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V5.User.Token {
-    public func get() async throws(Vercel.Failure) -> VercelContracts11.V5.User.Tokens.Reply.Get { try await self.contract.v5.user.tokens.get(tokenId: self.tokenId) }
+extension Vercel.Path.V1.Project.RollingRelease.Config {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.RollingRelease.Config.Reply.Get {
+        try await self.contract.v1.projects.rollingRelease.config.get(idOrName: self.idOrName, VercelContracts2.V1.Projects.RollingRelease.Config.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func update(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.RollingRelease.Config.Reply.Update {
+        try await self.contract.v1.projects.rollingRelease.config.update(idOrName: self.idOrName, VercelContracts2.V1.Projects.RollingRelease.Config.Request.UpdateQuery(teamId: teamId, slug: slug))
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.RollingRelease.Config.Reply.Delete {
+        try await self.contract.v1.projects.rollingRelease.config.delete(idOrName: self.idOrName, VercelContracts2.V1.Projects.RollingRelease.Config.Request.DeleteQuery(teamId: teamId, slug: slug))
+    }
 }

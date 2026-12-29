@@ -1,20 +1,32 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_10
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
-public import Vercel_Types_2
 
-extension Vercel.Path.AiGateway.Budgets.Defaults {
-    public struct List: Sendable {
+extension Vercel.Path.V1.Microfrontends {
+    public struct Projects: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.AiGateway.Budgets.Defaults {
-    public var list: Vercel.Path.AiGateway.Budgets.Defaults.List { .init(contract: contract) }
+extension Vercel.Path.V1.Microfrontends {
+    public var projects: Vercel.Path.V1.Microfrontends.Projects { .init(contract: contract) }
 }
 
-extension Vercel.Path.AiGateway.Budgets.Defaults.List {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.AiGatewayBudgetDefaultList {
-        try await self.contract.aiGateway.budgets.defaults.list.get(VercelContracts10.AiGateway.Budgets.Defaults.List.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Microfrontends {
+    public struct Group: Sendable {
+        package let contract: VercelContracts.API
+    }
+}
+
+extension Vercel.Path.V1.Microfrontends {
+    public var group: Vercel.Path.V1.Microfrontends.Group { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Microfrontends.Group {
+    public func create(
+        _ query: VercelContracts4.V1.Microfrontends.Group.Request.CreateQuery,
+        _ request: VercelContracts4.V1.Microfrontends.Group.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Microfrontends.Group.Reply.Create {
+        try await self.contract.v1.microfrontends.group.create(query, request)
     }
 }

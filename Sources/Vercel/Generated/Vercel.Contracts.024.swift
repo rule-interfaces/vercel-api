@@ -1,22 +1,24 @@
-public import Byte
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_5
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Import: Sendable {
+extension Vercel.Path.V1.Connect.Connector {
+    public struct TriggerDestinations: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let connector: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var `import`: Vercel.Path.V1.Drive.Fs.Import { .init(contract: contract, name: name) }
+extension Vercel.Path.V1.Connect.Connector {
+    public var triggerDestinations: Vercel.Path.V1.Connect.Connector.TriggerDestinations { .init(contract: contract, connector: connector) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Import {
-    public func create(_ query: VercelContracts5.V1.Drives.Fs.Import.Request.CreateQuery, _ request: [Byte]) async throws(Vercel.Failure) -> VercelContracts5.V1.Drives.Fs.Import.Reply.Create {
-        try await self.contract.v1.drives.fs.`import`.create(name: self.name, query, request)
+extension Vercel.Path.V1.Connect.Connector.TriggerDestinations {
+    public func update(
+        _ query: VercelContracts1.V1.Connect.Connectors.TriggerDestinations.Request.UpdateQuery,
+        _ request: VercelContracts1.V1.Connect.Connectors.TriggerDestinations.Request.Update
+    ) async throws(Vercel.Failure) -> Vercel.ConnectConnector {
+        try await self.contract.v1.connect.connectors.triggerDestinations.update(connector: self.connector, query, request)
     }
 }

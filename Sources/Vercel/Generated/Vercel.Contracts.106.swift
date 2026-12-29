@@ -1,26 +1,24 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_10
+import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V8 {
-    public struct Artifacts: Sendable {
+extension Vercel.Path.V1.Microfrontends.Project {
+    public struct ProductionMfeConfig: Sendable {
         package let contract: VercelContracts.API
+        package let projectIdOrName: String
     }
 }
 
-extension Vercel.Path.V8 {
-    public var artifacts: Vercel.Path.V8.Artifacts { .init(contract: contract) }
+extension Vercel.Path.V1.Microfrontends.Project {
+    public var productionMfeConfig: Vercel.Path.V1.Microfrontends.Project.ProductionMfeConfig { .init(contract: contract, projectIdOrName: projectIdOrName) }
 }
 
-extension Vercel.Path.V8.Artifacts {
-    public func create(
-        _ query: VercelContracts10.V8.Artifacts.Request.CreateQuery,
-        _ request: VercelContracts10.V8.Artifacts.Request.Create
-    ) async throws(Vercel.Failure) -> [String: VercelContracts10.V8.Artifacts.Reply.Create] {
-        try await self.contract.v8.artifacts.create(query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts10.V8.Artifacts.Reply.Delete {
-        try await self.contract.v8.artifacts.delete(VercelContracts10.V8.Artifacts.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Microfrontends.Project.ProductionMfeConfig {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetMicrofrontendsConfigReply {
+        try await self.contract.v1.microfrontends.projects.productionMfeConfig.get(
+            projectIdOrName: self.projectIdOrName,
+            VercelContracts4.V1.Microfrontends.Projects.ProductionMfeConfig.Request.GetQuery(teamId: teamId, slug: slug)
+        )
     }
 }

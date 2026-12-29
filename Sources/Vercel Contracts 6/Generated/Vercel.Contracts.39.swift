@@ -1,88 +1,59 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 public import Vercel_Types
 
-extension VercelContracts6.V1.Installations.Credentials {
+extension VercelContracts6.V10.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rotate: Rotate.Interface, Sendable {
+    public struct Promote: Promote.Interface, Sendable {
         public protocol Interface {
-            func create(
-                integrationConfigurationId: String,
-                _ request: VercelContracts6.V1.Installations.Credentials.Rotate.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create
+            func update(
+                idOrName: String,
+                deploymentId: String,
+                _ query: VercelContracts6.V10.Projects.Promote.Request.UpdateQuery
+            ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing>
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Credentials.Rotate: HTTP.Interface {}
+extension VercelContracts6.V10.Projects.Promote: HTTP.Interface {}
 
-extension VercelContracts6.V1.Installations.Credentials.Rotate.Create: HTTP.Operation {
+extension VercelContracts6.V10.Projects.Promote.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/installations"
-        \.integrationConfigurationId
-        "credentials/rotate"
-        HTTP.Body.json(VercelContracts6.V1.Installations.Credentials.Rotate.Request.Create.self)
+        "v10/projects"
+        \.idOrName
+        "promote"
+        \.deploymentId
+        HTTP.Query.form(VercelContracts6.V10.Projects.Promote.Request.UpdateQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Nothing>, Vercel.Failure.Refusal> {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.Nothing()), or: Vercel.Failure.refusal)
     }
 }
 
-extension VercelContracts6.V1.Installations.Credentials.Rotate {
+extension VercelContracts6.V10.Projects.Promote {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Installations.Credentials.Rotate.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var clientSecret: String
-        public var clientId: String?
+extension VercelContracts6.V10.Projects.Promote.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(clientSecret: String, clientId: String? = nil) {
-            self.clientSecret = clientSecret
-            self.clientId = clientId
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
         }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Credentials.Rotate {
-    public enum Reply {}
-}
-
-extension VercelContracts6.V1.Installations.Credentials.Rotate.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var accessToken: String
-        public var expiresIn: Double
-        public var scope: String
-        public let tokenType: VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create.TokenType
-
-        public init(accessToken: String, expiresIn: Double, scope: String) {
-            self.accessToken = accessToken
-            self.expiresIn = expiresIn
-            self.scope = scope
-            self.tokenType = .oauth2Token
-        }
-
-        private init(accessToken: String, expiresIn: Double, scope: String, tokenType: VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create.TokenType) {
-            self.accessToken = accessToken
-            self.expiresIn = expiresIn
-            self.scope = scope
-            self.tokenType = tokenType
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create.TokenType {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts6.V1.Installations.Credentials.Rotate.Reply.Create {
-    public enum TokenType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oauth2Token = "oauth2-token"
     }
 }

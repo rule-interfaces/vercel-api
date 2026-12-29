@@ -1,21 +1,23 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_6
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Installation {
-    public struct Account: Sendable {
+extension Vercel.Path.V1.Registrar.Domain {
+    public struct AutoRenew: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Installation {
-    public var account: Vercel.Path.V1.Installation.Account { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
+extension Vercel.Path.V1.Registrar.Domain {
+    public var autoRenew: Vercel.Path.V1.Registrar.Domain.AutoRenew { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.Installation.Account {
-    public func get() async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Account.Reply.Get {
-        try await self.contract.v1.installations.account.get(integrationConfigurationId: self.integrationConfigurationId)
+extension Vercel.Path.V1.Registrar.Domain.AutoRenew {
+    public func update(
+        _ query: VercelContracts2.V1.Registrar.Domains.AutoRenew.Request.UpdateQuery,
+        _ request: VercelContracts2.V1.Registrar.Domains.AutoRenew.Request.Update
+    ) async throws(Vercel.Failure) {
+        try await self.contract.v1.registrar.domains.autoRenew.update(domain: self.domain, query, request)
     }
 }

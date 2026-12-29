@@ -1,14 +1,29 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
+public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.Repository {
-    public struct Manifests: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct Items: Sendable {
         package let contract: VercelContracts.API
-        package let teamSlug: String
-        package let projectSlug: String
-        package let repositoryName: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.Repository {
-    public var manifests: Vercel.Path.Repository.Manifests { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public var items: Vercel.Path.V1.GlobalConfigStep.Items { .init(contract: contract, edgeConfigId: edgeConfigId) }
+}
+
+extension Vercel.Path.V1.GlobalConfigStep.Items {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.GlobalConfigItem] {
+        try await self.contract.v1.globalConfig.items.list(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Items.Request.ListQuery(teamId: teamId, slug: slug))
+    }
+
+    public func update(
+        _ query: VercelContracts3.V1.GlobalConfig.Items.Request.UpdateQuery,
+        _ headers: VercelContracts3.V1.GlobalConfig.Items.Request.UpdateHeaders,
+        _ request: VercelContracts3.V1.GlobalConfig.Items.Request.Update
+    ) async throws(Vercel.Failure) -> VercelContracts3.V1.GlobalConfig.Items.Reply.Update {
+        try await self.contract.v1.globalConfig.items.update(edgeConfigId: self.edgeConfigId, query, headers, request)
+    }
 }

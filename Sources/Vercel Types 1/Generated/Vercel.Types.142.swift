@@ -1,0 +1,57 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Vercel {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Directory: Hashable, Sendable, JSON.Coded {
+        @Named("connectedAt")
+        public var connectedAt: Double
+        public var state: String
+        public var type: String
+        @Named("lastReceivedWebhookEvent")
+        public var lastReceivedWebhookEvent: Double?
+        @Named("lastSyncedAt")
+        public var lastSyncedAt: Double?
+        @Named("syncState")
+        public var syncState: Vercel.Directory.SyncState?
+
+        public init(connectedAt: Double, state: String, type: String, lastReceivedWebhookEvent: Double? = nil, lastSyncedAt: Double? = nil, syncState: Vercel.Directory.SyncState? = nil) {
+            self.connectedAt = connectedAt
+            self.state = state
+            self.type = type
+            self.lastReceivedWebhookEvent = lastReceivedWebhookEvent
+            self.lastSyncedAt = lastSyncedAt
+            self.syncState = syncState
+        }
+    }
+}
+
+extension Vercel.Directory.SyncState {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "SETUP": .setup
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .setup: "SETUP"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Vercel.Directory {
+    public enum SyncState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case setup
+        case other(String)
+    }
+}

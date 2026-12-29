@@ -1,41 +1,38 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_12
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_4
 
-extension Vercel.Path.V4 {
-    public struct Aliases: Sendable {
+extension Vercel.Path.V1 {
+    public struct Drain: Sendable {
         package let contract: VercelContracts.API
+        package let id: String
     }
 }
 
-extension Vercel.Path.V4 {
-    public var aliases: Vercel.Path.V4.Aliases { .init(contract: contract) }
+extension Vercel.Path.V1 {
+    public func drain(_ id: String) -> Vercel.Path.V1.Drain { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V4.Aliases {
-    public func list(
-        domain: VercelContracts12.V4.Aliases.Request.ListQuery.Domain? = nil,
-        from: Double? = nil,
-        limit: Double? = nil,
-        projectId: String? = nil,
-        since: Double? = nil,
-        until: Double? = nil,
-        rollbackDeploymentId: String? = nil,
+extension Vercel.Path.V1.Drain {
+    public func get(
+        includeMetadata: Bool? = nil,
+        includeDeliveryStats: Bool? = nil,
+        includeSecrets: Bool? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts12.V4.Aliases.Reply.List {
-        try await self.contract.v4.aliases.list(
-            VercelContracts12.V4.Aliases.Request.ListQuery(
-                domain: domain,
-                from: from,
-                limit: limit,
-                projectId: projectId,
-                since: since,
-                until: until,
-                rollbackDeploymentId: rollbackDeploymentId,
-                teamId: teamId,
-                slug: slug
-            )
+    ) async throws(Vercel.Failure) -> Vercel.Drains {
+        try await self.contract.v1.drains.get(
+            id: self.id,
+            VercelContracts2.V1.Drains.Request.GetQuery(includeMetadata: includeMetadata, includeDeliveryStats: includeDeliveryStats, includeSecrets: includeSecrets, teamId: teamId, slug: slug)
         )
+    }
+
+    public func update(_ query: VercelContracts2.V1.Drains.Request.UpdateQuery, _ request: VercelContracts2.V1.Drains.Request.Update) async throws(Vercel.Failure) -> Vercel.CreateDrainReply {
+        try await self.contract.v1.drains.update(id: self.id, query, request)
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.drains.delete(id: self.id, VercelContracts2.V1.Drains.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

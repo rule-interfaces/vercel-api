@@ -1,11 +1,30 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path {
-    public struct V12: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct Daemons: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path {
-    public var v12: Vercel.Path.V12 { .init(contract: contract) }
+extension Vercel.Path.V1.Project {
+    public var daemons: Vercel.Path.V1.Project.Daemons { .init(contract: contract, idOrName: idOrName) }
+}
+
+extension Vercel.Path.V1.Project.Daemons {
+    public func list(
+        limit: String? = nil,
+        cursor: String? = nil,
+        scopeType: VercelContracts2.V1.Projects.Daemons.Request.ListQuery.ScopeType? = nil,
+        scopeValue: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Daemons.Reply.List {
+        try await self.contract.v1.projects.daemons.list(
+            idOrName: self.idOrName,
+            VercelContracts2.V1.Projects.Daemons.Request.ListQuery(limit: limit, cursor: cursor, scopeType: scopeType, scopeValue: scopeValue, teamId: teamId, slug: slug)
+        )
+    }
 }

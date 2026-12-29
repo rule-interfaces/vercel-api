@@ -1,25 +1,39 @@
-public import Vercel_Calls_1
-import Vercel_Contracts_20
-public import Vercel_Contracts_9
+public import JSON
+public import Vercel_Contracts_3
+import Vercel_Contracts_7
 public import Vercel_Types
 
 extension Vercel.Path.V1 {
-    public struct Webhook: Sendable {
+    public struct Installations: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
     }
 }
 
 extension Vercel.Path.V1 {
-    public func webhook(_ id: String) -> Vercel.Path.V1.Webhook { .init(contract: contract, id: id) }
+    public var installations: Vercel.Path.V1.Installations { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Webhook {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts9.V1.Webhooks.Reply.Get {
-        try await self.contract.v1.webhooks.get(id: self.id, VercelContracts9.V1.Webhooks.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1 {
+    public struct ApiKeys: Sendable {
+        package let contract: VercelContracts.API
     }
+}
 
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.webhooks.delete(id: self.id, VercelContracts9.V1.Webhooks.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1 {
+    public var apiKeys: Vercel.Path.V1.ApiKeys { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.ApiKeys {
+    public func create(
+        purpose: String,
+        projectId: String? = nil,
+        name: String? = nil,
+        expiresAt: Double? = nil,
+        aiGatewayQuota: VercelContracts3.V1.ApiKeys.Request.Create.AiGatewayQuota? = nil,
+        metadata: JSON? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts3.V1.ApiKeys.Reply.Create {
+        try await self.contract.v1.apiKeys.create(
+            VercelContracts3.V1.ApiKeys.Request.Create(purpose: purpose, projectId: projectId, name: name, expiresAt: expiresAt, aiGatewayQuota: aiGatewayQuota, metadata: metadata)
+        )
     }
 }

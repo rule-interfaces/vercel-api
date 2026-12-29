@@ -1,71 +1,80 @@
-public import Coder
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
-public import IETF_RFC_3339
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Vercel_Types
 
-extension VercelContracts6.V1.Installations.Billing {
+extension VercelContracts6.SpeedInsights {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Balance: Balance.Interface, Sendable {
+    public struct Toggle: Toggle.Interface, Sendable {
         public protocol Interface {
-            func create(integrationConfigurationId: String, _ request: VercelContracts6.V1.Installations.Billing.Balance.Request.Create) async throws(Vercel.Failure)
+            func create(
+                _ query: VercelContracts6.SpeedInsights.Toggle.Request.CreateQuery,
+                _ request: VercelContracts6.SpeedInsights.Toggle.Request.Create
+            ) async throws(Vercel.Failure) -> VercelContracts6.SpeedInsights.Toggle.Reply.Create
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Balance: HTTP.Interface {}
+extension VercelContracts6.SpeedInsights.Toggle: HTTP.Interface {}
 
-extension VercelContracts6.V1.Installations.Billing.Balance.Create: HTTP.Acknowledged {
+extension VercelContracts6.SpeedInsights.Toggle.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "v1/installations"
-        \.integrationConfigurationId
-        "billing/balance"
-        HTTP.Body.json(VercelContracts6.V1.Installations.Billing.Balance.Request.Create.self)
+        "speed-insights/toggle"
+        HTTP.Query.form(VercelContracts6.SpeedInsights.Toggle.Request.CreateQuery.self)
+        HTTP.Body.json(VercelContracts6.SpeedInsights.Toggle.Request.Create.self)
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Balance {
+extension VercelContracts6.SpeedInsights.Toggle {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Installations.Billing.Balance.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var balances: [VercelContracts6.V1.Installations.Billing.Balance.Request.Create.Balances]
+extension VercelContracts6.SpeedInsights.Toggle.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("projectId")
+        public var projectId: String
 
-        public init(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, balances: [VercelContracts6.V1.Installations.Billing.Balance.Request.Create.Balances]) {
-            self.timestamp = timestamp
-            self.balances = balances
+        public init(projectId: String) {
+            self.projectId = projectId
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Balance.Request.Create {
+extension VercelContracts6.SpeedInsights.Toggle.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Balances: Hashable, Sendable, JSON.Coded {
-        @Named("currencyValueInCents")
-        public var currencyValueInCents: Double
-        @Named("resourceId")
-        public var resourceId: String?
-        public var credit: String?
-        @Named("nameLabel")
-        public var nameLabel: String?
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var value: Bool
 
-        public init(currencyValueInCents: Double, resourceId: String? = nil, credit: String? = nil, nameLabel: String? = nil) {
-            self.currencyValueInCents = currencyValueInCents
-            self.resourceId = resourceId
-            self.credit = credit
-            self.nameLabel = nameLabel
+        public init(value: Bool) {
+            self.value = value
+        }
+    }
+}
+
+extension VercelContracts6.SpeedInsights.Toggle {
+    public enum Reply {}
+}
+
+extension VercelContracts6.SpeedInsights.Toggle.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var changed: Bool
+        public var value: Bool
+
+        public init(changed: Bool, value: Bool) {
+            self.changed = changed
+            self.value = value
         }
     }
 }

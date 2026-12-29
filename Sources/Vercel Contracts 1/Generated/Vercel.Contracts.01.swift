@@ -10,131 +10,93 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension VercelContracts1.V1.Projects.Daemons {
+extension VercelContracts1.V1.Perimeters {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Instances: Instances.Interface, Sendable {
+    public struct Versions: Versions.Interface, Sendable {
         public protocol Interface {
-            func replace(
-                idOrName: String,
-                daemonName: String,
-                _ query: VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery,
-                _ request: [String: Int64]
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Daemons.Instances.Reply.Replace
-            func restart(
-                idOrName: String,
-                daemonName: String,
-                instanceId: String,
-                _ query: VercelContracts1.V1.Projects.Daemons.Instances.Request.RestartQuery
-            ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Daemons.Instances.Reply.Restart
+            func list(perimeterId: String, _ query: VercelContracts1.V1.Perimeters.Versions.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts1.V1.Perimeters.Versions.Reply.List
+            func get(perimeterId: String, number: Int64, _ query: VercelContracts1.V1.Perimeters.Versions.Request.GetQuery) async throws(Vercel.Failure) -> Vercel.Perimeter
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances: HTTP.Interface {}
+extension VercelContracts1.V1.Perimeters.Versions: HTTP.Interface {}
 
-extension VercelContracts1.V1.Projects.Daemons.Instances.Replace: HTTP.Operation {
+extension VercelContracts1.V1.Perimeters.Versions.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "v1/projects"
-        \.idOrName
-        "daemons"
-        \.daemonName
-        "instances"
-        HTTP.Query.form(VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery.self)
-        HTTP.Body.json([String: Int64].self)
+        .get
+        "v1/perimeters"
+        \.perimeterId
+        "versions"
+        HTTP.Query.form(VercelContracts1.V1.Perimeters.Versions.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances.Restart: HTTP.Operation {
+extension VercelContracts1.V1.Perimeters.Versions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/projects"
-        \.idOrName
-        "daemons"
-        \.daemonName
-        "instances"
-        \.instanceId
-        "restart"
-        HTTP.Query.form(VercelContracts1.V1.Projects.Daemons.Instances.Request.RestartQuery.self)
+        .get
+        "v1/perimeters"
+        \.perimeterId
+        "versions"
+        \.number
+        HTTP.Query.form(VercelContracts1.V1.Perimeters.Versions.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances {
+extension VercelContracts1.V1.Perimeters.Versions {
     public enum Request {}
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances.Request {
+extension VercelContracts1.V1.Perimeters.Versions.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
-        public var target: VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery.Target?
-        @Named("customEnvironmentId")
-        public var customEnvironmentId: String?
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var next: String?
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(target: VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery.Target? = nil, customEnvironmentId: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.target = target
-            self.customEnvironmentId = customEnvironmentId
+        public init(limit: Int64? = nil, next: String? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.limit = limit
+            self.next = next
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances.Request {
+extension VercelContracts1.V1.Perimeters.Versions.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct RestartQuery: Hashable, Sendable, Form.Coded {
-        @Named("customEnvironmentId")
-        public var customEnvironmentId: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("teamId")
         public var teamId: String?
         public var slug: String?
 
-        public init(customEnvironmentId: String? = nil, teamId: String? = nil, slug: String? = nil) {
-            self.customEnvironmentId = customEnvironmentId
+        public init(teamId: String? = nil, slug: String? = nil) {
             self.teamId = teamId
             self.slug = slug
         }
     }
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances {
+extension VercelContracts1.V1.Perimeters.Versions {
     public enum Reply {}
 }
 
-extension VercelContracts1.V1.Projects.Daemons.Instances.Reply {
+extension VercelContracts1.V1.Perimeters.Versions.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var ok: Bool
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var pagination: Vercel.Pagination2
+        public var versions: [Vercel.PerimeterVersion]
 
-        public init(ok: Bool) {
-            self.ok = ok
+        public init(pagination: Vercel.Pagination2, versions: [Vercel.PerimeterVersion]) {
+            self.pagination = pagination
+            self.versions = versions
         }
-    }
-}
-
-extension VercelContracts1.V1.Projects.Daemons.Instances.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Restart: Hashable, Sendable, JSON.Coded {
-        public var ok: Bool
-
-        public init(ok: Bool) {
-            self.ok = ok
-        }
-    }
-}
-
-extension VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery.Target {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts1.V1.Projects.Daemons.Instances.Request.ReplaceQuery {
-    public enum Target: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case production
-        case preview
     }
 }

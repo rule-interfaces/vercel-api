@@ -1,45 +1,23 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_11
+public import Vercel_Contracts_1
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V3 {
-    public struct Events: Sendable {
+extension Vercel.Path.V1.Perimeter {
+    public struct Versions: Sendable {
         package let contract: VercelContracts.API
+        package let perimeterId: String
     }
 }
 
-extension Vercel.Path.V3 {
-    public var events: Vercel.Path.V3.Events { .init(contract: contract) }
+extension Vercel.Path.V1.Perimeter {
+    public var versions: Vercel.Path.V1.Perimeter.Versions { .init(contract: contract, perimeterId: perimeterId) }
 }
 
-extension Vercel.Path.V3.Events {
-    public func list(
-        limit: Double? = nil,
-        since: String? = nil,
-        until: String? = nil,
-        types: String? = nil,
-        userId: String? = nil,
-        principalId: String? = nil,
-        projectIds: String? = nil,
-        entityId: String? = nil,
-        withPayload: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts11.V3.Events.Reply.List {
-        try await self.contract.v3.events.list(
-            VercelContracts11.V3.Events.Request.ListQuery(
-                limit: limit,
-                since: since,
-                until: until,
-                types: types,
-                userId: userId,
-                principalId: principalId,
-                projectIds: projectIds,
-                entityId: entityId,
-                withPayload: withPayload,
-                teamId: teamId,
-                slug: slug
-            )
+extension Vercel.Path.V1.Perimeter.Versions {
+    public func list(limit: Int64? = nil, next: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Perimeters.Versions.Reply.List {
+        try await self.contract.v1.perimeters.versions.list(
+            perimeterId: self.perimeterId,
+            VercelContracts1.V1.Perimeters.Versions.Request.ListQuery(limit: limit, next: next, teamId: teamId, slug: slug)
         )
     }
 }

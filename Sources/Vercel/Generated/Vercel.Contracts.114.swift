@@ -1,12 +1,21 @@
-public import Vercel_Calls_1
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
+public import Vercel_Types
 
-extension Vercel.Path.V8.Deployment {
-    public struct Files: Sendable {
+extension Vercel.Path.V1.Security.Firewall {
+    public struct AttackStatus: Sendable {
         package let contract: VercelContracts.API
-        package let id: String
     }
 }
 
-extension Vercel.Path.V8.Deployment {
-    public var files: Vercel.Path.V8.Deployment.Files { .init(contract: contract, id: id) }
+extension Vercel.Path.V1.Security.Firewall {
+    public var attackStatus: Vercel.Path.V1.Security.Firewall.AttackStatus { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Security.Firewall.AttackStatus {
+    public func get(projectId: String, since: Double? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.AttackStatus.Reply.Get {
+        try await self.contract.v1.security.firewall.attackStatus.get(
+            VercelContracts4.V1.Security.Firewall.AttackStatus.Request.GetQuery(projectId: projectId, since: since, teamId: teamId, slug: slug)
+        )
+    }
 }

@@ -1,22 +1,29 @@
-public import Vercel_Calls_1
-public import Vercel_Contracts_10
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.AiGateway {
-    public struct ByokCredentials: Sendable {
+extension Vercel.Path.V1.Kms {
+    public struct Issuer: Sendable {
         package let contract: VercelContracts.API
+        package let issuerId: String
     }
 }
 
-extension Vercel.Path.AiGateway {
-    public var byokCredentials: Vercel.Path.AiGateway.ByokCredentials { .init(contract: contract) }
+extension Vercel.Path.V1.Kms {
+    public func issuer(_ issuerId: String) -> Vercel.Path.V1.Kms.Issuer { .init(contract: contract, issuerId: issuerId) }
 }
 
-extension Vercel.Path.AiGateway.ByokCredentials {
-    public func create(
-        _ query: VercelContracts10.AiGateway.ByokCredentials.Request.CreateQuery,
-        _ request: VercelContracts10.AiGateway.ByokCredentials.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts10.AiGateway.ByokCredentials.Reply.Create {
-        try await self.contract.aiGateway.byokCredentials.create(query, request)
+extension Vercel.Path.V1.Kms.Issuer {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Issuers {
+        try await self.contract.v1.kms.issuers.get(issuerId: self.issuerId, VercelContracts4.V1.Kms.Issuers.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func update(_ query: VercelContracts4.V1.Kms.Issuers.Request.UpdateQuery, _ request: VercelContracts4.V1.Kms.Issuers.Request.Update) async throws(Vercel.Failure) -> Vercel.Issuers {
+        try await self.contract.v1.kms.issuers.update(issuerId: self.issuerId, query, request)
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.kms.issuers.delete(issuerId: self.issuerId, VercelContracts4.V1.Kms.Issuers.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

@@ -1,139 +1,151 @@
+public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Vercel_Types
-public import Vercel_Types_1
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation {
+extension VercelContracts6.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct GlobalConfig: GlobalConfig.Interface, Sendable {
+    public struct TransferRequest: TransferRequest.Interface, Sendable {
         public protocol Interface {
-            func get(integrationConfigurationId: String, resourceId: String) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Get
             func replace(
-                integrationConfigurationId: String,
-                resourceId: String,
-                _ request: VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Request.Replace
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Replace
-            func head(integrationConfigurationId: String, resourceId: String) async throws(Vercel.Failure)
+                code: String,
+                _ query: VercelContracts6.Projects.TransferRequest.Request.ReplaceQuery,
+                _ request: VercelContracts6.Projects.TransferRequest.Request.Replace
+            ) async throws(Vercel.Failure) -> VercelContracts6.Projects.TransferRequest.Reply.Replace
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig: HTTP.Interface {}
+extension VercelContracts6.Projects.TransferRequest: HTTP.Interface {}
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/installations"
-        \.integrationConfigurationId
-        "resources"
-        \.resourceId
-        "experimentation/global-config"
-    }
-}
-
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Replace: HTTP.Operation {
+extension VercelContracts6.Projects.TransferRequest.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/installations"
-        \.integrationConfigurationId
-        "resources"
-        \.resourceId
-        "experimentation/global-config"
-        HTTP.Body.json(VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Request.Replace.self)
+        "projects/transfer-request"
+        \.code
+        HTTP.Query.form(VercelContracts6.Projects.TransferRequest.Request.ReplaceQuery.self)
+        HTTP.Body.json(VercelContracts6.Projects.TransferRequest.Request.Replace.self)
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Head: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .head
-        "v1/installations"
-        \.integrationConfigurationId
-        "resources"
-        \.resourceId
-        "experimentation/global-config"
-    }
-}
-
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig {
+extension VercelContracts6.Projects.TransferRequest {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: JSON
+extension VercelContracts6.Projects.TransferRequest.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(data: JSON) {
-            self.data = data
+        public init(teamId: String? = nil, slug: String? = nil) {
+            self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig {
+extension VercelContracts6.Projects.TransferRequest.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        @Named("newProjectName")
+        public var newProjectName: String?
+        @Named("paidFeatures")
+        public var paidFeatures: VercelContracts6.Projects.TransferRequest.Request.Replace.PaidFeatures?
+        @Named("acceptedPolicies")
+        public var acceptedPolicies: [String: VercelContracts6.Projects.TransferRequest.Request.Replace.AcceptedPolicies]?
+
+        public init(
+            newProjectName: String? = nil,
+            paidFeatures: VercelContracts6.Projects.TransferRequest.Request.Replace.PaidFeatures? = nil,
+            acceptedPolicies: [String: VercelContracts6.Projects.TransferRequest.Request.Replace.AcceptedPolicies]? = nil
+        ) {
+            self.newProjectName = newProjectName
+            self.paidFeatures = paidFeatures
+            self.acceptedPolicies = acceptedPolicies
+        }
+    }
+}
+
+extension VercelContracts6.Projects.TransferRequest {
     public enum Reply {}
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        public var items: [String: Vercel.GlobalConfigItemValue]
-        @Named("updatedAt")
-        public var updatedAt: Double
-        public var purpose: VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Get.Purpose?
-
-        public init(
-            digest: String,
-            items: [String: Vercel.GlobalConfigItemValue],
-            updatedAt: Double,
-            purpose: VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Get.Purpose? = nil
-        ) {
-            self.digest = digest
-            self.items = items
-            self.updatedAt = updatedAt
-            self.purpose = purpose
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply {
+extension VercelContracts6.Projects.TransferRequest.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var digest: String
-        public var items: [String: Vercel.GlobalConfigItemValue]
-        @Named("updatedAt")
-        public var updatedAt: Double
-        public var purpose: VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Replace.Purpose?
+        @Named("partnerCalls")
+        public var partnerCalls: [VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls]
+        @Named("projectName")
+        public var projectName: String
+        @Named("resourceTransferErrors")
+        public var resourceTransferErrors: [JSON]
+        @Named("transferredStoreIds")
+        public var transferredStoreIds: [String]
 
-        public init(
-            digest: String,
-            items: [String: Vercel.GlobalConfigItemValue],
-            updatedAt: Double,
-            purpose: VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Replace.Purpose? = nil
-        ) {
-            self.digest = digest
-            self.items = items
-            self.updatedAt = updatedAt
-            self.purpose = purpose
+        public init(partnerCalls: [VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls], projectName: String, resourceTransferErrors: [JSON], transferredStoreIds: [String]) {
+            self.partnerCalls = partnerCalls
+            self.projectName = projectName
+            self.resourceTransferErrors = resourceTransferErrors
+            self.transferredStoreIds = transferredStoreIds
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Get.Purpose {
+extension VercelContracts6.Projects.TransferRequest.Request.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PaidFeatures: Hashable, Sendable, JSON.Coded {
+        @Named("concurrentBuilds")
+        public var concurrentBuilds: Int64?
+        @Named("passwordProtection")
+        public var passwordProtection: Bool?
+        @Named("previewDeploymentSuffix")
+        public var previewDeploymentSuffix: Bool?
+
+        public init(concurrentBuilds: Int64? = nil, passwordProtection: Bool? = nil, previewDeploymentSuffix: Bool? = nil) {
+            self.concurrentBuilds = concurrentBuilds
+            self.passwordProtection = passwordProtection
+            self.previewDeploymentSuffix = previewDeploymentSuffix
+        }
+    }
+}
+
+extension VercelContracts6.Projects.TransferRequest.Request.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AcceptedPolicies: Hashable, Sendable, JSON.Coded {
+        public var eula: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var privacy: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Rest
+        public var additional: [String: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]
+
+        public init(eula: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, privacy: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, additional: [String: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>] = [:]) {
+            self.eula = eula
+            self.privacy = privacy
+            self.additional = additional
+        }
+    }
+}
+
+extension VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "experimentation": .experimentation
-            case "flags": .flags
+            case "errored": .errored
+            case "fulfilled": .fulfilled
             default: .other(rawValue)
             }
     }
@@ -142,46 +154,49 @@ extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConf
 
     public var description: String {
         switch self {
-        case .experimentation: "experimentation"
-        case .flags: "flags"
+        case .errored: "errored"
+        case .fulfilled: "fulfilled"
         case .other(let value): value
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Get {
-    public enum Purpose: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case experimentation
-        case flags
+extension VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case errored
+        case fulfilled
         case other(String)
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Replace.Purpose {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "experimentation": .experimentation
-            case "flags": .flags
-            default: .other(rawValue)
-            }
-    }
+extension VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Result: Hashable, Sendable, JSON.Coded {
+        public var status: VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result.Status
+        public var code: String?
+        public var error: JSON?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .experimentation: "experimentation"
-        case .flags: "flags"
-        case .other(let value): value
+        public init(status: VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result.Status, code: String? = nil, error: JSON? = nil) {
+            self.status = status
+            self.code = code
+            self.error = error
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Resources.Experimentation.GlobalConfig.Reply.Replace {
-    public enum Purpose: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case experimentation
-        case flags
-        case other(String)
+extension VercelContracts6.Projects.TransferRequest.Reply.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PartnerCalls: Hashable, Sendable, JSON.Coded {
+        @Named("installationId")
+        public var installationId: String
+        @Named("resourceIds")
+        public var resourceIds: [String]
+        public var result: VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result
+
+        public init(installationId: String, resourceIds: [String], result: VercelContracts6.Projects.TransferRequest.Reply.Replace.PartnerCalls.Result) {
+            self.installationId = installationId
+            self.resourceIds = resourceIds
+            self.result = result
+        }
     }
 }

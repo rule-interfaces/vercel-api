@@ -1,6 +1,10 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_3339
@@ -10,494 +14,263 @@ public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Vercel_Types
+public import Vercel_Types_1
+public import Vercel_Types_2
 
-extension VercelContracts6.V1.Installations.Billing {
+extension VercelContracts6.V4 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Invoices: Invoices.Interface, Sendable {
+    public struct Aliases: Aliases.Interface, Sendable {
         public protocol Interface {
-            func create(
-                integrationConfigurationId: String,
-                _ request: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create
-            ) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Billing.Invoices.Reply.Create
-            func get(integrationConfigurationId: String, invoiceId: String) async throws(Vercel.Failure) -> VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get
-            func actions(integrationConfigurationId: String, invoiceId: String, _ request: VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody) async throws(Vercel.Failure)
+            func list(_ query: VercelContracts6.V4.Aliases.Request.ListQuery) async throws(Vercel.Failure) -> VercelContracts6.V4.Aliases.Reply.List
+            func get(idOrAlias: String, _ query: VercelContracts6.V4.Aliases.Request.GetQuery) async throws(Vercel.Failure) -> VercelContracts6.V4.Aliases.Reply.Get
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices: HTTP.Interface {}
+extension VercelContracts6.V4.Aliases: HTTP.Interface {}
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v1/installations"
-        \.integrationConfigurationId
-        "billing/invoices"
-        HTTP.Body.json(VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.self)
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Get: HTTP.Operation {
+extension VercelContracts6.V4.Aliases.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/installations"
-        \.integrationConfigurationId
-        "billing/invoices"
-        \.invoiceId
+        "v4/aliases"
+        HTTP.Query.form(VercelContracts6.V4.Aliases.Request.ListQuery.self)
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Actions: HTTP.Acknowledged {
+extension VercelContracts6.V4.Aliases.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/installations"
-        \.integrationConfigurationId
-        "billing/invoices"
-        \.invoiceId
-        "actions"
-        HTTP.Body.json(VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody.self)
+        .get
+        "v4/aliases"
+        \.idOrAlias
+        HTTP.Query.form(VercelContracts6.V4.Aliases.Request.GetQuery.self)
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices {
+extension VercelContracts6.V4.Aliases {
     public enum Request {}
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("invoiceDate")
-        public var invoiceDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var period: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Period
-        public var items: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Items]
-        @Named("externalId")
-        public var externalId: String?
-        public var memo: String?
-        public var discounts: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Discounts]?
-        public var final: Bool?
-        public var test: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test?
+extension VercelContracts6.V4.Aliases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var domain: VercelContracts6.V4.Aliases.Request.ListQuery.Domain?
+        public var from: Double?
+        public var limit: Double?
+        @Named("projectId")
+        public var projectId: String?
+        public var since: Double?
+        public var until: Double?
+        @Named("rollbackDeploymentId")
+        public var rollbackDeploymentId: String?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
         public init(
-            invoiceDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            period: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Period,
-            items: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Items],
-            externalId: String? = nil,
-            memo: String? = nil,
-            discounts: [VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Discounts]? = nil,
-            final: Bool? = nil,
-            test: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test? = nil
+            domain: VercelContracts6.V4.Aliases.Request.ListQuery.Domain? = nil,
+            from: Double? = nil,
+            limit: Double? = nil,
+            projectId: String? = nil,
+            since: Double? = nil,
+            until: Double? = nil,
+            rollbackDeploymentId: String? = nil,
+            teamId: String? = nil,
+            slug: String? = nil
         ) {
-            self.invoiceDate = invoiceDate
-            self.period = period
-            self.items = items
-            self.externalId = externalId
-            self.memo = memo
-            self.discounts = discounts
-            self.final = final
-            self.test = test
+            self.domain = domain
+            self.from = from
+            self.limit = limit
+            self.projectId = projectId
+            self.since = since
+            self.until = until
+            self.rollbackDeploymentId = rollbackDeploymentId
+            self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionsBody: Hashable, Sendable, JSON.Coded {
-        public let action: VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody.Action
-        public var reason: String
-        public var total: String
+extension VercelContracts6.V4.Aliases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var from: Double?
+        @Named("projectId")
+        public var projectId: String?
+        public var since: Double?
+        public var until: Double?
+        @Named("teamId")
+        public var teamId: String?
+        public var slug: String?
 
-        public init(reason: String, total: String) {
-            self.reason = reason
-            self.total = total
-            self.action = .refund
-        }
-
-        private init(action: VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody.Action, reason: String, total: String) {
-            self.action = action
-            self.reason = reason
-            self.total = total
+        public init(from: Double? = nil, projectId: String? = nil, since: Double? = nil, until: Double? = nil, teamId: String? = nil, slug: String? = nil) {
+            self.from = from
+            self.projectId = projectId
+            self.since = since
+            self.until = until
+            self.teamId = teamId
+            self.slug = slug
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices {
+extension VercelContracts6.V4.Aliases {
     public enum Reply {}
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply {
+extension VercelContracts6.V4.Aliases.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("invoiceId")
-        public var invoiceId: String?
-        public var test: Bool?
-        @Named("validationErrors")
-        public var validationErrors: [String]?
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var aliases: [VercelContracts6.V4.Aliases.Reply.List.Aliases]
+        public var pagination: Vercel.Pagination
 
-        public init(invoiceId: String? = nil, test: Bool? = nil, validationErrors: [String]? = nil) {
-            self.invoiceId = invoiceId
-            self.test = test
-            self.validationErrors = validationErrors
+        public init(aliases: [VercelContracts6.V4.Aliases.Reply.List.Aliases], pagination: Vercel.Pagination) {
+            self.aliases = aliases
+            self.pagination = pagination
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply {
+extension VercelContracts6.V4.Aliases.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Get: Hashable, Sendable, JSON.Coded {
-        public var created: String
-        @Named("invoiceDate")
-        public var invoiceDate: String
-        @Named("invoiceId")
-        public var invoiceId: String
-        public var items: [VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Items]
-        public var period: VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Period
-        public var state: VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.State
-        public var total: String
-        public var updated: String
-        public var discounts: [VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Discounts]?
-        @Named("externalId")
-        public var externalId: String?
-        @Named("invoiceNumber")
-        public var invoiceNumber: String?
-        public var memo: String?
-        @Named("outstandingTotal")
-        public var outstandingTotal: String?
-        @Named("paidAt")
-        public var paidAt: String?
-        @Named("paidTotal")
-        public var paidTotal: String?
-        @Named("pendingRefundTotal")
-        public var pendingRefundTotal: String?
-        @Named("refundedAt")
-        public var refundedAt: String?
-        @Named("refundedTotal")
-        public var refundedTotal: String?
-        @Named("refundReason")
-        public var refundReason: String?
-        @Named("refundTotal")
-        public var refundTotal: String?
-        public var test: Bool?
+        public var alias: String
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var uid: String
+        @Named("createdAt")
+        public var createdAt: Double?
+        public var creator: Vercel.Creator6?
+        @Named("deletedAt")
+        public var deletedAt: Double?
+        public var deployment: Vercel.Deployment3?
+        @Named("deploymentId")
+        public var deploymentId: String?
+        public var microfrontends: Vercel.Microfrontends3?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("protectionBypass")
+        public var protectionBypass: [String: Vercel.ProtectionBypass2]?
+        public var redirect: String?
+        @Named("redirectStatusCode")
+        public var redirectStatusCode: Double?
+        @Named("updatedAt")
+        public var updatedAt: Double?
 
         public init(
-            created: String,
-            invoiceDate: String,
-            invoiceId: String,
-            items: [VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Items],
-            period: VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Period,
-            state: VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.State,
-            total: String,
-            updated: String,
-            discounts: [VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.Discounts]? = nil,
-            externalId: String? = nil,
-            invoiceNumber: String? = nil,
-            memo: String? = nil,
-            outstandingTotal: String? = nil,
-            paidAt: String? = nil,
-            paidTotal: String? = nil,
-            pendingRefundTotal: String? = nil,
-            refundedAt: String? = nil,
-            refundedTotal: String? = nil,
-            refundReason: String? = nil,
-            refundTotal: String? = nil,
-            test: Bool? = nil
+            alias: String,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            uid: String,
+            createdAt: Double? = nil,
+            creator: Vercel.Creator6? = nil,
+            deletedAt: Double? = nil,
+            deployment: Vercel.Deployment3? = nil,
+            deploymentId: String? = nil,
+            microfrontends: Vercel.Microfrontends3? = nil,
+            projectId: String? = nil,
+            protectionBypass: [String: Vercel.ProtectionBypass2]? = nil,
+            redirect: String? = nil,
+            redirectStatusCode: Double? = nil,
+            updatedAt: Double? = nil
         ) {
+            self.alias = alias
             self.created = created
-            self.invoiceDate = invoiceDate
-            self.invoiceId = invoiceId
-            self.items = items
-            self.period = period
-            self.state = state
-            self.total = total
-            self.updated = updated
-            self.discounts = discounts
-            self.externalId = externalId
-            self.invoiceNumber = invoiceNumber
-            self.memo = memo
-            self.outstandingTotal = outstandingTotal
-            self.paidAt = paidAt
-            self.paidTotal = paidTotal
-            self.pendingRefundTotal = pendingRefundTotal
-            self.refundedAt = refundedAt
-            self.refundedTotal = refundedTotal
-            self.refundReason = refundReason
-            self.refundTotal = refundTotal
-            self.test = test
+            self.uid = uid
+            self.createdAt = createdAt
+            self.creator = creator
+            self.deletedAt = deletedAt
+            self.deployment = deployment
+            self.deploymentId = deploymentId
+            self.microfrontends = microfrontends
+            self.projectId = projectId
+            self.protectionBypass = protectionBypass
+            self.redirect = redirect
+            self.redirectStatusCode = redirectStatusCode
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test.Result {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "paid": .paid
-            case "notpaid": .notpaid
-            case "overdue": .overdue
-            default: .other(rawValue)
+extension VercelContracts6.V4.Aliases.Request.ListQuery.Domain {
+    public static var fields: Vercel.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Vercel.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Vercel.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .paid: "paid"
-        case .notpaid: "notpaid"
-        case .overdue: "overdue"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test {
-    public enum Result: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case paid
-        case notpaid
-        case overdue
-        case other(String)
+extension VercelContracts6.V4.Aliases.Request.ListQuery {
+    public indirect enum Domain: Hashable, Sendable, Form.Coded {
+        case list([String])
+        case text(String)
     }
 }
 
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create {
+extension VercelContracts6.V4.Aliases.Reply.List {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Period: Hashable, Sendable, JSON.Coded {
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-
-        public init(start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.start = start
-            self.end = end
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Items: Hashable, Sendable, JSON.Coded {
-        @Named("billingPlanId")
-        public var billingPlanId: String
-        public var name: String
-        public var price: String
-        public var quantity: Double
-        public var units: String
-        public var total: String
-        @Named("resourceId")
-        public var resourceId: String?
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var details: String?
+    public struct Aliases: Hashable, Sendable, JSON.Coded {
+        public var alias: String
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var uid: String
+        @Named("createdAt")
+        public var createdAt: Double?
+        public var creator: Vercel.Creator6?
+        @Named("deletedAt")
+        public var deletedAt: Double?
+        public var deployment: Vercel.Deployment3?
+        @Named("deploymentId")
+        public var deploymentId: String?
+        public var microfrontends: Vercel.Microfrontends3?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("protectionBypass")
+        public var protectionBypass: [String: Vercel.ProtectionBypass2]?
+        public var redirect: String?
+        @Named("redirectStatusCode")
+        public var redirectStatusCode: Double?
+        @Named("updatedAt")
+        public var updatedAt: Double?
 
         public init(
-            billingPlanId: String,
-            name: String,
-            price: String,
-            quantity: Double,
-            units: String,
-            total: String,
-            resourceId: String? = nil,
-            start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            details: String? = nil
+            alias: String,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            uid: String,
+            createdAt: Double? = nil,
+            creator: Vercel.Creator6? = nil,
+            deletedAt: Double? = nil,
+            deployment: Vercel.Deployment3? = nil,
+            deploymentId: String? = nil,
+            microfrontends: Vercel.Microfrontends3? = nil,
+            projectId: String? = nil,
+            protectionBypass: [String: Vercel.ProtectionBypass2]? = nil,
+            redirect: String? = nil,
+            redirectStatusCode: Double? = nil,
+            updatedAt: Double? = nil
         ) {
-            self.billingPlanId = billingPlanId
-            self.name = name
-            self.price = price
-            self.quantity = quantity
-            self.units = units
-            self.total = total
-            self.resourceId = resourceId
-            self.start = start
-            self.end = end
-            self.details = details
+            self.alias = alias
+            self.created = created
+            self.uid = uid
+            self.createdAt = createdAt
+            self.creator = creator
+            self.deletedAt = deletedAt
+            self.deployment = deployment
+            self.deploymentId = deploymentId
+            self.microfrontends = microfrontends
+            self.projectId = projectId
+            self.protectionBypass = protectionBypass
+            self.redirect = redirect
+            self.redirectStatusCode = redirectStatusCode
+            self.updatedAt = updatedAt
         }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Discounts: Hashable, Sendable, JSON.Coded {
-        @Named("billingPlanId")
-        public var billingPlanId: String
-        public var name: String
-        public var amount: String
-        @Named("resourceId")
-        public var resourceId: String?
-        public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var details: String?
-
-        public init(
-            billingPlanId: String,
-            name: String,
-            amount: String,
-            resourceId: String? = nil,
-            start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            details: String? = nil
-        ) {
-            self.billingPlanId = billingPlanId
-            self.name = name
-            self.amount = amount
-            self.resourceId = resourceId
-            self.start = start
-            self.end = end
-            self.details = details
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Test: Hashable, Sendable, JSON.Coded {
-        public var validate: Bool?
-        public var result: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test.Result?
-
-        public init(validate: Bool? = nil, result: VercelContracts6.V1.Installations.Billing.Invoices.Request.Create.Test.Result? = nil) {
-            self.validate = validate
-            self.result = result
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "draft": .draft
-            case "invoiced": .invoiced
-            case "notpaid": .notpaid
-            case "overdue": .overdue
-            case "paid": .paid
-            case "pending": .pending
-            case "refund_requested": .refundRequested
-            case "refunded": .refunded
-            case "scheduled": .scheduled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .draft: "draft"
-        case .invoiced: "invoiced"
-        case .notpaid: "notpaid"
-        case .overdue: "overdue"
-        case .paid: "paid"
-        case .pending: "pending"
-        case .refundRequested: "refund_requested"
-        case .refunded: "refunded"
-        case .scheduled: "scheduled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Discounts: Hashable, Sendable, JSON.Coded {
-        public var amount: String
-        @Named("billingPlanId")
-        public var billingPlanId: String
-        public var name: String
-        public var details: String?
-        public var end: String?
-        @Named("resourceId")
-        public var resourceId: String?
-        public var start: String?
-
-        public init(amount: String, billingPlanId: String, name: String, details: String? = nil, end: String? = nil, resourceId: String? = nil, start: String? = nil) {
-            self.amount = amount
-            self.billingPlanId = billingPlanId
-            self.name = name
-            self.details = details
-            self.end = end
-            self.resourceId = resourceId
-            self.start = start
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Items: Hashable, Sendable, JSON.Coded {
-        @Named("billingPlanId")
-        public var billingPlanId: String
-        public var name: String
-        public var price: String
-        public var quantity: Double
-        public var total: String
-        public var units: String
-        public var details: String?
-        public var end: String?
-        @Named("resourceId")
-        public var resourceId: String?
-        public var start: String?
-
-        public init(
-            billingPlanId: String,
-            name: String,
-            price: String,
-            quantity: Double,
-            total: String,
-            units: String,
-            details: String? = nil,
-            end: String? = nil,
-            resourceId: String? = nil,
-            start: String? = nil
-        ) {
-            self.billingPlanId = billingPlanId
-            self.name = name
-            self.price = price
-            self.quantity = quantity
-            self.total = total
-            self.units = units
-            self.details = details
-            self.end = end
-            self.resourceId = resourceId
-            self.start = start
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Period: Hashable, Sendable, JSON.Coded {
-        public var end: String
-        public var start: String
-
-        public init(end: String, start: String) {
-            self.end = end
-            self.start = start
-        }
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Reply.Get {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case draft
-        case invoiced
-        case notpaid
-        case overdue
-        case paid
-        case pending
-        case refundRequested
-        case refunded
-        case scheduled
-        case other(String)
-    }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody.Action {
-    public var description: String { rawValue }
-}
-
-extension VercelContracts6.V1.Installations.Billing.Invoices.Request.ActionsBody {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case refund
     }
 }

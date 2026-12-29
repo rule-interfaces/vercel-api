@@ -1,26 +1,32 @@
-public import Vercel_Calls_1
 public import Vercel_Contracts_1
-import Vercel_Contracts_19
-import Vercel_Contracts_20
+import Vercel_Contracts_7
 public import Vercel_Types
 
-extension Vercel.Path.V1.Project {
-    public struct Domain: Sendable {
+extension Vercel.Path.V1 {
+    public struct Observability: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public func domain(_ domain: String) -> Vercel.Path.V1.Project.Domain { .init(contract: contract, idOrName: idOrName, domain: domain) }
+extension Vercel.Path.V1 {
+    public var observability: Vercel.Path.V1.Observability { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.Domain {
-    public func move(
-        _ query: VercelContracts1.V1.Projects.Domains.Request.MoveQuery,
-        _ request: VercelContracts1.V1.Projects.Domains.Request.Move
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Projects.Domains.Reply.Move {
-        try await self.contract.v1.projects.domains.move(idOrName: self.idOrName, domain: self.domain, query, request)
+extension Vercel.Path.V1.Observability {
+    public struct Metrics: Sendable {
+        package let contract: VercelContracts.API
+    }
+}
+
+extension Vercel.Path.V1.Observability {
+    public var metrics: Vercel.Path.V1.Observability.Metrics { .init(contract: contract) }
+}
+
+extension Vercel.Path.V1.Observability.Metrics {
+    public func create(
+        _ query: VercelContracts1.V1.Observability.Metrics.Request.CreateQuery,
+        _ request: VercelContracts1.V1.Observability.Metrics.Request.Create
+    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Reply.Create {
+        try await self.contract.v1.observability.metrics.create(query, request)
     }
 }
