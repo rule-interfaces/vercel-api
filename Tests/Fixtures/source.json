@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/vercel/sdk/main/vercel-spec.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/vercel/sdk/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
