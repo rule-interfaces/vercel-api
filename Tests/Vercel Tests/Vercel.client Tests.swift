@@ -25,7 +25,7 @@
             let session = Vercel.Path(Vercel.API(over: client)).v2.sandboxes.session("sbx_abc123")
 
             await #expect(throws: Vercel.Failure.self) {
-                _ = try await session.cmd.create(.init(teamId: "team_abc"), .init(command: "npm", args: ["install", "--save", "lodash"]))
+                _ = try await session.cmd.create(command: "npm", teamId: "team_abc", args: ["install", "--save", "lodash"])
             }
             let request = try #require(asked.withLock { $0.first })
 
