@@ -146,7 +146,7 @@ extension VercelContracts4.V1.Organizations.Dsync.Groups.Request {
 }
 
 extension VercelContracts4.V1.Organizations.Dsync.Groups.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
         public var ifNoneMatch: String?
 
@@ -189,7 +189,7 @@ extension VercelContracts4.V1.Organizations.Dsync.Groups.Request {
 }
 
 extension VercelContracts4.V1.Organizations.Dsync.Groups.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {

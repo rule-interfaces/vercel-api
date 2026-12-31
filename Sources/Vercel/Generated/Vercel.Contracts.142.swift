@@ -1,39 +1,23 @@
-public import JSON
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
+public import Byte
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public struct Permissions: Sendable {
+extension Vercel.Path.V2 {
+    public struct Files: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public var permissions: Vercel.Path.V1.Vcr.RepositoryStep.Permissions { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V2 {
+    public var files: Vercel.Path.V2.Files { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions {
-    public func list(projectId: String, limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.VcrRepositoryPermissionList {
-        try await self.contract.v1.vcr.repository.permissions.list(
-            idOrName: self.idOrName,
-            VercelContracts4.V1.Vcr.Repository.Permissions.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, teamId: teamId, slug: slug)
-        )
-    }
-
+extension Vercel.Path.V2.Files {
     public func create(
-        _ query: VercelContracts4.V1.Vcr.Repository.Permissions.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Vcr.Repository.Permissions.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Vcr.Repository.Permissions.Reply.Create {
-        try await self.contract.v1.vcr.repository.permissions.create(idOrName: self.idOrName, query, request)
-    }
-
-    public func delete(
-        _ query: VercelContracts4.V1.Vcr.Repository.Permissions.Request.DeleteQuery,
-        _ request: VercelContracts4.V1.Vcr.Repository.Permissions.Request.Delete
-    ) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.vcr.repository.permissions.delete(idOrName: self.idOrName, query, request)
+        _ query: VercelContracts5.V2.Files.Request.CreateQuery,
+        _ headers: VercelContracts5.V2.Files.Request.CreateHeaders,
+        _ request: [Byte]
+    ) async throws(Vercel.Failure) -> VercelContracts5.V2.Files.Reply.Create {
+        try await self.contract.v2.files.create(query, headers, request)
     }
 }

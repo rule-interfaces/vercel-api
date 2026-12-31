@@ -1,23 +1,36 @@
-public import Vercel_Contracts_1
+public import HTTP
+public import HTTP_Router_Reply
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Connect {
-    public struct TokenStep: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct ItemStep: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
+        package let edgeConfigId: String
+        package let edgeConfigItemKey: String
     }
 }
 
-extension Vercel.Path.V1.Connect {
-    public func token(_ connector: String) -> Vercel.Path.V1.Connect.TokenStep { .init(contract: contract, connector: connector) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public func item(_ edgeConfigItemKey: String) -> Vercel.Path.V1.GlobalConfigStep.ItemStep { .init(contract: contract, edgeConfigId: edgeConfigId, edgeConfigItemKey: edgeConfigItemKey) }
 }
 
-extension Vercel.Path.V1.Connect.TokenStep {
-    public func update(
-        _ query: VercelContracts1.V1.Connect.Token.Request.UpdateQuery,
-        _ request: VercelContracts1.V1.Connect.Token.Request.Update
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Connect.Token.Reply.Update {
-        try await self.contract.v1.connect.token.update(connector: self.connector, query, request)
+extension Vercel.Path.V1.GlobalConfigStep.ItemStep {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GlobalConfigItem? {
+        try await self.contract.v1.globalConfig.item.get(
+            edgeConfigId: self.edgeConfigId,
+            edgeConfigItemKey: self.edgeConfigItemKey,
+            VercelContracts3.V1.GlobalConfig.Item.Request.GetQuery(teamId: teamId, slug: slug)
+        ).body
+    }
+
+    public func getReply(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Vercel.GlobalConfigItem?> {
+        try await self.contract.v1.globalConfig.item.get(
+            edgeConfigId: self.edgeConfigId,
+            edgeConfigItemKey: self.edgeConfigItemKey,
+            VercelContracts3.V1.GlobalConfig.Item.Request.GetQuery(teamId: teamId, slug: slug)
+        )
     }
 }

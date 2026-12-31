@@ -1,52 +1,30 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_6
 public import Vercel_Types_4
 
-extension Vercel.Path.V1.Project {
-    public struct Routes: Sendable {
+extension Vercel.Path.V7 {
+    public struct Domains: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var routes: Vercel.Path.V1.Project.Routes { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V7 {
+    public var domains: Vercel.Path.V7.Domains { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.Routes {
-    public func list(
-        versionId: String? = nil,
-        q: String? = nil,
-        filter: VercelContracts2.V1.Projects.Routes.Request.ListQuery.Filter? = nil,
-        diff: VercelContracts2.V1.Projects.Routes.Request.ListQuery.Diff? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Routes.Reply.List {
-        try await self.contract.v1.projects.routes.list(
-            idOrName: self.idOrName,
-            VercelContracts2.V1.Projects.Routes.Request.ListQuery(versionId: versionId, q: q, filter: filter, diff: diff, teamId: teamId, slug: slug)
-        )
-    }
-
+extension Vercel.Path.V7.Domains {
     public func create(
-        _ query: VercelContracts2.V1.Projects.Routes.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Projects.Routes.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Routes.Reply.Create {
-        try await self.contract.v1.projects.routes.create(idOrName: self.idOrName, query, request)
-    }
-
-    public func replace(
-        _ query: VercelContracts2.V1.Projects.Routes.Request.ReplaceQuery,
-        _ request: VercelContracts2.V1.Projects.Routes.Request.Replace
-    ) async throws(Vercel.Failure) -> Vercel.StageRoutesReply {
-        try await self.contract.v1.projects.routes.replace(idOrName: self.idOrName, query, request)
-    }
-
-    public func delete(
-        _ query: VercelContracts2.V1.Projects.Routes.Request.DeleteQuery,
-        _ request: VercelContracts2.V1.Projects.Routes.Request.Delete
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Routes.Reply.Delete {
-        try await self.contract.v1.projects.routes.delete(idOrName: self.idOrName, query, request)
+        name: String,
+        teamId: String? = nil,
+        slug: String? = nil,
+        method: String? = nil,
+        cdnEnabled: Bool? = nil,
+        zone: Bool? = nil,
+        token: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.ClaimDomainOwnershipReply {
+        try await self.contract.v7.domains.create(
+            VercelContracts6.V7.Domains.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts6.V7.Domains.Request.Create(name: name, method: method, cdnEnabled: cdnEnabled, zone: zone, token: token)
+        )
     }
 }

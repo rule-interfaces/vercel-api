@@ -88,7 +88,7 @@ extension Vercel {
         public var speedInsights: Vercel.SpeedInsights?
         @Named("ssoProtection")
         public var ssoProtection: Vercel.OldSsoProtection2?
-        public var targets: [String: Vercel.Deployment2]?
+        public var targets: [String: Vercel.Deployment2?]?
         public var tier: Vercel.GetProjectsReply.Tier?
         @Named("transferCompletedAt")
         public var transferCompletedAt: Double?
@@ -153,7 +153,7 @@ extension Vercel {
             sourceFilesOutsideRootDirectory: Bool? = nil,
             speedInsights: Vercel.SpeedInsights? = nil,
             ssoProtection: Vercel.OldSsoProtection2? = nil,
-            targets: [String: Vercel.Deployment2]? = nil,
+            targets: [String: Vercel.Deployment2?]? = nil,
             tier: Vercel.GetProjectsReply.Tier? = nil,
             transferCompletedAt: Double? = nil,
             transferredFromAccountId: String? = nil,

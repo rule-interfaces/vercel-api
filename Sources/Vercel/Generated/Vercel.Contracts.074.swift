@@ -1,30 +1,31 @@
+public import Vercel_Calls_1
 import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 public import Vercel_Types_3
 
-extension Vercel.Path.V1 {
-    public struct Events: Sendable {
+extension Vercel.Path.V1.Installation.Product.Resource {
+    public struct Secrets: Sendable {
         package let contract: VercelContracts.API
+        package let integrationConfigurationId: String
+        package let integrationProductIdOrSlug: String
+        package let resourceId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var events: Vercel.Path.V1.Events { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Events {
-    public struct Types: Sendable {
-        package let contract: VercelContracts.API
+extension Vercel.Path.V1.Installation.Product.Resource {
+    public var secrets: Vercel.Path.V1.Installation.Product.Resource.Secrets {
+        .init(contract: contract, integrationConfigurationId: integrationConfigurationId, integrationProductIdOrSlug: integrationProductIdOrSlug, resourceId: resourceId)
     }
 }
 
-extension Vercel.Path.V1.Events {
-    public var types: Vercel.Path.V1.Events.Types { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Events.Types {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ListEventTypesResponse {
-        try await self.contract.v1.events.types.list(VercelContracts3.V1.Events.Types.Request.ListQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Installation.Product.Resource.Secrets {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func replace(secrets: [Vercel.Secrets], partial: Bool? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.installations.products.resources.secrets.replace(
+            integrationConfigurationId: self.integrationConfigurationId,
+            integrationProductIdOrSlug: self.integrationProductIdOrSlug,
+            resourceId: self.resourceId,
+            VercelContracts3.V1.Installations.Products.Resources.Secrets.Request.Replace(secrets: secrets, partial: partial)
+        )
     }
 }

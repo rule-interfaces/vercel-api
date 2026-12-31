@@ -1,21 +1,33 @@
-import Vercel_Contracts_1
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
 
-extension Vercel.Path.V1.Connect.Connector.Managed {
-    public struct Eject: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct Schema: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.V1.Connect.Connector.Managed {
-    public var eject: Vercel.Path.V1.Connect.Connector.Managed.Eject { .init(contract: contract, connector: connector) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public var schema: Vercel.Path.V1.GlobalConfigStep.Schema { .init(contract: contract, edgeConfigId: edgeConfigId) }
 }
 
-extension Vercel.Path.V1.Connect.Connector.Managed.Eject {
-    public func create(slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ConnectConnector {
-        try await self.contract.v1.connect.connectors.managed.eject.create(connector: self.connector, VercelContracts1.V1.Connect.Connectors.Managed.Eject.Request.CreateQuery(slug: slug))
+extension Vercel.Path.V1.GlobalConfigStep.Schema {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.globalConfig.schema.get(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Schema.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func create(definition: JSON, dryRun: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.globalConfig.schema.create(
+            edgeConfigId: self.edgeConfigId,
+            VercelContracts3.V1.GlobalConfig.Schema.Request.CreateQuery(dryRun: dryRun, teamId: teamId, slug: slug),
+            VercelContracts3.V1.GlobalConfig.Schema.Request.Create(definition: definition)
+        )
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.globalConfig.schema.delete(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Schema.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

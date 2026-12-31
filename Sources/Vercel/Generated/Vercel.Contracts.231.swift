@@ -1,23 +1,32 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_6
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Project {
-    public struct Microfrontends: Sendable {
+extension Vercel.Path.V10 {
+    public struct Project: Sendable {
         package let contract: VercelContracts.API
         package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var microfrontends: Vercel.Path.V1.Project.Microfrontends { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V10 {
+    public func project(_ idOrName: String) -> Vercel.Path.V10.Project { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V1.Project.Microfrontends {
-    public func update(
-        _ query: VercelContracts2.V1.Projects.Microfrontends.Request.UpdateQuery,
-        _ request: VercelContracts2.V1.Projects.Microfrontends.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.Projects2 {
-        try await self.contract.v1.projects.microfrontends.update(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V10.Project {
+    public func add(
+        name: String,
+        teamId: String? = nil,
+        slug: String? = nil,
+        gitBranch: String? = nil,
+        customEnvironmentId: String? = nil,
+        redirect: String? = nil,
+        redirectStatusCode: Int64? = nil
+    ) async throws(Vercel.Failure) -> Vercel.Domains {
+        try await self.contract.v10.projects.add(
+            idOrName: self.idOrName,
+            VercelContracts6.V10.Projects.Request.AddQuery(teamId: teamId, slug: slug),
+            VercelContracts6.V10.Projects.Request.Add(name: name, gitBranch: gitBranch, customEnvironmentId: customEnvironmentId, redirect: redirect, redirectStatusCode: redirectStatusCode)
+        )
     }
 }

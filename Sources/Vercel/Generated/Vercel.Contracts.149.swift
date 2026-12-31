@@ -1,22 +1,28 @@
-public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_5
+public import Vercel_Types_4
 
-extension Vercel.Path.V1.VercelCi {
-    public struct TaskAnalyses: Sendable {
+extension Vercel.Path.V2.Deployment {
+    public struct CheckRuns: Sendable {
         package let contract: VercelContracts.API
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi {
-    public var taskAnalyses: Vercel.Path.V1.VercelCi.TaskAnalyses { .init(contract: contract) }
+extension Vercel.Path.V2.Deployment {
+    public var checkRuns: Vercel.Path.V2.Deployment.CheckRuns { .init(contract: contract, deploymentId: deploymentId) }
 }
 
-extension Vercel.Path.V1.VercelCi.TaskAnalyses {
-    public func create(
-        _ query: VercelContracts5.V1.VercelCi.TaskAnalyses.Request.CreateQuery,
-        _ request: VercelContracts5.V1.VercelCi.TaskAnalyses.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.TaskAnalyses.Reply.Create {
-        try await self.contract.v1.vercelCi.taskAnalyses.create(query, request)
+extension Vercel.Path.V2.Deployment.CheckRuns {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ListDeploymentCheckRunsReply {
+        try await self.contract.v2.deployments.checkRuns.list(deploymentId: self.deploymentId, VercelContracts5.V2.Deployments.CheckRuns.Request.ListQuery(teamId: teamId, slug: slug))
+    }
+
+    public func create(checkId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Runs {
+        try await self.contract.v2.deployments.checkRuns.create(
+            deploymentId: self.deploymentId,
+            VercelContracts5.V2.Deployments.CheckRuns.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Deployments.CheckRuns.Request.Create(checkId: checkId)
+        )
     }
 }

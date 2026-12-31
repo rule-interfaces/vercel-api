@@ -1,29 +1,19 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public struct Items: Sendable {
+extension Vercel.Path.Domain {
+    public struct Records: Sendable {
         package let contract: VercelContracts.API
-        package let edgeConfigId: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public var items: Vercel.Path.V1.GlobalConfigStep.Items { .init(contract: contract, edgeConfigId: edgeConfigId) }
+extension Vercel.Path.Domain {
+    public var records: Vercel.Path.Domain.Records { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep.Items {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.GlobalConfigItem] {
-        try await self.contract.v1.globalConfig.items.list(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Items.Request.ListQuery(teamId: teamId, slug: slug))
-    }
-
-    public func update(
-        _ query: VercelContracts3.V1.GlobalConfig.Items.Request.UpdateQuery,
-        _ headers: VercelContracts3.V1.GlobalConfig.Items.Request.UpdateHeaders,
-        _ request: VercelContracts3.V1.GlobalConfig.Items.Request.Update
-    ) async throws(Vercel.Failure) -> VercelContracts3.V1.GlobalConfig.Items.Reply.Update {
-        try await self.contract.v1.globalConfig.items.update(edgeConfigId: self.edgeConfigId, query, headers, request)
+extension Vercel.Path.Domain.Records {
+    public func replace(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.Domains.Records.Reply.Replace {
+        try await self.contract.domains.records.replace(domain: self.domain, VercelContracts6.Domains.Records.Request.ReplaceQuery(teamId: teamId, slug: slug))
     }
 }

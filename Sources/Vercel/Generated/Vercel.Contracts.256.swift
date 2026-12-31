@@ -1,21 +1,14 @@
-import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Flush: Sendable {
+extension Vercel.Path.Repository {
+    public struct Blobs: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var flush: Vercel.Path.V1.Drive.Fs.Flush { .init(contract: contract, name: name) }
-}
-
-extension Vercel.Path.V1.Drive.Fs.Flush {
-    public func create(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.FlushDriveFsReply {
-        try await self.contract.v1.drives.fs.flush.create(name: self.name, VercelContracts3.V1.Drives.Fs.Flush.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug))
-    }
+extension Vercel.Path.Repository {
+    public var blobs: Vercel.Path.Repository.Blobs { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName) }
 }

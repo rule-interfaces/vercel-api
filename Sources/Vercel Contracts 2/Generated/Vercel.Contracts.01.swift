@@ -19,7 +19,7 @@ extension VercelContracts2.V1.Projects.Daemons {
                 idOrName: String,
                 daemonName: String,
                 _ query: VercelContracts2.V1.Projects.Daemons.Instances.Request.ReplaceQuery,
-                _ request: [String: Int64]
+                _ request: [String: Int64?]
             ) async throws(Vercel.Failure) -> Vercel.PutProjectDaemonInstancesReply
             func restart(
                 idOrName: String,
@@ -43,7 +43,7 @@ extension VercelContracts2.V1.Projects.Daemons.Instances.Replace: HTTP.Operation
         \.daemonName
         "instances"
         HTTP.Query.form(VercelContracts2.V1.Projects.Daemons.Instances.Request.ReplaceQuery.self)
-        HTTP.Body.json([String: Int64].self)
+        HTTP.Body.json([String: Int64?].self)
     }
 }
 

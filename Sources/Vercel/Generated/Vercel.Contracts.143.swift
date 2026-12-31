@@ -1,24 +1,16 @@
-public import JSON
-import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions {
-    public struct All: Sendable {
+extension Vercel.Path.V2 {
+    public struct User: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions {
-    public var all: Vercel.Path.V1.Vcr.RepositoryStep.Permissions.All { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V2 {
+    public var user: Vercel.Path.V2.User { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Permissions.All {
-    public func delete(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.vcr.repository.permissions.all.delete(
-            idOrName: self.idOrName,
-            VercelContracts4.V1.Vcr.Repository.Permissions.All.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
-    }
+extension Vercel.Path.V2.User {
+    public func get() async throws(Vercel.Failure) -> VercelContracts5.V2.User.Reply.Get { try await self.contract.v2.user.get() }
 }

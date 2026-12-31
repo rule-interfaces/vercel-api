@@ -467,7 +467,7 @@ extension VercelContracts6.V9.Projects.Reply {
         public var ssoProtection: Vercel.OldSsoProtection2?
         @Named("staticIps")
         public var staticIps: Vercel.StaticIps?
-        public var targets: [String: Vercel.Deployment2]?
+        public var targets: [String: Vercel.Deployment2?]?
         public var tier: VercelContracts6.V9.Projects.Reply.Get.Tier?
         public var tracing: Vercel.Tracing?
         @Named("transferCompletedAt")
@@ -583,7 +583,7 @@ extension VercelContracts6.V9.Projects.Reply {
             speedInsights: Vercel.SpeedInsights? = nil,
             ssoProtection: Vercel.OldSsoProtection2? = nil,
             staticIps: Vercel.StaticIps? = nil,
-            targets: [String: Vercel.Deployment2]? = nil,
+            targets: [String: Vercel.Deployment2?]? = nil,
             tier: VercelContracts6.V9.Projects.Reply.Get.Tier? = nil,
             tracing: Vercel.Tracing? = nil,
             transferCompletedAt: Double? = nil,

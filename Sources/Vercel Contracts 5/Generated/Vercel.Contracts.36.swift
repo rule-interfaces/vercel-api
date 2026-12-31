@@ -57,7 +57,7 @@ extension VercelContracts5.V8.Artifacts.Events.Request {
 }
 
 extension VercelContracts5.V8.Artifacts.Events.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xArtifactClientCi: String?
         public var xArtifactClientInteractive: Int64?
 

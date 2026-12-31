@@ -1,12 +1,12 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Connect.Connector {
-    public struct Projects: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct Item: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.V1.Connect.Connector {
-    public var projects: Vercel.Path.V1.Connect.Connector.Projects { .init(contract: contract, connector: connector) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public var item: Vercel.Path.V1.GlobalConfigStep.Item { .init(contract: contract, edgeConfigId: edgeConfigId) }
 }

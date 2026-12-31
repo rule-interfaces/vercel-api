@@ -1,35 +1,12 @@
-public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.VercelCi {
-    public struct RepositorySettings: Sendable {
+extension Vercel.Path.V2 {
+    public struct Deployment: Sendable {
         package let contract: VercelContracts.API
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi {
-    public var repositorySettings: Vercel.Path.V1.VercelCi.RepositorySettings { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.VercelCi.RepositorySettings {
-    public func get(
-        provider: VercelContracts5.V1.VercelCi.RepositorySettings.Request.GetQuery.Provider,
-        organizationId: String,
-        repository: String,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiRepositorySettingsReply {
-        try await self.contract.v1.vercelCi.repositorySettings.get(
-            VercelContracts5.V1.VercelCi.RepositorySettings.Request.GetQuery(provider: provider, organizationId: organizationId, repository: repository, teamId: teamId, slug: slug)
-        )
-    }
-
-    public func update(
-        _ query: VercelContracts5.V1.VercelCi.RepositorySettings.Request.UpdateQuery,
-        _ request: VercelContracts5.V1.VercelCi.RepositorySettings.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.GetVercelCiRepositorySettingsReply {
-        try await self.contract.v1.vercelCi.repositorySettings.update(query, request)
-    }
+extension Vercel.Path.V2 {
+    public func deployment(_ deploymentId: String) -> Vercel.Path.V2.Deployment { .init(contract: contract, deploymentId: deploymentId) }
 }

@@ -1,54 +1,52 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import JSON
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
+public import Vercel_Types_3
+public import Vercel_Types_4
 
-extension Vercel.Path.V1.Security.Firewall {
-    public struct Bypass: Sendable {
+extension Vercel.Path.V2.Connect {
+    public struct Connector: Sendable {
         package let contract: VercelContracts.API
+        package let connector: String
     }
 }
 
-extension Vercel.Path.V1.Security.Firewall {
-    public var bypass: Vercel.Path.V1.Security.Firewall.Bypass { .init(contract: contract) }
+extension Vercel.Path.V2.Connect {
+    public func connector(_ connector: String) -> Vercel.Path.V2.Connect.Connector { .init(contract: contract, connector: connector) }
 }
 
-extension Vercel.Path.V1.Security.Firewall.Bypass {
-    public func list(
-        projectId: String,
-        limit: Double? = nil,
-        sourceIp: String? = nil,
-        domain: String? = nil,
-        projectScope: Bool? = nil,
-        offset: String? = nil,
+extension Vercel.Path.V2.Connect.Connector {
+    public func update(
         teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.Bypass.Reply.List {
-        try await self.contract.v1.security.firewall.bypass.list(
-            VercelContracts4.V1.Security.Firewall.Bypass.Request.ListQuery(
-                projectId: projectId,
-                limit: limit,
-                sourceIp: sourceIp,
-                domain: domain,
-                projectScope: projectScope,
-                offset: offset,
-                teamId: teamId,
-                slug: slug
+        slug: String? = nil,
+        triggers: Bool? = nil,
+        triggerVerificationInput: JSON? = nil,
+        triggerRegistrationInput: JSON? = nil,
+        events: [String]? = nil,
+        mcpEventsUiVisibility: VercelContracts5.V2.Connect.Connectors.Request.Update.McpEventsUiVisibility? = nil,
+        data: Vercel.ConnectConnectorUpdateData? = nil,
+        icon: String? = nil,
+        backgroundColor: String? = nil,
+        accentColor: String? = nil,
+        uid: String? = nil,
+        name: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.ConnectConnectorUpdateResult {
+        try await self.contract.v2.connect.connectors.update(
+            connector: self.connector,
+            VercelContracts5.V2.Connect.Connectors.Request.UpdateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Connect.Connectors.Request.Update(
+                triggers: triggers,
+                triggerVerificationInput: triggerVerificationInput,
+                triggerRegistrationInput: triggerRegistrationInput,
+                events: events,
+                mcpEventsUiVisibility: mcpEventsUiVisibility,
+                data: data,
+                icon: icon,
+                backgroundColor: backgroundColor,
+                accentColor: accentColor,
+                uid: uid,
+                name: name
             )
         )
-    }
-
-    public func create(
-        _ query: VercelContracts4.V1.Security.Firewall.Bypass.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Security.Firewall.Bypass.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Security.Firewall.Bypass.Reply.Create {
-        try await self.contract.v1.security.firewall.bypass.create(query, request)
-    }
-
-    public func delete(
-        _ query: VercelContracts4.V1.Security.Firewall.Bypass.Request.DeleteQuery,
-        _ request: VercelContracts4.V1.Security.Firewall.Bypass.Request.Delete
-    ) async throws(Vercel.Failure) -> Vercel.PutProjectDaemonInstancesReply {
-        try await self.contract.v1.security.firewall.bypass.delete(query, request)
     }
 }

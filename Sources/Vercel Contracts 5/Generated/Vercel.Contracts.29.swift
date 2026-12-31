@@ -732,9 +732,9 @@ extension VercelContracts5.AiGateway.VirtualModelConfigs.Request.Create {
         public var scope: VercelContracts5.AiGateway.VirtualModelConfigs.Request.Create.InferenceRegion.Scope?
         @Named("geoRegion")
         public var geoRegion: String?
-        public var providers: [String: Vercel.Providers]?
+        public var providers: [String: Vercel.Providers?]?
 
-        public init(scope: VercelContracts5.AiGateway.VirtualModelConfigs.Request.Create.InferenceRegion.Scope? = nil, geoRegion: String? = nil, providers: [String: Vercel.Providers]? = nil) {
+        public init(scope: VercelContracts5.AiGateway.VirtualModelConfigs.Request.Create.InferenceRegion.Scope? = nil, geoRegion: String? = nil, providers: [String: Vercel.Providers?]? = nil) {
             self.scope = scope
             self.geoRegion = geoRegion
             self.providers = providers

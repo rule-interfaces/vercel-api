@@ -507,12 +507,12 @@ extension VercelContracts1.V1.Observability.Metrics.Reply.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Series: Hashable, Sendable, JSON.Coded {
         public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var dimensions: [String: String]
-        public var values: [String: Double]
+        public var dimensions: [String: String?]
+        public var values: [String: Double?]
         @Named("isRemainder")
         public var isRemainder: Bool?
 
-        public init(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, dimensions: [String: String], values: [String: Double], isRemainder: Bool? = nil) {
+        public init(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, dimensions: [String: String?], values: [String: Double?], isRemainder: Bool? = nil) {
             self.timestamp = timestamp
             self.dimensions = dimensions
             self.values = values
@@ -524,12 +524,12 @@ extension VercelContracts1.V1.Observability.Metrics.Reply.Create {
 extension VercelContracts1.V1.Observability.Metrics.Reply.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Summary: Hashable, Sendable, JSON.Coded {
-        public var dimensions: [String: String]
-        public var values: [String: Double]
+        public var dimensions: [String: String?]
+        public var values: [String: Double?]
         @Named("isRemainder")
         public var isRemainder: Bool?
 
-        public init(dimensions: [String: String], values: [String: Double], isRemainder: Bool? = nil) {
+        public init(dimensions: [String: String?], values: [String: Double?], isRemainder: Bool? = nil) {
             self.dimensions = dimensions
             self.values = values
             self.isRemainder = isRemainder

@@ -555,7 +555,7 @@ extension VercelContracts4.V1.Microfrontends.Groups.Projects.Reply.List {
         public var ssoProtection: Vercel.OldSsoProtection2?
         @Named("staticIps")
         public var staticIps: Vercel.StaticIps?
-        public var targets: [String: Vercel.Deployment2]?
+        public var targets: [String: Vercel.Deployment2?]?
         public var tier: VercelContracts4.V1.Microfrontends.Groups.Projects.Reply.List.Projects.Tier?
         public var tracing: Vercel.Tracing?
         @Named("transferCompletedAt")
@@ -669,7 +669,7 @@ extension VercelContracts4.V1.Microfrontends.Groups.Projects.Reply.List {
             speedInsights: Vercel.SpeedInsights? = nil,
             ssoProtection: Vercel.OldSsoProtection2? = nil,
             staticIps: Vercel.StaticIps? = nil,
-            targets: [String: Vercel.Deployment2]? = nil,
+            targets: [String: Vercel.Deployment2?]? = nil,
             tier: VercelContracts4.V1.Microfrontends.Groups.Projects.Reply.List.Projects.Tier? = nil,
             tracing: Vercel.Tracing? = nil,
             transferCompletedAt: Double? = nil,

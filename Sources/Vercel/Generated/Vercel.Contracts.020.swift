@@ -1,23 +1,25 @@
-public import Vercel_Contracts_1
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
 
-extension Vercel.Path.V1.Connect {
-    public struct Connectors: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Rename: Sendable {
         package let contract: VercelContracts.API
+        package let name: String
     }
 }
 
-extension Vercel.Path.V1.Connect {
-    public var connectors: Vercel.Path.V1.Connect.Connectors { .init(contract: contract) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var rename: Vercel.Path.V1.Drive.Fs.Rename { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.V1.Connect.Connectors {
-    public func create(
-        _ query: VercelContracts1.V1.Connect.Connectors.Request.CreateQuery,
-        _ request: VercelContracts1.V1.Connect.Connectors.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.ConnectConnectorCreateResult {
-        try await self.contract.v1.connect.connectors.create(query, request)
+extension Vercel.Path.V1.Drive.Fs.Rename {
+    public func create(from: String, to: String, projectId: String? = nil, teamId: String? = nil, slug: String? = nil, ifRevision: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.drives.fs.rename.create(
+            name: self.name,
+            VercelContracts3.V1.Drives.Fs.Rename.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug),
+            VercelContracts3.V1.Drives.Fs.Rename.Request.Create(from: from, to: to, ifRevision: ifRevision)
+        )
     }
 }

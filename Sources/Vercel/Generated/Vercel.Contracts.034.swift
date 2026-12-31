@@ -1,27 +1,21 @@
-public import Vercel_Contracts_1
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Networking.Privatelink {
-    public struct Endpoints: Sendable {
+extension Vercel.Path.V1 {
+    public struct EnvStep: Sendable {
         package let contract: VercelContracts.API
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Networking.Privatelink {
-    public var endpoints: Vercel.Path.V1.Networking.Privatelink.Endpoints { .init(contract: contract) }
+extension Vercel.Path.V1 {
+    public func env(_ id: String) -> Vercel.Path.V1.EnvStep { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V1.Networking.Privatelink.Endpoints {
-    public func list(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.PrivateLinkEndpoint] {
-        try await self.contract.v1.networking.privatelink.endpoints.list(VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.ListQuery(projectId: projectId, teamId: teamId, slug: slug))
-    }
-
-    public func create(
-        _ query: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.CreateQuery,
-        _ request: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.PrivateLinkEndpoint {
-        try await self.contract.v1.networking.privatelink.endpoints.create(query, request)
+extension Vercel.Path.V1.EnvStep {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.NewEnvVar {
+        try await self.contract.v1.env.get(id: self.id, VercelContracts3.V1.Env.Request.GetQuery(teamId: teamId, slug: slug))
     }
 }

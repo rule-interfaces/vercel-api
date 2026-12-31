@@ -498,7 +498,7 @@ extension VercelContracts1.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIn
         public var couponRedemptionCode: String?
         @Named("initialPhaseOrder")
         public var initialPhaseOrder: Double?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         @Named("removePrices")
         public var removePrices: [VercelContracts1.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIntentValue.Configuration.OrbSubscription.Options.RemovePrices]?
         @Named("replacePrices")
@@ -512,7 +512,7 @@ extension VercelContracts1.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIn
             alignBillingWithSubscriptionStartDate: Bool? = nil,
             couponRedemptionCode: String? = nil,
             initialPhaseOrder: Double? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             removePrices: [VercelContracts1.V1.Billing.Buy.Reply.Create.PurchaseIntent.PurchaseIntentValue.Configuration.OrbSubscription.Options.RemovePrices]? = nil,
             replacePrices: [Vercel.ReplacePrices]? = nil,
             startDate: String? = nil

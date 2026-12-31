@@ -1,28 +1,19 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project {
-    public struct TrustedSources: Sendable {
+extension Vercel.Path.V6 {
+    public struct Domain: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var trustedSources: Vercel.Path.V1.Project.TrustedSources { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V6 {
+    public func domain(_ domain: String) -> Vercel.Path.V6.Domain { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.Project.TrustedSources {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetProjectTrustedSourcesReply {
-        try await self.contract.v1.projects.trustedSources.list(idOrName: self.idOrName, VercelContracts2.V1.Projects.TrustedSources.Request.ListQuery(teamId: teamId, slug: slug))
-    }
-
-    public func update(
-        _ query: VercelContracts2.V1.Projects.TrustedSources.Request.UpdateQuery,
-        _ request: VercelContracts2.V1.Projects.TrustedSources.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.GetProjectTrustedSourcesReply {
-        try await self.contract.v1.projects.trustedSources.update(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V6.Domain {
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V6.Domains.Reply.Delete {
+        try await self.contract.v6.domains.delete(domain: self.domain, VercelContracts6.V6.Domains.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

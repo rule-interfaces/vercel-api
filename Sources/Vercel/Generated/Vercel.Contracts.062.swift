@@ -1,21 +1,25 @@
-import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
 
-extension Vercel.Path.V1.Registrar.Tld {
-    public struct Price: Sendable {
+extension Vercel.Path.V1.Installation.Billing {
+    public struct Invoice: Sendable {
         package let contract: VercelContracts.API
-        package let tld: String
+        package let integrationConfigurationId: String
+        package let invoiceId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Tld {
-    public var price: Vercel.Path.V1.Registrar.Tld.Price { .init(contract: contract, tld: tld) }
+extension Vercel.Path.V1.Installation.Billing {
+    public func invoice(_ invoiceId: String) -> Vercel.Path.V1.Installation.Billing.Invoice { .init(contract: contract, integrationConfigurationId: integrationConfigurationId, invoiceId: invoiceId) }
 }
 
-extension Vercel.Path.V1.Registrar.Tld.Price {
-    public func get(years: String? = nil, teamId: String? = nil) async throws(Vercel.Failure) -> Vercel.GetTldPriceReply {
-        try await self.contract.v1.registrar.tlds.price.get(tld: self.tld, VercelContracts2.V1.Registrar.Tlds.Price.Request.GetQuery(years: years, teamId: teamId))
+extension Vercel.Path.V1.Installation.Billing.Invoice {
+    public func get() async throws(Vercel.Failure) -> VercelContracts3.V1.Installations.Billing.Invoices.Reply.Get {
+        try await self.contract.v1.installations.billing.invoices.get(integrationConfigurationId: self.integrationConfigurationId, invoiceId: self.invoiceId)
+    }
+
+    public func actions(_ request: VercelContracts3.V1.Installations.Billing.Invoices.Request.ActionsBody) async throws(Vercel.Failure) {
+        try await self.contract.v1.installations.billing.invoices.actions(integrationConfigurationId: self.integrationConfigurationId, invoiceId: self.invoiceId, request)
     }
 }

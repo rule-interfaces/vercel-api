@@ -1,25 +1,11 @@
-import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Project.RollbackStep {
-    public struct UpdateDescription: Sendable {
+extension Vercel.Path {
+    public struct SpeedInsights: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1.Project.RollbackStep {
-    public var updateDescription: Vercel.Path.V1.Project.RollbackStep.UpdateDescription { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
-}
-
-extension Vercel.Path.V1.Project.RollbackStep.UpdateDescription {
-    public func update(description: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.projects.rollback.updateDescription.update(
-            idOrName: self.idOrName,
-            deploymentId: self.deploymentId,
-            VercelContracts2.V1.Projects.Rollback.UpdateDescription.Request.Update(description: description)
-        )
-    }
+extension Vercel.Path {
+    public var speedInsights: Vercel.Path.SpeedInsights { .init(contract: contract) }
 }

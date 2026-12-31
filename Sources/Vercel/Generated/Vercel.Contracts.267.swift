@@ -1,12 +1,12 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public struct Item: Sendable {
+extension Vercel.Path {
+    public struct Alias: Sendable {
         package let contract: VercelContracts.API
-        package let edgeConfigId: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public var item: Vercel.Path.V1.GlobalConfigStep.Item { .init(contract: contract, edgeConfigId: edgeConfigId) }
+extension Vercel.Path {
+    public func alias(_ id: String) -> Vercel.Path.Alias { .init(contract: contract, id: id) }
 }

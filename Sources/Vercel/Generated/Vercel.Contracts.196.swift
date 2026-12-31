@@ -1,29 +1,24 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1 {
-    public struct Project: Sendable {
+extension Vercel.Path.V5 {
+    public struct Domains: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func project(_ idOrName: String) -> Vercel.Path.V1.Project { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V5 {
+    public var domains: Vercel.Path.V5.Domains { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project {
-    public func token(_ query: VercelContracts2.V1.Projects.Request.TokenQuery, _ request: VercelContracts2.V1.Projects.Request.Token) async throws(Vercel.Failure) -> Vercel.GetProjectTokenReply {
-        try await self.contract.v1.projects.token(idOrName: self.idOrName, query, request)
-    }
-
-    public func pause(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.projects.pause(idOrName: self.idOrName, VercelContracts2.V1.Projects.Request.PauseQuery(teamId: teamId, slug: slug))
-    }
-
-    public func unpause(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.projects.unpause(idOrName: self.idOrName, VercelContracts2.V1.Projects.Request.UnpauseQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V5.Domains {
+    public func list(
+        limit: Double? = nil,
+        since: Double? = nil,
+        until: Double? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V5.Domains.Reply.List {
+        try await self.contract.v5.domains.list(VercelContracts6.V5.Domains.Request.ListQuery(limit: limit, since: since, until: until, teamId: teamId, slug: slug))
     }
 }

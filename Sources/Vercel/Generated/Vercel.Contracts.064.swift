@@ -1,33 +1,21 @@
-public import JSON
-public import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1 {
-    public struct LogDrains: Sendable {
+extension Vercel.Path.V1.Installation {
+    public struct MemberStep: Sendable {
         package let contract: VercelContracts.API
+        package let integrationConfigurationId: String
+        package let memberId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var logDrains: Vercel.Path.V1.LogDrains { .init(contract: contract) }
+extension Vercel.Path.V1.Installation {
+    public func member(_ memberId: String) -> Vercel.Path.V1.Installation.MemberStep { .init(contract: contract, integrationConfigurationId: integrationConfigurationId, memberId: memberId) }
 }
 
-extension Vercel.Path.V1.LogDrains {
-    public func list(
-        projectId: String? = nil,
-        projectIdOrName: String? = nil,
-        includeSecrets: Bool? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> [VercelContracts2.V1.LogDrains.Reply.List] {
-        try await self.contract.v1.logDrains.list(
-            VercelContracts2.V1.LogDrains.Request.ListQuery(projectId: projectId, projectIdOrName: projectIdOrName, includeSecrets: includeSecrets, teamId: teamId, slug: slug)
-        )
-    }
-
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func create(_ query: VercelContracts2.V1.LogDrains.Request.CreateQuery, _ request: VercelContracts2.V1.LogDrains.Request.Create) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.logDrains.create(query, request)
+extension Vercel.Path.V1.Installation.MemberStep {
+    public func get() async throws(Vercel.Failure) -> VercelContracts3.V1.Installations.Member.Reply.Get {
+        try await self.contract.v1.installations.member.get(integrationConfigurationId: self.integrationConfigurationId, memberId: self.memberId)
     }
 }

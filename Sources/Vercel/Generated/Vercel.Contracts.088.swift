@@ -1,26 +1,41 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_5
+public import Vercel_Types_1
+public import Vercel_Types_2
 
-extension Vercel.Path.V1.Integrations.Installation {
-    public struct Resource: Sendable {
+extension Vercel.Path.AiGateway {
+    public struct ByokCredentials: Sendable {
         package let contract: VercelContracts.API
-        package let integrationConfigurationId: String
-        package let resourceId: String
     }
 }
 
-extension Vercel.Path.V1.Integrations.Installation {
-    public func resource(_ resourceId: String) -> Vercel.Path.V1.Integrations.Installation.Resource {
-        .init(contract: contract, integrationConfigurationId: integrationConfigurationId, resourceId: resourceId)
-    }
+extension Vercel.Path.AiGateway {
+    public var byokCredentials: Vercel.Path.AiGateway.ByokCredentials { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Integrations.Installation.Resource {
+extension Vercel.Path.AiGateway.ByokCredentials {
     public func create(
-        _ query: VercelContracts3.V1.Integrations.Installations.Resources.Request.CreateQuery,
-        _ request: VercelContracts3.V1.Integrations.Installations.Resources.Request.Create
-    ) async throws(Vercel.Failure) {
-        try await self.contract.v1.integrations.installations.resources.create(integrationConfigurationId: self.integrationConfigurationId, resourceId: self.resourceId, query, request)
+        providerSlug: String,
+        name: String,
+        teamId: String? = nil,
+        slug: String? = nil,
+        ownerId: String? = nil,
+        active: Bool? = nil,
+        zeroDataRetention: Bool? = nil,
+        userId: String? = nil,
+        mappings: [Vercel.Mappings]? = nil
+    ) async throws(Vercel.Failure) -> Vercel.CreateAiGatewayByokCredentialReply {
+        try await self.contract.aiGateway.byokCredentials.create(
+            VercelContracts5.AiGateway.ByokCredentials.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.AiGateway.ByokCredentials.Request.Create(
+                providerSlug: providerSlug,
+                name: name,
+                ownerId: ownerId,
+                active: active,
+                zeroDataRetention: zeroDataRetention,
+                userId: userId,
+                mappings: mappings
+            )
+        )
     }
 }

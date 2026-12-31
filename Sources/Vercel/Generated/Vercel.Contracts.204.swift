@@ -1,20 +1,19 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project.RollingRelease {
-    public struct Billing: Sendable {
+extension Vercel.Path.Domains {
+    public struct Record: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let recordId: String
     }
 }
 
-extension Vercel.Path.V1.Project.RollingRelease {
-    public var billing: Vercel.Path.V1.Project.RollingRelease.Billing { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.Domains {
+    public func record(_ recordId: String) -> Vercel.Path.Domains.Record { .init(contract: contract, recordId: recordId) }
 }
 
-extension Vercel.Path.V1.Project.RollingRelease.Billing {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.RollingRelease.Billing.Reply.Get {
-        try await self.contract.v1.projects.rollingRelease.billing.get(idOrName: self.idOrName, VercelContracts2.V1.Projects.RollingRelease.Billing.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.Domains.Record {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.Domains.Records.Reply.Get {
+        try await self.contract.domains.records.get(recordId: self.recordId, VercelContracts6.Domains.Records.Request.GetQuery(teamId: teamId, slug: slug))
     }
 }

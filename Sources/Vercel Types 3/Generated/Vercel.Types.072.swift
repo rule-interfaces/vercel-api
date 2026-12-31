@@ -10,9 +10,9 @@ extension Vercel {
         public var scope: Vercel.InferenceRegion.Scope?
         @Named("geoRegion")
         public var geoRegion: String?
-        public var providers: [String: Vercel.Providers]?
+        public var providers: [String: Vercel.Providers?]?
 
-        public init(scope: Vercel.InferenceRegion.Scope? = nil, geoRegion: String? = nil, providers: [String: Vercel.Providers]? = nil) {
+        public init(scope: Vercel.InferenceRegion.Scope? = nil, geoRegion: String? = nil, providers: [String: Vercel.Providers?]? = nil) {
             self.scope = scope
             self.geoRegion = geoRegion
             self.providers = providers

@@ -1,12 +1,11 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Drive {
-    public struct Fs: Sendable {
+extension Vercel.Path {
+    public struct Web: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
     }
 }
 
-extension Vercel.Path.V1.Drive {
-    public var fs: Vercel.Path.V1.Drive.Fs { .init(contract: contract, name: name) }
+extension Vercel.Path {
+    public var web: Vercel.Path.Web { .init(contract: contract) }
 }

@@ -1,22 +1,22 @@
-import Vercel_Contracts_1
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Perimeter {
-    public struct Version: Sendable {
+extension Vercel.Path.V3.User {
+    public struct Token: Sendable {
         package let contract: VercelContracts.API
-        package let perimeterId: String
-        package let number: Int64
+        package let tokenId: String
     }
 }
 
-extension Vercel.Path.V1.Perimeter {
-    public func version(_ number: Int64) -> Vercel.Path.V1.Perimeter.Version { .init(contract: contract, perimeterId: perimeterId, number: number) }
+extension Vercel.Path.V3.User {
+    public func token(_ tokenId: String) -> Vercel.Path.V3.User.Token { .init(contract: contract, tokenId: tokenId) }
 }
 
-extension Vercel.Path.V1.Perimeter.Version {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.versions.get(perimeterId: self.perimeterId, number: self.number, VercelContracts1.V1.Perimeters.Versions.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.V3.User.Token {
+    public func delete(
+        reason: String? = nil,
+        logoutSource: VercelContracts6.V3.User.Tokens.Request.DeleteQuery.LogoutSource? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V3.User.Tokens.Reply.Delete {
+        try await self.contract.v3.user.tokens.delete(tokenId: self.tokenId, VercelContracts6.V3.User.Tokens.Request.DeleteQuery(reason: reason, logoutSource: logoutSource))
     }
 }

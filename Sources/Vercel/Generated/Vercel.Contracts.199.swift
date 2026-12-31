@@ -1,25 +1,17 @@
-public import Byte
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project {
-    public struct Avatar: Sendable {
+extension Vercel.Path.V5.User {
+    public struct Token: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let tokenId: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var avatar: Vercel.Path.V1.Project.Avatar { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V5.User {
+    public func token(_ tokenId: String) -> Vercel.Path.V5.User.Token { .init(contract: contract, tokenId: tokenId) }
 }
 
-extension Vercel.Path.V1.Project.Avatar {
-    public func create(_ query: VercelContracts2.V1.Projects.Avatar.Request.CreateQuery, _ request: [Byte]) async throws(Vercel.Failure) -> Vercel.Projects2 {
-        try await self.contract.v1.projects.avatar.create(idOrName: self.idOrName, query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Projects2 {
-        try await self.contract.v1.projects.avatar.delete(idOrName: self.idOrName, VercelContracts2.V1.Projects.Avatar.Request.DeleteQuery(teamId: teamId, slug: slug))
-    }
+extension Vercel.Path.V5.User.Token {
+    public func get() async throws(Vercel.Failure) -> VercelContracts6.V5.User.Tokens.Reply.Get { try await self.contract.v5.user.tokens.get(tokenId: self.tokenId) }
 }

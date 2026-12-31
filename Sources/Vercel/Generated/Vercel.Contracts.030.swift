@@ -1,29 +1,29 @@
-import Vercel_Contracts_1
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.Connect.Connector.Project {
-    public struct Environment: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct Backups: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
-        package let projectId: String
-        package let environment: String
+        package let edgeConfigId: String
     }
 }
 
-extension Vercel.Path.V1.Connect.Connector.Project {
-    public func environment(_ environment: String) -> Vercel.Path.V1.Connect.Connector.Project.Environment {
-        .init(contract: contract, connector: connector, projectId: projectId, environment: environment)
-    }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public var backups: Vercel.Path.V1.GlobalConfigStep.Backups { .init(contract: contract, edgeConfigId: edgeConfigId) }
 }
 
-extension Vercel.Path.V1.Connect.Connector.Project.Environment {
-    public func delete(slug: String? = nil, teamId: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.connect.connectors.projects.environments.delete(
-            connector: self.connector,
-            projectId: self.projectId,
-            environment: self.environment,
-            VercelContracts1.V1.Connect.Connectors.Projects.Environments.Request.DeleteQuery(slug: slug, teamId: teamId)
+extension Vercel.Path.V1.GlobalConfigStep.Backups {
+    public func list(
+        next: String? = nil,
+        limit: Double? = nil,
+        metadata: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts3.V1.GlobalConfig.Backups.Reply.List {
+        try await self.contract.v1.globalConfig.backups.list(
+            edgeConfigId: self.edgeConfigId,
+            VercelContracts3.V1.GlobalConfig.Backups.Request.ListQuery(next: next, limit: limit, metadata: metadata, teamId: teamId, slug: slug)
         )
     }
 }

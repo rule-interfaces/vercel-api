@@ -1,37 +1,11 @@
-public import Vercel_Contracts_1
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1 {
-    public struct Perimeter: Sendable {
+extension Vercel.Path.V3 {
+    public struct User: Sendable {
         package let contract: VercelContracts.API
-        package let perimeterId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func perimeter(_ perimeterId: String) -> Vercel.Path.V1.Perimeter { .init(contract: contract, perimeterId: perimeterId) }
-}
-
-extension Vercel.Path.V1.Perimeter {
-    public func rollback(_ query: VercelContracts1.V1.Perimeters.Request.RollbackQuery, _ request: VercelContracts1.V1.Perimeters.Request.Rollback) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.rollback(perimeterId: self.perimeterId, query, request)
-    }
-
-    public func rename(_ query: VercelContracts1.V1.Perimeters.Request.RenameQuery, _ request: VercelContracts1.V1.Perimeters.Request.Rename) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.rename(perimeterId: self.perimeterId, query, request)
-    }
-
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.get(perimeterId: self.perimeterId, VercelContracts1.V1.Perimeters.Request.GetQuery(teamId: teamId, slug: slug))
-    }
-
-    public func replace(_ query: VercelContracts1.V1.Perimeters.Request.ReplaceQuery, _ request: VercelContracts1.V1.Perimeters.Request.Replace) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.replace(perimeterId: self.perimeterId, query, request)
-    }
-
-    public func delete(previousVersion: Int64, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.perimeters.delete(perimeterId: self.perimeterId, VercelContracts1.V1.Perimeters.Request.DeleteQuery(previousVersion: previousVersion, teamId: teamId, slug: slug))
-    }
+extension Vercel.Path.V3 {
+    public var user: Vercel.Path.V3.User { .init(contract: contract) }
 }

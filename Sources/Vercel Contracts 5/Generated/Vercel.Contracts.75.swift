@@ -57,7 +57,7 @@ extension VercelContracts5.V2.Sandboxes.Sessions.Fs.Write.Request {
 }
 
 extension VercelContracts5.V2.Sandboxes.Sessions.Fs.Write.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xCwd: String?
 
         public init(xCwd: String? = nil) {

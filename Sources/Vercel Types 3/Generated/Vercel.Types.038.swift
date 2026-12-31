@@ -7,14 +7,14 @@ extension Vercel {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigReply: Hashable, Sendable, JSON.Coded {
         public var digest: String
-        public var items: [String: Vercel.GlobalConfigItemValue]
+        public var items: [String: Vercel.GlobalConfigItemValue?]
         @Named("updatedAt")
         public var updatedAt: Double
         public var purpose: Vercel.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigReply.Purpose?
 
         public init(
             digest: String,
-            items: [String: Vercel.GlobalConfigItemValue],
+            items: [String: Vercel.GlobalConfigItemValue?],
             updatedAt: Double,
             purpose: Vercel.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigReply.Purpose? = nil
         ) {

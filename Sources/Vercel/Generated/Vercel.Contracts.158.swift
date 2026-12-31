@@ -1,25 +1,12 @@
-public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt {
-    public struct JobDefinitions: Sendable {
+extension Vercel.Path.V2 {
+    public struct Project: Sendable {
         package let contract: VercelContracts.API
-        package let invocationId: String
-        package let attempt: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt {
-    public var jobDefinitions: Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinitions { .init(contract: contract, invocationId: invocationId, attempt: attempt) }
-}
-
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinitions {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Reply.List {
-        try await self.contract.v1.vercelCi.invocations.attempts.jobDefinitions.list(
-            invocationId: self.invocationId,
-            attempt: self.attempt,
-            VercelContracts5.V1.VercelCi.Invocations.Attempts.JobDefinitions.Request.ListQuery(teamId: teamId, slug: slug)
-        )
-    }
+extension Vercel.Path.V2 {
+    public func project(_ idOrName: String) -> Vercel.Path.V2.Project { .init(contract: contract, idOrName: idOrName) }
 }

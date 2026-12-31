@@ -1,23 +1,27 @@
-public import Vercel_Contracts_1
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Connect {
-    public struct AuthorizeStep: Sendable {
+extension Vercel.Path.V1.GlobalConfigStep {
+    public struct TokenStep: Sendable {
         package let contract: VercelContracts.API
-        package let connector: String
+        package let edgeConfigId: String
+        package let token: String
     }
 }
 
-extension Vercel.Path.V1.Connect {
-    public func authorize(_ connector: String) -> Vercel.Path.V1.Connect.AuthorizeStep { .init(contract: contract, connector: connector) }
+extension Vercel.Path.V1.GlobalConfigStep {
+    public func token(_ token: String) -> Vercel.Path.V1.GlobalConfigStep.TokenStep { .init(contract: contract, edgeConfigId: edgeConfigId, token: token) }
 }
 
-extension Vercel.Path.V1.Connect.AuthorizeStep {
-    public func update(
-        _ query: VercelContracts1.V1.Connect.Authorize.Request.UpdateQuery,
-        _ request: VercelContracts1.V1.Connect.Authorize.Request.Update
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Connect.Authorize.Reply.Update {
-        try await self.contract.v1.connect.authorize.update(connector: self.connector, query, request)
+extension Vercel.Path.V1.GlobalConfigStep.TokenStep {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GlobalConfigToken {
+        try await self.contract.v1.globalConfig.token.get(
+            edgeConfigId: self.edgeConfigId,
+            token: self.token,
+            VercelContracts3.V1.GlobalConfig.Token.Request.GetEdgeConfigIdTokenQuery(teamId: teamId, slug: slug)
+        )
     }
 }

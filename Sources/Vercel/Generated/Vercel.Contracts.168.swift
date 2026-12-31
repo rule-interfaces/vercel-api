@@ -1,18 +1,21 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_5
+public import Vercel_Types_4
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition {
+extension Vercel.Path.V2.Project.Check {
     public struct Runs: Sendable {
         package let contract: VercelContracts.API
-        package let invocationId: String
-        package let attempt: String
-        package let jobDefinitionId: String
-        package let runAttempt: String
-        package let taskDefinitionId: String
+        package let idOrName: String
+        package let checkId: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition {
-    public var runs: Vercel.Path.V1.VercelCi.Invocation.Attempt.JobDefinition.Run.TaskDefinition.Runs {
-        .init(contract: contract, invocationId: invocationId, attempt: attempt, jobDefinitionId: jobDefinitionId, runAttempt: runAttempt, taskDefinitionId: taskDefinitionId)
+extension Vercel.Path.V2.Project.Check {
+    public var runs: Vercel.Path.V2.Project.Check.Runs { .init(contract: contract, idOrName: idOrName, checkId: checkId) }
+}
+
+extension Vercel.Path.V2.Project.Check.Runs {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.ListDeploymentCheckRunsReply {
+        try await self.contract.v2.projects.checks.runs.list(idOrName: self.idOrName, checkId: self.checkId, VercelContracts5.V2.Projects.Checks.Runs.Request.ListQuery(teamId: teamId, slug: slug))
     }
 }

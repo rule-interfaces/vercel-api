@@ -1,19 +1,27 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_2
+import Vercel_Contracts_7
+public import Vercel_Types_4
 
-extension Vercel {
-    public struct Path: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct Route: Sendable {
         package let contract: VercelContracts.API
-
-        public init(_ api: VercelContracts.API) { contract = api }
+        package let idOrName: String
+        package let routeId: String
     }
 }
 
-extension Vercel.Path {
-    public struct V1: Sendable {
-        package let contract: VercelContracts.API
-    }
+extension Vercel.Path.V1.Project {
+    public func route(_ routeId: String) -> Vercel.Path.V1.Project.Route { .init(contract: contract, idOrName: idOrName, routeId: routeId) }
 }
 
-extension Vercel.Path {
-    public var v1: Vercel.Path.V1 { .init(contract: contract) }
+extension Vercel.Path.V1.Project.Route {
+    public func update(teamId: String? = nil, slug: String? = nil, route: Vercel.Route2? = nil, restore: Bool? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Routes.Reply.Update {
+        try await self.contract.v1.projects.routes.update(
+            idOrName: self.idOrName,
+            routeId: self.routeId,
+            VercelContracts2.V1.Projects.Routes.Request.UpdateQuery(teamId: teamId, slug: slug),
+            VercelContracts2.V1.Projects.Routes.Request.Update(route: route, restore: restore)
+        )
+    }
 }

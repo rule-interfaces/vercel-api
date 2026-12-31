@@ -1,12 +1,12 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Registrar.Domain {
-    public struct ContactInfo: Sendable {
+extension Vercel.Path.V1.Installation {
+    public struct Credentials: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Domain {
-    public var contactInfo: Vercel.Path.V1.Registrar.Domain.ContactInfo { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Installation {
+    public var credentials: Vercel.Path.V1.Installation.Credentials { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
 }

@@ -1,37 +1,62 @@
-public import Vercel_Contracts_1
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 public import Vercel_Types_1
+public import Vercel_Types_2
 
-extension Vercel.Path.V1.AccessGroup {
-    public struct Project: Sendable {
+extension Vercel.Path.V3 {
+    public struct Sandbox: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let projectId: String
+        package let name: String
     }
 }
 
-extension Vercel.Path.V1.AccessGroup {
-    public func project(_ projectId: String) -> Vercel.Path.V1.AccessGroup.Project { .init(contract: contract, idOrName: idOrName, projectId: projectId) }
+extension Vercel.Path.V3 {
+    public func sandbox(_ name: String) -> Vercel.Path.V3.Sandbox { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.V1.AccessGroup.Project {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.CreateAccessGroupProjectReply {
-        try await self.contract.v1.accessGroups.projects.get(idOrName: self.idOrName, projectId: self.projectId, VercelContracts1.V1.AccessGroups.Projects.Request.GetQuery(teamId: teamId, slug: slug))
-    }
-
-    public func update(
-        _ query: VercelContracts1.V1.AccessGroups.Projects.Request.UpdateQuery,
-        _ request: VercelContracts1.V1.AccessGroups.Projects.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.CreateAccessGroupProjectReply {
-        try await self.contract.v1.accessGroups.projects.update(idOrName: self.idOrName, projectId: self.projectId, query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.accessGroups.projects.delete(
-            idOrName: self.idOrName,
-            projectId: self.projectId,
-            VercelContracts1.V1.AccessGroups.Projects.Request.DeleteQuery(teamId: teamId, slug: slug)
+extension Vercel.Path.V3.Sandbox {
+    public func fork(
+        projectId: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil,
+        networkPolicy: Vercel.NetworkPolicy? = nil,
+        resources: Vercel.Resources2? = nil,
+        ports: [Int64]? = nil,
+        image: String? = nil,
+        timeout: Int64? = nil,
+        env: [String: String]? = nil,
+        mounts: [String: Vercel.Mounts]? = nil,
+        region: VercelContracts6.V3.Sandboxes.Request.Fork.Region? = nil,
+        failoverRegions: [VercelContracts6.V3.Sandboxes.Request.Fork.FailoverRegions]? = nil,
+        networkId: String? = nil,
+        name: String? = nil,
+        persistent: Bool? = nil,
+        snapshotExpiration: Int64? = nil,
+        expiryNotificationLeadTime: Int64? = nil,
+        keepLastSnapshots: Vercel.KeepLastSnapshots2? = nil,
+        tags: [String: String]? = nil
+    ) async throws(Vercel.Failure) -> Vercel.CreateSandboxesV2Reply {
+        try await self.contract.v3.sandboxes.fork(
+            name: self.name,
+            VercelContracts6.V3.Sandboxes.Request.ForkQuery(projectId: projectId, teamId: teamId, slug: slug),
+            VercelContracts6.V3.Sandboxes.Request.Fork(
+                networkPolicy: networkPolicy,
+                resources: resources,
+                ports: ports,
+                image: image,
+                timeout: timeout,
+                env: env,
+                mounts: mounts,
+                region: region,
+                failoverRegions: failoverRegions,
+                networkId: networkId,
+                name: name,
+                persistent: persistent,
+                snapshotExpiration: snapshotExpiration,
+                expiryNotificationLeadTime: expiryNotificationLeadTime,
+                keepLastSnapshots: keepLastSnapshots,
+                tags: tags
+            )
         )
     }
 }

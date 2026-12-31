@@ -1,30 +1,20 @@
-import Vercel_Contracts_1
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
 
-extension Vercel.Path.V1 {
-    public struct AiGateway: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Capabilities: Sendable {
         package let contract: VercelContracts.API
+        package let name: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var aiGateway: Vercel.Path.V1.AiGateway { .init(contract: contract) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var capabilities: Vercel.Path.V1.Drive.Fs.Capabilities { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.V1.AiGateway {
-    public struct Routers: Sendable {
-        package let contract: VercelContracts.API
-    }
-}
-
-extension Vercel.Path.V1.AiGateway {
-    public var routers: Vercel.Path.V1.AiGateway.Routers { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.AiGateway.Routers {
-    public func list(ownerId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.AiGatewayRouterList {
-        try await self.contract.v1.aiGateway.routers.list(VercelContracts1.V1.AiGateway.Routers.Request.ListQuery(ownerId: ownerId, teamId: teamId, slug: slug))
+extension Vercel.Path.V1.Drive.Fs.Capabilities {
+    public func get(projectId: String? = nil, ref: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts3.V1.Drives.Fs.Capabilities.Reply.Get {
+        try await self.contract.v1.drives.fs.capabilities.get(name: self.name, VercelContracts3.V1.Drives.Fs.Capabilities.Request.GetQuery(projectId: projectId, ref: ref, teamId: teamId, slug: slug))
     }
 }

@@ -1,23 +1,58 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project.Routes {
-    public struct Generate: Sendable {
+extension Vercel.Path.V7 {
+    public struct Deployments: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project.Routes {
-    public var generate: Vercel.Path.V1.Project.Routes.Generate { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V7 {
+    public var deployments: Vercel.Path.V7.Deployments { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.Routes.Generate {
-    public func create(
-        _ query: VercelContracts2.V1.Projects.Routes.Generate.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Projects.Routes.Generate.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Routes.Generate.Reply.Create {
-        try await self.contract.v1.projects.routes.generate.create(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V7.Deployments {
+    public func list(
+        app: String? = nil,
+        from: Double? = nil,
+        limit: Double? = nil,
+        projectId: String? = nil,
+        projectIds: [String]? = nil,
+        ids: [String]? = nil,
+        target: String? = nil,
+        to: Double? = nil,
+        users: String? = nil,
+        creators: String? = nil,
+        since: Double? = nil,
+        until: Double? = nil,
+        state: String? = nil,
+        rollbackCandidate: Bool? = nil,
+        branch: String? = nil,
+        sha: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V7.Deployments.Reply.List {
+        try await self.contract.v7.deployments.list(
+            VercelContracts6.V7.Deployments.Request.ListQuery(
+                app: app,
+                from: from,
+                limit: limit,
+                projectId: projectId,
+                projectIds: projectIds,
+                ids: ids,
+                target: target,
+                to: to,
+                users: users,
+                creators: creators,
+                since: since,
+                until: until,
+                state: state,
+                rollbackCandidate: rollbackCandidate,
+                branch: branch,
+                sha: sha,
+                teamId: teamId,
+                slug: slug
+            )
+        )
     }
 }

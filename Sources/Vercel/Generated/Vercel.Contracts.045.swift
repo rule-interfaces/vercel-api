@@ -1,22 +1,12 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Registrar.Domains {
-    public struct Search: Sendable {
+extension Vercel.Path.V1.Team {
+    public struct Invites: Sendable {
         package let contract: VercelContracts.API
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Domains {
-    public var search: Vercel.Path.V1.Registrar.Domains.Search { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Registrar.Domains.Search {
-    public func create(
-        _ query: VercelContracts2.V1.Registrar.Domains.Search.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Registrar.Domains.Search.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Domains.Search.Reply.Create {
-        try await self.contract.v1.registrar.domains.search.create(query, request)
-    }
+extension Vercel.Path.V1.Team {
+    public var invites: Vercel.Path.V1.Team.Invites { .init(contract: contract, teamId: teamId) }
 }

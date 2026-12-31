@@ -1,28 +1,24 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
-public import Vercel_Types_4
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Vcr {
-    public struct Repository: Sendable {
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public struct Write: Sendable {
         package let contract: VercelContracts.API
+        package let sessionId: String
     }
 }
 
-extension Vercel.Path.V1.Vcr {
-    public var repository: Vercel.Path.V1.Vcr.Repository { .init(contract: contract) }
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public var write: Vercel.Path.V2.Sandboxes.Session.Fs.Write { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension Vercel.Path.V1.Vcr.Repository {
-    public func list(projectId: String, limit: Int64? = nil, cursor: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.VcrRepositoryList {
-        try await self.contract.v1.vcr.repository.list(VercelContracts4.V1.Vcr.Repository.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, teamId: teamId, slug: slug))
-    }
-
-    public func create(
-        _ query: VercelContracts4.V1.Vcr.Repository.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Vcr.Repository.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.CreateRepositoryReply {
-        try await self.contract.v1.vcr.repository.create(query, request)
+extension Vercel.Path.V2.Sandboxes.Session.Fs.Write {
+    public func create(teamId: String? = nil, slug: String? = nil, xCwd: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.sandboxes.sessions.fs.write.create(
+            sessionId: self.sessionId,
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Write.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Write.Request.CreateHeaders(xCwd: xCwd)
+        )
     }
 }

@@ -30,7 +30,7 @@ extension VercelContracts5.V8 {
             func create(
                 _ query: VercelContracts5.V8.Artifacts.Request.CreateQuery,
                 _ request: VercelContracts5.V8.Artifacts.Request.Create
-            ) async throws(Vercel.Failure) -> [String: VercelContracts5.V8.Artifacts.Reply.Create]
+            ) async throws(Vercel.Failure) -> [String: VercelContracts5.V8.Artifacts.Reply.Create?]
             func delete(_ query: VercelContracts5.V8.Artifacts.Request.DeleteQuery) async throws(Vercel.Failure) -> VercelContracts5.V8.Artifacts.Reply.Delete
         }
     }
@@ -110,7 +110,7 @@ extension VercelContracts5.V8.Artifacts.Request {
 }
 
 extension VercelContracts5.V8.Artifacts.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xArtifactClientCi: String?
         public var xArtifactClientInteractive: Int64?
 
@@ -136,7 +136,7 @@ extension VercelContracts5.V8.Artifacts.Request {
 }
 
 extension VercelContracts5.V8.Artifacts.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var contentLength: Double
         public var xArtifactDuration: Double?
         public var xArtifactClientCi: String?

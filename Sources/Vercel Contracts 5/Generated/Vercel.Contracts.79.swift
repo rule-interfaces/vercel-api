@@ -58,7 +58,7 @@ extension VercelContracts5.V2.Files.Request {
 }
 
 extension VercelContracts5.V2.Files.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var contentLength: Double?
         public var xVercelDigest: String?
         public var xNowDigest: String?

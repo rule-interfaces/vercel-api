@@ -103,7 +103,7 @@ extension VercelContracts3.V1.GlobalConfig.Token.Request {
 }
 
 extension VercelContracts3.V1.GlobalConfig.Token.Request {
-    public struct GetEdgeConfigIdQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetEdgeConfigIdQueryHeaders: Hashable, HTTP.Header.Record {
         public var xVercelGlobalConfigToken: String
 
         public init(xVercelGlobalConfigToken: String) {

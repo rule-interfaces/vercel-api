@@ -1,37 +1,25 @@
-public import Vercel_Contracts_3
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Integrations.IntegrationStep.Product {
-    public struct Plans: Sendable {
+extension Vercel.Path.V1 {
+    public struct Webhook: Sendable {
         package let contract: VercelContracts.API
-        package let integrationIdOrSlug: String
-        package let productIdOrSlug: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Integrations.IntegrationStep.Product {
-    public var plans: Vercel.Path.V1.Integrations.IntegrationStep.Product.Plans { .init(contract: contract, integrationIdOrSlug: integrationIdOrSlug, productIdOrSlug: productIdOrSlug) }
+extension Vercel.Path.V1 {
+    public func webhook(_ id: String) -> Vercel.Path.V1.Webhook { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V1.Integrations.IntegrationStep.Product.Plans {
-    public func list(
-        integrationConfigurationId: String? = nil,
-        metadata: String? = nil,
-        source: VercelContracts3.V1.Integrations.Integration.Products.Plans.Request.ListQuery.Source? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts3.V1.Integrations.Integration.Products.Plans.Reply.List {
-        try await self.contract.v1.integrations.integration.products.plans.list(
-            integrationIdOrSlug: self.integrationIdOrSlug,
-            productIdOrSlug: self.productIdOrSlug,
-            VercelContracts3.V1.Integrations.Integration.Products.Plans.Request.ListQuery(
-                integrationConfigurationId: integrationConfigurationId,
-                metadata: metadata,
-                source: source,
-                teamId: teamId,
-                slug: slug
-            )
-        )
+extension Vercel.Path.V1.Webhook {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetWebhooksReply {
+        try await self.contract.v1.webhooks.get(id: self.id, VercelContracts5.V1.Webhooks.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.webhooks.delete(id: self.id, VercelContracts5.V1.Webhooks.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

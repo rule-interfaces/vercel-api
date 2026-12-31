@@ -1,16 +1,12 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Deployment.Integration {
-    public struct Resource: Sendable {
+extension Vercel.Path.V12 {
+    public struct Deployment: Sendable {
         package let contract: VercelContracts.API
-        package let deploymentId: String
-        package let integrationConfigurationId: String
-        package let resourceId: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Deployment.Integration {
-    public func resource(_ resourceId: String) -> Vercel.Path.V1.Deployment.Integration.Resource {
-        .init(contract: contract, deploymentId: deploymentId, integrationConfigurationId: integrationConfigurationId, resourceId: resourceId)
-    }
+extension Vercel.Path.V12 {
+    public func deployment(_ id: String) -> Vercel.Path.V12.Deployment { .init(contract: contract, id: id) }
 }

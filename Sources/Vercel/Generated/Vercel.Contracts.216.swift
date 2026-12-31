@@ -1,29 +1,11 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Project.FeatureFlags.Labels {
-    public struct Counts: Sendable {
+extension Vercel.Path.V9 {
+    public struct Projects: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project.FeatureFlags.Labels {
-    public var counts: Vercel.Path.V1.Project.FeatureFlags.Labels.Counts { .init(contract: contract, idOrName: idOrName) }
-}
-
-extension Vercel.Path.V1.Project.FeatureFlags.Labels.Counts {
-    public func list(
-        entityKind: String? = nil,
-        limit: Int64? = nil,
-        cursor: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.FeatureFlags.Labels.Counts.Reply.List {
-        try await self.contract.v1.projects.featureFlags.labels.counts.list(
-            idOrName: self.idOrName,
-            VercelContracts2.V1.Projects.FeatureFlags.Labels.Counts.Request.ListQuery(entityKind: entityKind, limit: limit, cursor: cursor, teamId: teamId, slug: slug)
-        )
-    }
+extension Vercel.Path.V9 {
+    public var projects: Vercel.Path.V9.Projects { .init(contract: contract) }
 }

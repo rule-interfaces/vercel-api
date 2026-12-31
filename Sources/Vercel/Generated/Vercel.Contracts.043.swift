@@ -1,23 +1,12 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Domains {
-    public struct Record: Sendable {
+extension Vercel.Path.V1.Team.Members {
+    public struct Teams: Sendable {
         package let contract: VercelContracts.API
-        package let recordId: String
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Domains {
-    public func record(_ recordId: String) -> Vercel.Path.V1.Domains.Record { .init(contract: contract, recordId: recordId) }
-}
-
-extension Vercel.Path.V1.Domains.Record {
-    public func update(
-        _ query: VercelContracts2.V1.Domains.Records.Request.UpdateQuery,
-        _ request: VercelContracts2.V1.Domains.Records.Request.Update
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Domains.Records.Reply.Update {
-        try await self.contract.v1.domains.records.update(recordId: self.recordId, query, request)
-    }
+extension Vercel.Path.V1.Team.Members {
+    public var teams: Vercel.Path.V1.Team.Members.Teams { .init(contract: contract, teamId: teamId) }
 }

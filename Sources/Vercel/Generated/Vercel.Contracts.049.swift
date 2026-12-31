@@ -1,29 +1,20 @@
-import Vercel_Contracts_2
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_2
 
-extension Vercel.Path.V1.Registrar {
-    public struct Tlds: Sendable {
+extension Vercel.Path.V1.Team {
+    public struct Invite: Sendable {
         package let contract: VercelContracts.API
+        package let teamId: String
+        package let inviteId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar {
-    public var tlds: Vercel.Path.V1.Registrar.Tlds { .init(contract: contract) }
+extension Vercel.Path.V1.Team {
+    public func invite(_ inviteId: String) -> Vercel.Path.V1.Team.Invite { .init(contract: contract, teamId: teamId, inviteId: inviteId) }
 }
 
-extension Vercel.Path.V1.Registrar.Tlds {
-    public struct Supported: Sendable {
-        package let contract: VercelContracts.API
-    }
-}
-
-extension Vercel.Path.V1.Registrar.Tlds {
-    public var supported: Vercel.Path.V1.Registrar.Tlds.Supported { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Registrar.Tlds.Supported {
-    public func list(teamId: String? = nil) async throws(Vercel.Failure) -> [String] {
-        try await self.contract.v1.registrar.tlds.supported.list(VercelContracts2.V1.Registrar.Tlds.Supported.Request.ListQuery(teamId: teamId))
-    }
+extension Vercel.Path.V1.Team.Invite {
+    public func delete() async throws(Vercel.Failure) -> Vercel.Project3 { try await self.contract.v1.teams.invites.delete(teamId: self.teamId, inviteId: self.inviteId) }
 }

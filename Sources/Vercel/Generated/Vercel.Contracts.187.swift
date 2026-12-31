@@ -1,30 +1,40 @@
-public import Vercel_Contracts_1
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Deployment {
-    public struct Checks: Sendable {
+extension Vercel.Path.V3.Team {
+    public struct Members: Sendable {
         package let contract: VercelContracts.API
-        package let deploymentId: String
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Deployment {
-    public var checks: Vercel.Path.V1.Deployment.Checks { .init(contract: contract, deploymentId: deploymentId) }
+extension Vercel.Path.V3.Team {
+    public var members: Vercel.Path.V3.Team.Members { .init(contract: contract, teamId: teamId) }
 }
 
-extension Vercel.Path.V1.Deployment.Checks {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Deployments.Checks.Reply.List {
-        try await self.contract.v1.deployments.checks.list(deploymentId: self.deploymentId, VercelContracts1.V1.Deployments.Checks.Request.ListQuery(teamId: teamId, slug: slug))
-    }
-
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func create(
-        _ query: VercelContracts1.V1.Deployments.Checks.Request.CreateQuery,
-        _ request: VercelContracts1.V1.Deployments.Checks.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.CreateCheckReply {
-        try await self.contract.v1.deployments.checks.create(deploymentId: self.deploymentId, query, request)
+extension Vercel.Path.V3.Team.Members {
+    public func list(
+        limit: Double? = nil,
+        since: Double? = nil,
+        until: Double? = nil,
+        search: String? = nil,
+        role: VercelContracts6.V3.Teams.Members.Request.ListQuery.Role? = nil,
+        excludeProject: String? = nil,
+        eligibleMembersForProjectId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V3.Teams.Members.Reply.List {
+        try await self.contract.v3.teams.members.list(
+            teamId: self.teamId,
+            VercelContracts6.V3.Teams.Members.Request.ListQuery(
+                limit: limit,
+                since: since,
+                until: until,
+                search: search,
+                role: role,
+                excludeProject: excludeProject,
+                eligibleMembersForProjectId: eligibleMembersForProjectId,
+                slug: slug
+            )
+        )
     }
 }

@@ -1,22 +1,41 @@
-public import Byte
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Import: Sendable {
+extension Vercel.Path.Repository.Blobs {
+    public struct Upload: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
+        package let uuid: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var `import`: Vercel.Path.V1.Drive.Fs.Import { .init(contract: contract, name: name) }
+extension Vercel.Path.Repository.Blobs {
+    public func upload(_ uuid: String) -> Vercel.Path.Repository.Blobs.Upload { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName, uuid: uuid) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Import {
-    public func create(_ query: VercelContracts3.V1.Drives.Fs.Import.Request.CreateQuery, _ request: [Byte]) async throws(Vercel.Failure) -> Vercel.FlushDriveFsReply {
-        try await self.contract.v1.drives.fs.`import`.create(name: self.name, query, request)
+extension Vercel.Path.Repository.Blobs.Upload {
+    public func get() async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.blobs.uploads.get(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
+    }
+
+    public func replace(digest: String) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.blobs.uploads.replace(
+            teamSlug: self.teamSlug,
+            projectSlug: self.projectSlug,
+            repositoryName: self.repositoryName,
+            uuid: self.uuid,
+            VercelContracts5.V2.Blobs.Uploads.Request.ReplaceQuery(digest: digest)
+        )
+    }
+
+    public func update() async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.blobs.uploads.update(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
+    }
+
+    public func delete() async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.blobs.uploads.delete(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, uuid: self.uuid)
     }
 }

@@ -1,23 +1,20 @@
-public import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
 
-extension Vercel.Path.V1.Projects.Traces {
-    public struct Session: Sendable {
+extension Vercel.Path.V1.Team {
+    public struct Request: Sendable {
         package let contract: VercelContracts.API
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Projects.Traces {
-    public var session: Vercel.Path.V1.Projects.Traces.Session { .init(contract: contract) }
+extension Vercel.Path.V1.Team {
+    public var request: Vercel.Path.V1.Team.Request { .init(contract: contract, teamId: teamId) }
 }
 
-extension Vercel.Path.V1.Projects.Traces.Session {
-    public func create(
-        _ query: VercelContracts2.V1.Projects.Traces.Session.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Projects.Traces.Session.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.GetProjectTokenReply {
-        try await self.contract.v1.projects.traces.session.create(query, request)
+extension Vercel.Path.V1.Team.Request {
+    public func create(joinedFrom: VercelContracts3.V1.Teams.Request.Request.Create.JoinedFrom) async throws(Vercel.Failure) -> VercelContracts3.V1.Teams.Request.Reply.Create {
+        try await self.contract.v1.teams.request.create(teamId: self.teamId, VercelContracts3.V1.Teams.Request.Request.Create(joinedFrom: joinedFrom))
     }
 }

@@ -1,31 +1,49 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Kms.Issuer {
-    public struct Sign: Sendable {
+extension Vercel.Path.AiGateway.Budgets {
+    public struct Defaults: Sendable {
         package let contract: VercelContracts.API
-        package let issuerId: String
     }
 }
 
-extension Vercel.Path.V1.Kms.Issuer {
-    public var sign: Vercel.Path.V1.Kms.Issuer.Sign { .init(contract: contract, issuerId: issuerId) }
+extension Vercel.Path.AiGateway.Budgets {
+    public var defaults: Vercel.Path.AiGateway.Budgets.Defaults { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Kms.Issuer.Sign {
-    public struct Message: Sendable {
-        package let contract: VercelContracts.API
-        package let issuerId: String
+extension Vercel.Path.AiGateway.Budgets.Defaults {
+    public func replace(
+        scopeType: VercelContracts5.AiGateway.Budgets.Defaults.Request.Replace.ScopeType,
+        limitAmount: Double,
+        teamId: String? = nil,
+        slug: String? = nil,
+        refreshPeriod: VercelContracts5.AiGateway.Budgets.Defaults.Request.Replace.RefreshPeriod? = nil,
+        alertThresholds: [Double]? = nil,
+        appliesTo: [VercelContracts5.AiGateway.Budgets.Defaults.Request.Replace.AppliesTo]? = nil,
+        justification: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.AiGatewayBudgetDefault {
+        try await self.contract.aiGateway.budgets.defaults.replace(
+            VercelContracts5.AiGateway.Budgets.Defaults.Request.ReplaceQuery(teamId: teamId, slug: slug),
+            VercelContracts5.AiGateway.Budgets.Defaults.Request.Replace(
+                scopeType: scopeType,
+                limitAmount: limitAmount,
+                refreshPeriod: refreshPeriod,
+                alertThresholds: alertThresholds,
+                appliesTo: appliesTo,
+                justification: justification
+            )
+        )
     }
-}
 
-extension Vercel.Path.V1.Kms.Issuer.Sign {
-    public var message: Vercel.Path.V1.Kms.Issuer.Sign.Message { .init(contract: contract, issuerId: issuerId) }
-}
-
-extension Vercel.Path.V1.Kms.Issuer.Sign.Message {
-    public func create(message: String) async throws(Vercel.Failure) -> VercelContracts4.V1.Kms.Issuers.Sign.Message.Reply.Create {
-        try await self.contract.v1.kms.issuers.sign.message.create(issuerId: self.issuerId, VercelContracts4.V1.Kms.Issuers.Sign.Message.Request.Create(message: message))
+    public func delete(
+        scopeType: VercelContracts5.AiGateway.Budgets.Defaults.Request.DeleteQuery.ScopeType,
+        justification: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) {
+        try await self.contract.aiGateway.budgets.defaults.delete(
+            VercelContracts5.AiGateway.Budgets.Defaults.Request.DeleteQuery(scopeType: scopeType, justification: justification, teamId: teamId, slug: slug)
+        )
     }
 }

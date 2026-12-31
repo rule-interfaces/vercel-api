@@ -1,29 +1,28 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 public import Vercel_Types_3
 
-extension Vercel.Path.V1.Kms {
-    public struct Issuer: Sendable {
+extension Vercel.Path.AiGateway.Budgets {
+    public struct List: Sendable {
         package let contract: VercelContracts.API
-        package let issuerId: String
     }
 }
 
-extension Vercel.Path.V1.Kms {
-    public func issuer(_ issuerId: String) -> Vercel.Path.V1.Kms.Issuer { .init(contract: contract, issuerId: issuerId) }
+extension Vercel.Path.AiGateway.Budgets {
+    public var list: Vercel.Path.AiGateway.Budgets.List { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Kms.Issuer {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.Issuers {
-        try await self.contract.v1.kms.issuers.get(issuerId: self.issuerId, VercelContracts4.V1.Kms.Issuers.Request.GetQuery(teamId: teamId, slug: slug))
-    }
-
-    public func update(_ query: VercelContracts4.V1.Kms.Issuers.Request.UpdateQuery, _ request: VercelContracts4.V1.Kms.Issuers.Request.Update) async throws(Vercel.Failure) -> Vercel.Issuers {
-        try await self.contract.v1.kms.issuers.update(issuerId: self.issuerId, query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.kms.issuers.delete(issuerId: self.issuerId, VercelContracts4.V1.Kms.Issuers.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.AiGateway.Budgets.List {
+    public func get(
+        scopeType: VercelContracts5.AiGateway.Budgets.List.Request.GetQuery.ScopeType? = nil,
+        includeDefaultCovered: VercelContracts5.AiGateway.Budgets.List.Request.GetQuery.IncludeDefaultCovered? = nil,
+        limit: Int64? = nil,
+        cursor: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Vercel.AiGatewayBudgetList {
+        try await self.contract.aiGateway.budgets.list.get(
+            VercelContracts5.AiGateway.Budgets.List.Request.GetQuery(scopeType: scopeType, includeDefaultCovered: includeDefaultCovered, limit: limit, cursor: cursor, teamId: teamId, slug: slug)
+        )
     }
 }

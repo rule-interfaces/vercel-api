@@ -1,32 +1,12 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1 {
-    public struct GlobalConfigStep: Sendable {
+extension Vercel.Path {
+    public struct Domain: Sendable {
         package let contract: VercelContracts.API
-        package let edgeConfigId: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func globalConfig(_ edgeConfigId: String) -> Vercel.Path.V1.GlobalConfigStep { .init(contract: contract, edgeConfigId: edgeConfigId) }
-}
-
-extension Vercel.Path.V1.GlobalConfigStep {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetEdgeConfigsReply {
-        try await self.contract.v1.globalConfig.get(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Request.GetQuery(teamId: teamId, slug: slug))
-    }
-
-    public func replace(
-        _ query: VercelContracts3.V1.GlobalConfig.Request.ReplaceQuery,
-        _ request: VercelContracts3.V1.GlobalConfig.Request.Replace
-    ) async throws(Vercel.Failure) -> Vercel.GetEdgeConfigsReply {
-        try await self.contract.v1.globalConfig.replace(edgeConfigId: self.edgeConfigId, query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.globalConfig.delete(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Request.DeleteQuery(teamId: teamId, slug: slug))
-    }
+extension Vercel.Path {
+    public func domain(_ domain: String) -> Vercel.Path.Domain { .init(contract: contract, domain: domain) }
 }

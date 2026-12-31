@@ -1,23 +1,27 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project {
-    public struct FeatureFlags: Sendable {
+extension Vercel.Path.V6.Domain {
+    public struct Config: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var featureFlags: Vercel.Path.V1.Project.FeatureFlags { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V6.Domain {
+    public var config: Vercel.Path.V6.Domain.Config { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.Project.FeatureFlags {
-    public struct Overrides: Sendable {
-        package let contract: VercelContracts.API
-        package let idOrName: String
+extension Vercel.Path.V6.Domain.Config {
+    public func get(
+        projectIdOrName: String? = nil,
+        strict: VercelContracts6.V6.Domains.Config.Request.GetQuery.Strict? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V6.Domains.Config.Reply.Get {
+        try await self.contract.v6.domains.config.get(
+            domain: self.domain,
+            VercelContracts6.V6.Domains.Config.Request.GetQuery(projectIdOrName: projectIdOrName, strict: strict, teamId: teamId, slug: slug)
+        )
     }
-}
-
-extension Vercel.Path.V1.Project.FeatureFlags {
-    public var overrides: Vercel.Path.V1.Project.FeatureFlags.Overrides { .init(contract: contract, idOrName: idOrName) }
 }

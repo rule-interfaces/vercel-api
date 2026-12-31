@@ -1,30 +1,24 @@
-public import Vercel_Contracts_1
+public import Vercel_Calls_1
+public import Vercel_Contracts_2
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.Observability.Metrics {
-    public struct Metadata: Sendable {
+extension Vercel.Path.V1 {
+    public struct LogDrain: Sendable {
         package let contract: VercelContracts.API
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Observability.Metrics {
-    public var metadata: Vercel.Path.V1.Observability.Metrics.Metadata { .init(contract: contract) }
+extension Vercel.Path.V1 {
+    public func logDrain(_ id: String) -> Vercel.Path.V1.LogDrain { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V1.Observability.Metrics.Metadata {
-    public func get(teamId: String, metric: String) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Get {
-        try await self.contract.v1.observability.metrics.metadata.get(VercelContracts1.V1.Observability.Metrics.Metadata.Request.GetQuery(teamId: teamId, metric: metric))
+extension Vercel.Path.V1.LogDrain {
+    public func get(includeSecrets: Bool? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.LogDrains.Reply.Get {
+        try await self.contract.v1.logDrains.get(id: self.id, VercelContracts2.V1.LogDrains.Request.GetQuery(includeSecrets: includeSecrets, teamId: teamId, slug: slug))
     }
 
-    public func replace(
-        _ query: VercelContracts1.V1.Observability.Metrics.Metadata.Request.ReplaceQuery,
-        _ request: VercelContracts1.V1.Observability.Metrics.Metadata.Request.Replace
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Replace {
-        try await self.contract.v1.observability.metrics.metadata.replace(query, request)
-    }
-
-    public func delete(teamId: String, metric: String) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Metadata.Reply.Delete {
-        try await self.contract.v1.observability.metrics.metadata.delete(VercelContracts1.V1.Observability.Metrics.Metadata.Request.DeleteQuery(teamId: teamId, metric: metric))
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.logDrains.delete(id: self.id, VercelContracts2.V1.LogDrains.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

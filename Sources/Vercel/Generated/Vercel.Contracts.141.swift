@@ -1,31 +1,35 @@
-import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
+public import Byte
+public import HTTP
+public import HTTP_Router_Interface
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public struct Images: Sendable {
+extension Vercel.Path.V2.Sandboxes.Session.CmdStep {
+    public struct Logs: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let sessionId: String
+        package let cmdId: String
     }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public var images: Vercel.Path.V1.Vcr.RepositoryStep.Images { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V2.Sandboxes.Session.CmdStep {
+    public var logs: Vercel.Path.V2.Sandboxes.Session.CmdStep.Logs { .init(contract: contract, sessionId: sessionId, cmdId: cmdId) }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Images {
-    public func list(
-        projectId: String,
-        limit: Int64? = nil,
-        cursor: String? = nil,
-        untagged: Bool? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> Vercel.VcrImageList {
-        try await self.contract.v1.vcr.repository.images.list(
-            idOrName: self.idOrName,
-            VercelContracts4.V1.Vcr.Repository.Images.Request.ListQuery(projectId: projectId, limit: limit, cursor: cursor, untagged: untagged, teamId: teamId, slug: slug)
+extension Vercel.Path.V2.Sandboxes.Session.CmdStep.Logs {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Byte] {
+        try await self.contract.v2.sandboxes.sessions.cmd.logs.get(
+            sessionId: self.sessionId,
+            cmdId: self.cmdId,
+            VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Request.GetQuery(teamId: teamId, slug: slug)
+        )
+    }
+
+    public func getStream(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Reply.GetStream, Vercel.Failure> {
+        try await self.contract.v2.sandboxes.sessions.cmd.logs.getStream(
+            sessionId: self.sessionId,
+            cmdId: self.cmdId,
+            VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Request.GetQuery(teamId: teamId, slug: slug)
         )
     }
 }

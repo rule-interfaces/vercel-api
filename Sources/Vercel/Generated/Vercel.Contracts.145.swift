@@ -1,34 +1,52 @@
-public import JSON
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public struct Image: Sendable {
+extension Vercel.Path.V2.VercelCi {
+    public struct Invocations: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let imageIdOrDigest: String
     }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep {
-    public func image(_ imageIdOrDigest: String) -> Vercel.Path.V1.Vcr.RepositoryStep.Image { .init(contract: contract, idOrName: idOrName, imageIdOrDigest: imageIdOrDigest) }
+extension Vercel.Path.V2.VercelCi {
+    public var invocations: Vercel.Path.V2.VercelCi.Invocations { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Vcr.RepositoryStep.Image {
-    public func get(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts4.V1.Vcr.Repository.Images.Reply.Get {
-        try await self.contract.v1.vcr.repository.images.get(
-            idOrName: self.idOrName,
-            imageIdOrDigest: self.imageIdOrDigest,
-            VercelContracts4.V1.Vcr.Repository.Images.Request.GetQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
-    }
-
-    public func delete(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.vcr.repository.images.delete(
-            idOrName: self.idOrName,
-            imageIdOrDigest: self.imageIdOrDigest,
-            VercelContracts4.V1.Vcr.Repository.Images.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug)
+extension Vercel.Path.V2.VercelCi.Invocations {
+    public func list(
+        provider: VercelContracts5.V2.VercelCi.Invocations.Request.ListQuery.Provider? = nil,
+        repository: String? = nil,
+        branchName: String? = nil,
+        snapshot: String? = nil,
+        status: [VercelContracts5.V2.VercelCi.Invocations.Request.ListQuery.Status]? = nil,
+        conclusion: [VercelContracts5.V2.VercelCi.Invocations.Request.ListQuery.Conclusion]? = nil,
+        source: [VercelContracts5.V2.VercelCi.Invocations.Request.ListQuery.Source]? = nil,
+        authorGitHubId: String? = nil,
+        author: String? = nil,
+        createdAfter: Double? = nil,
+        createdBefore: Double? = nil,
+        limit: Double? = nil,
+        cursor: String? = nil,
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts5.V2.VercelCi.Invocations.Reply.List {
+        try await self.contract.v2.vercelCi.invocations.list(
+            VercelContracts5.V2.VercelCi.Invocations.Request.ListQuery(
+                provider: provider,
+                repository: repository,
+                branchName: branchName,
+                snapshot: snapshot,
+                status: status,
+                conclusion: conclusion,
+                source: source,
+                authorGitHubId: authorGitHubId,
+                author: author,
+                createdAfter: createdAfter,
+                createdBefore: createdBefore,
+                limit: limit,
+                cursor: cursor,
+                teamId: teamId,
+                slug: slug
+            )
         )
     }
 }

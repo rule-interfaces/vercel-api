@@ -1,20 +1,11 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Microfrontends.GroupStep {
-    public struct Projects: Sendable {
+extension Vercel.Path.V8 {
+    public struct Deployments: Sendable {
         package let contract: VercelContracts.API
-        package let groupId: String
     }
 }
 
-extension Vercel.Path.V1.Microfrontends.GroupStep {
-    public var projects: Vercel.Path.V1.Microfrontends.GroupStep.Projects { .init(contract: contract, groupId: groupId) }
-}
-
-extension Vercel.Path.V1.Microfrontends.GroupStep.Projects {
-    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts4.V1.Microfrontends.Groups.Projects.Reply.List {
-        try await self.contract.v1.microfrontends.groups.projects.list(groupId: self.groupId, VercelContracts4.V1.Microfrontends.Groups.Projects.Request.ListQuery(teamId: teamId, slug: slug))
-    }
+extension Vercel.Path.V8 {
+    public var deployments: Vercel.Path.V8.Deployments { .init(contract: contract) }
 }

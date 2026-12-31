@@ -1,32 +1,12 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Project.FeatureFlags.Flag {
-    public struct Versions: Sendable {
+extension Vercel.Path.V9.Project {
+    public struct Env: Sendable {
         package let contract: VercelContracts.API
         package let idOrName: String
-        package let flagIdOrSlug: String
     }
 }
 
-extension Vercel.Path.V1.Project.FeatureFlags.Flag {
-    public var versions: Vercel.Path.V1.Project.FeatureFlags.Flag.Versions { .init(contract: contract, idOrName: idOrName, flagIdOrSlug: flagIdOrSlug) }
-}
-
-extension Vercel.Path.V1.Project.FeatureFlags.Flag.Versions {
-    public func list(
-        limit: Double? = nil,
-        cursor: String? = nil,
-        environment: String? = nil,
-        withMetadata: Bool? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.FeatureFlags.Flags.Versions.Reply.List {
-        try await self.contract.v1.projects.featureFlags.flags.versions.list(
-            idOrName: self.idOrName,
-            flagIdOrSlug: self.flagIdOrSlug,
-            VercelContracts2.V1.Projects.FeatureFlags.Flags.Versions.Request.ListQuery(limit: limit, cursor: cursor, environment: environment, withMetadata: withMetadata, teamId: teamId, slug: slug)
-        )
-    }
+extension Vercel.Path.V9.Project {
+    public var env: Vercel.Path.V9.Project.Env { .init(contract: contract, idOrName: idOrName) }
 }

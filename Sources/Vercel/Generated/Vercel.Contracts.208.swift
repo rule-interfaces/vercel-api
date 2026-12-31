@@ -1,24 +1,21 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project.RollingRelease {
-    public struct Complete: Sendable {
+extension Vercel.Path.V6.User {
+    public struct Tokens: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.Project.RollingRelease {
-    public var complete: Vercel.Path.V1.Project.RollingRelease.Complete { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V6.User {
+    public var tokens: Vercel.Path.V6.User.Tokens { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Project.RollingRelease.Complete {
-    public func create(
-        _ query: VercelContracts2.V1.Projects.RollingRelease.Complete.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Projects.RollingRelease.Complete.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.GetRollingReleaseReply {
-        try await self.contract.v1.projects.rollingRelease.complete.create(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V6.User.Tokens {
+    public func list(
+        kind: VercelContracts6.V6.User.Tokens.Request.ListQuery.Kind? = nil,
+        status: VercelContracts6.V6.User.Tokens.Request.ListQuery.Status? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.V6.User.Tokens.Reply.List {
+        try await self.contract.v6.user.tokens.list(VercelContracts6.V6.User.Tokens.Request.ListQuery(kind: kind, status: status))
     }
 }

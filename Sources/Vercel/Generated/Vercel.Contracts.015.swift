@@ -1,65 +1,33 @@
-public import Vercel_Contracts_1
+public import Byte
+public import HTTP
+public import HTTP_Router_Reply
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_4
 
-extension Vercel.Path.V1 {
-    public struct BulkRedirects: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Read: Sendable {
         package let contract: VercelContracts.API
+        package let name: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var bulkRedirects: Vercel.Path.V1.BulkRedirects { .init(contract: contract) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var read: Vercel.Path.V1.Drive.Fs.Read { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.V1.BulkRedirects {
-    public func list(
-        projectId: String,
-        versionId: String? = nil,
-        q: String? = nil,
-        diff: VercelContracts1.V1.BulkRedirects.Request.ListQuery.Diff? = nil,
-        page: Int64? = nil,
-        perPage: Int64? = nil,
-        sortBy: VercelContracts1.V1.BulkRedirects.Request.ListQuery.SortBy? = nil,
-        sortOrder: VercelContracts1.V1.BulkRedirects.Request.ListQuery.SortOrder? = nil,
+extension Vercel.Path.V1.Drive.Fs.Read {
+    public func get(path: String, projectId: String? = nil, ref: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Byte] {
+        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug)).body
+    }
+
+    public func getReply(
+        path: String,
+        projectId: String? = nil,
+        ref: String? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.BulkRedirects.Reply.List {
-        try await self.contract.v1.bulkRedirects.list(
-            VercelContracts1.V1.BulkRedirects.Request.ListQuery(
-                projectId: projectId,
-                versionId: versionId,
-                q: q,
-                diff: diff,
-                page: page,
-                perPage: perPage,
-                sortBy: sortBy,
-                sortOrder: sortOrder,
-                teamId: teamId,
-                slug: slug
-            )
-        )
-    }
-
-    public func replace(
-        _ query: VercelContracts1.V1.BulkRedirects.Request.ReplaceQuery,
-        _ request: VercelContracts1.V1.BulkRedirects.Request.Replace
-    ) async throws(Vercel.Failure) -> Vercel.StageRedirectsReply {
-        try await self.contract.v1.bulkRedirects.replace(query, request)
-    }
-
-    public func update(
-        _ query: VercelContracts1.V1.BulkRedirects.Request.UpdateQuery,
-        _ request: VercelContracts1.V1.BulkRedirects.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.StageRedirectsReply {
-        try await self.contract.v1.bulkRedirects.update(query, request)
-    }
-
-    public func delete(
-        _ query: VercelContracts1.V1.BulkRedirects.Request.DeleteQuery,
-        _ request: VercelContracts1.V1.BulkRedirects.Request.Delete
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.BulkRedirects.Reply.Delete {
-        try await self.contract.v1.bulkRedirects.delete(query, request)
+    ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
+        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug))
     }
 }

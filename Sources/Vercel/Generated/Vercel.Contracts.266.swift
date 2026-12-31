@@ -1,29 +1,30 @@
-public import JSON
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public struct Schema: Sendable {
+extension Vercel.Path {
+    public struct Project: Sendable {
         package let contract: VercelContracts.API
-        package let edgeConfigId: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep {
-    public var schema: Vercel.Path.V1.GlobalConfigStep.Schema { .init(contract: contract, edgeConfigId: edgeConfigId) }
+extension Vercel.Path {
+    public func project(_ idOrName: String) -> Vercel.Path.Project { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V1.GlobalConfigStep.Schema {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.globalConfig.schema.get(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Schema.Request.GetQuery(teamId: teamId, slug: slug))
-    }
-
-    public func create(_ query: VercelContracts3.V1.GlobalConfig.Schema.Request.CreateQuery, _ request: VercelContracts3.V1.GlobalConfig.Schema.Request.Create) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.globalConfig.schema.create(edgeConfigId: self.edgeConfigId, query, request)
-    }
-
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.globalConfig.schema.delete(edgeConfigId: self.edgeConfigId, VercelContracts3.V1.GlobalConfig.Schema.Request.DeleteQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.Project {
+    public func transferRequest(
+        teamId: String? = nil,
+        slug: String? = nil,
+        callbackUrl: String? = nil,
+        callbackSecret: String? = nil,
+        appId: String? = nil,
+        clientId: String? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.Projects.Reply.TransferRequestIdOrName {
+        try await self.contract.projects.transferRequestIdOrName(
+            idOrName: self.idOrName,
+            VercelContracts6.Projects.Request.TransferRequestIdOrNameQuery(teamId: teamId, slug: slug),
+            VercelContracts6.Projects.Request.TransferRequestIdOrName(callbackUrl: callbackUrl, callbackSecret: callbackSecret, appId: appId, clientId: clientId)
+        )
     }
 }

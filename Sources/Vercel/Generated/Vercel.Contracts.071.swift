@@ -1,22 +1,15 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.EdgeCache {
-    public struct DangerouslyDeleteBySrcImages: Sendable {
+extension Vercel.Path.V1.Installation {
+    public struct Product: Sendable {
         package let contract: VercelContracts.API
+        package let integrationConfigurationId: String
+        package let integrationProductIdOrSlug: String
     }
 }
 
-extension Vercel.Path.V1.EdgeCache {
-    public var dangerouslyDeleteBySrcImages: Vercel.Path.V1.EdgeCache.DangerouslyDeleteBySrcImages { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.EdgeCache.DangerouslyDeleteBySrcImages {
-    public func create(
-        _ query: VercelContracts3.V1.EdgeCache.DangerouslyDeleteBySrcImages.Request.CreateQuery,
-        _ request: VercelContracts3.V1.EdgeCache.DangerouslyDeleteBySrcImages.Request.Create
-    ) async throws(Vercel.Failure) {
-        try await self.contract.v1.edgeCache.dangerouslyDeleteBySrcImages.create(query, request)
+extension Vercel.Path.V1.Installation {
+    public func product(_ integrationProductIdOrSlug: String) -> Vercel.Path.V1.Installation.Product {
+        .init(contract: contract, integrationConfigurationId: integrationConfigurationId, integrationProductIdOrSlug: integrationProductIdOrSlug)
     }
 }

@@ -1,43 +1,25 @@
-public import Vercel_Contracts_1
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
 
-extension Vercel.Path.V1.Connect {
-    public struct Networks: Sendable {
+extension Vercel.Path.V1.Drive.Fs {
+    public struct Rm: Sendable {
         package let contract: VercelContracts.API
+        package let name: String
     }
 }
 
-extension Vercel.Path.V1.Connect {
-    public var networks: Vercel.Path.V1.Connect.Networks { .init(contract: contract) }
+extension Vercel.Path.V1.Drive.Fs {
+    public var rm: Vercel.Path.V1.Drive.Fs.Rm { .init(contract: contract, name: name) }
 }
 
-extension Vercel.Path.V1.Connect.Networks {
-    public func list(
-        includeHostedZones: Bool? = nil,
-        includePeeringConnections: Bool? = nil,
-        includeProjects: Bool? = nil,
-        search: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> [Vercel.Network] {
-        try await self.contract.v1.connect.networks.list(
-            VercelContracts1.V1.Connect.Networks.Request.ListQuery(
-                includeHostedZones: includeHostedZones,
-                includePeeringConnections: includePeeringConnections,
-                includeProjects: includeProjects,
-                search: search,
-                teamId: teamId,
-                slug: slug
-            )
+extension Vercel.Path.V1.Drive.Fs.Rm {
+    public func create(path: String, projectId: String? = nil, teamId: String? = nil, slug: String? = nil, recursive: Bool? = nil, ifRevision: String? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v1.drives.fs.rm.create(
+            name: self.name,
+            VercelContracts3.V1.Drives.Fs.Rm.Request.CreateQuery(projectId: projectId, teamId: teamId, slug: slug),
+            VercelContracts3.V1.Drives.Fs.Rm.Request.Create(path: path, recursive: recursive, ifRevision: ifRevision)
         )
-    }
-
-    public func create(
-        _ query: VercelContracts1.V1.Connect.Networks.Request.CreateQuery,
-        _ request: VercelContracts1.V1.Connect.Networks.Request.Create
-    ) async throws(Vercel.Failure) -> Vercel.Network {
-        try await self.contract.v1.connect.networks.create(query, request)
     }
 }

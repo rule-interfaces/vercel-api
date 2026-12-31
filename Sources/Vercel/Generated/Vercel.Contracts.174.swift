@@ -1,28 +1,44 @@
-public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Query.WebAnalytics.Visits {
-    public struct Count: Sendable {
+extension Vercel.Path.V3 {
+    public struct Events: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V1.Query.WebAnalytics.Visits {
-    public var count: Vercel.Path.V1.Query.WebAnalytics.Visits.Count { .init(contract: contract) }
+extension Vercel.Path.V3 {
+    public var events: Vercel.Path.V3.Events { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Query.WebAnalytics.Visits.Count {
-    public func get(
-        projectId: String,
-        since: VercelContracts5.V1.Query.WebAnalytics.Visits.Count.Request.GetQuery.Since? = nil,
-        until: VercelContracts5.V1.Query.WebAnalytics.Visits.Count.Request.GetQuery.Until? = nil,
-        filter: String? = nil,
+extension Vercel.Path.V3.Events {
+    public func list(
+        limit: Double? = nil,
+        since: String? = nil,
+        until: String? = nil,
+        types: String? = nil,
+        userId: String? = nil,
+        principalId: String? = nil,
+        projectIds: String? = nil,
+        entityId: String? = nil,
+        withPayload: String? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts5.V1.Query.WebAnalytics.Visits.Count.Reply.Get {
-        try await self.contract.v1.query.webAnalytics.visits.count.get(
-            VercelContracts5.V1.Query.WebAnalytics.Visits.Count.Request.GetQuery(projectId: projectId, since: since, until: until, filter: filter, teamId: teamId, slug: slug)
+    ) async throws(Vercel.Failure) -> VercelContracts6.V3.Events.Reply.List {
+        try await self.contract.v3.events.list(
+            VercelContracts6.V3.Events.Request.ListQuery(
+                limit: limit,
+                since: since,
+                until: until,
+                types: types,
+                userId: userId,
+                principalId: principalId,
+                projectIds: projectIds,
+                entityId: entityId,
+                withPayload: withPayload,
+                teamId: teamId,
+                slug: slug
+            )
         )
     }
 }

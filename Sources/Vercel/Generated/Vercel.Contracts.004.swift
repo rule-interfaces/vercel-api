@@ -1,32 +1,25 @@
-public import Vercel_Contracts_1
+public import Vercel_Calls_1
+import Vercel_Contracts_2
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1 {
-    public struct Observability: Sendable {
+extension Vercel.Path.V1.Project.RollbackStep {
+    public struct UpdateDescription: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var observability: Vercel.Path.V1.Observability { .init(contract: contract) }
+extension Vercel.Path.V1.Project.RollbackStep {
+    public var updateDescription: Vercel.Path.V1.Project.RollbackStep.UpdateDescription { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
 }
 
-extension Vercel.Path.V1.Observability {
-    public struct Metrics: Sendable {
-        package let contract: VercelContracts.API
-    }
-}
-
-extension Vercel.Path.V1.Observability {
-    public var metrics: Vercel.Path.V1.Observability.Metrics { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Observability.Metrics {
-    public func create(
-        _ query: VercelContracts1.V1.Observability.Metrics.Request.CreateQuery,
-        _ request: VercelContracts1.V1.Observability.Metrics.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts1.V1.Observability.Metrics.Reply.Create {
-        try await self.contract.v1.observability.metrics.create(query, request)
+extension Vercel.Path.V1.Project.RollbackStep.UpdateDescription {
+    public func update(description: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.projects.rollback.updateDescription.update(
+            idOrName: self.idOrName,
+            deploymentId: self.deploymentId,
+            VercelContracts2.V1.Projects.Rollback.UpdateDescription.Request.Update(description: description)
+        )
     }
 }

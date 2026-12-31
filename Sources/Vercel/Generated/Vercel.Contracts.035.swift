@@ -1,39 +1,12 @@
-public import JSON
-public import Vercel_Contracts_1
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Networking.Privatelink {
-    public struct Endpoint: Sendable {
+extension Vercel.Path.V1.EnvStep {
+    public struct Unlink: Sendable {
         package let contract: VercelContracts.API
-        package let endpointId: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Networking.Privatelink {
-    public func endpoint(_ endpointId: String) -> Vercel.Path.V1.Networking.Privatelink.Endpoint { .init(contract: contract, endpointId: endpointId) }
-}
-
-extension Vercel.Path.V1.Networking.Privatelink.Endpoint {
-    public func get(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.PrivateLinkEndpoint {
-        try await self.contract.v1.networking.privatelink.endpoints.get(
-            endpointId: self.endpointId,
-            VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.GetQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
-    }
-
-    public func update(
-        _ query: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.UpdateQuery,
-        _ request: VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.PrivateLinkEndpoint {
-        try await self.contract.v1.networking.privatelink.endpoints.update(endpointId: self.endpointId, query, request)
-    }
-
-    public func delete(projectId: String, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.networking.privatelink.endpoints.delete(
-            endpointId: self.endpointId,
-            VercelContracts1.V1.Networking.Privatelink.Endpoints.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
-    }
+extension Vercel.Path.V1.EnvStep {
+    public var unlink: Vercel.Path.V1.EnvStep.Unlink { .init(contract: contract, id: id) }
 }

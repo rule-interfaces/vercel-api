@@ -561,11 +561,11 @@ extension VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.Cla
 extension VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ClaimRules: Hashable, Sendable, JSON.Coded {
-        public var claims: [String: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.Claims]
+        public var claims: [String: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.Claims?]
         public var when: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.When?
 
         public init(
-            claims: [String: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.Claims],
+            claims: [String: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.Claims?],
             when: VercelContracts3.V1.Installations.Resources.Reply.Get.CustomClaims.ClaimRules.When? = nil
         ) {
             self.claims = claims

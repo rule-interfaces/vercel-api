@@ -1,22 +1,12 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Registrar.Domains {
-    public struct Availability: Sendable {
+extension Vercel.Path.V1.Team {
+    public struct Microfrontends: Sendable {
         package let contract: VercelContracts.API
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Domains {
-    public var availability: Vercel.Path.V1.Registrar.Domains.Availability { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Registrar.Domains.Availability {
-    public func create(
-        _ query: VercelContracts2.V1.Registrar.Domains.Availability.Request.CreateQuery,
-        _ request: VercelContracts2.V1.Registrar.Domains.Availability.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Domains.Availability.Reply.Create {
-        try await self.contract.v1.registrar.domains.availability.create(query, request)
-    }
+extension Vercel.Path.V1.Team {
+    public var microfrontends: Vercel.Path.V1.Team.Microfrontends { .init(contract: contract, teamId: teamId) }
 }

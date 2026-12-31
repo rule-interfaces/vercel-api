@@ -1,32 +1,30 @@
-public import Byte
-import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Export: Sendable {
+extension Vercel.Path.Repository {
+    public struct Blob: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
+        package let digest: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var export: Vercel.Path.V1.Drive.Fs.Export { .init(contract: contract, name: name) }
+extension Vercel.Path.Repository {
+    public func blob(_ digest: String) -> Vercel.Path.Repository.Blob { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName, digest: digest) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Export {
-    public func get(
-        projectId: String? = nil,
-        path: String? = nil,
-        since: String? = nil,
-        expiration: [String: String]? = nil,
-        format: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> [Byte] {
-        try await self.contract.v1.drives.fs.export.get(
-            name: self.name,
-            VercelContracts3.V1.Drives.Fs.Export.Request.GetQuery(projectId: projectId, path: path, since: since, expiration: expiration, format: format, teamId: teamId, slug: slug)
-        )
+extension Vercel.Path.Repository.Blob {
+    public func get() async throws(Vercel.Failure) {
+        try await self.contract.v2.blobs.get(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, digest: self.digest)
+    }
+
+    public func delete() async throws(Vercel.Failure) {
+        try await self.contract.v2.blobs.delete(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, digest: self.digest)
+    }
+
+    public func head() async throws(Vercel.Failure) {
+        try await self.contract.v2.blobs.head(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, digest: self.digest)
     }
 }

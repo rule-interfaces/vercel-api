@@ -1,32 +1,18 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Microfrontends {
-    public struct Projects: Sendable {
+extension Vercel.Path.V8.Artifacts {
+    public struct Status: Sendable {
         package let contract: VercelContracts.API
     }
 }
 
-extension Vercel.Path.V1.Microfrontends {
-    public var projects: Vercel.Path.V1.Microfrontends.Projects { .init(contract: contract) }
+extension Vercel.Path.V8.Artifacts {
+    public var status: Vercel.Path.V8.Artifacts.Status { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Microfrontends {
-    public struct Group: Sendable {
-        package let contract: VercelContracts.API
-    }
-}
-
-extension Vercel.Path.V1.Microfrontends {
-    public var group: Vercel.Path.V1.Microfrontends.Group { .init(contract: contract) }
-}
-
-extension Vercel.Path.V1.Microfrontends.Group {
-    public func create(
-        _ query: VercelContracts4.V1.Microfrontends.Group.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Microfrontends.Group.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Microfrontends.Group.Reply.Create {
-        try await self.contract.v1.microfrontends.group.create(query, request)
+extension Vercel.Path.V8.Artifacts.Status {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts5.V8.Artifacts.Status.Reply.Get {
+        try await self.contract.v8.artifacts.status.get(VercelContracts5.V8.Artifacts.Status.Request.GetQuery(teamId: teamId, slug: slug))
     }
 }

@@ -1,24 +1,19 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project {
-    public struct SharedConnectLinks: Sendable {
+extension Vercel.Path.V5 {
+    public struct Domain: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public var sharedConnectLinks: Vercel.Path.V1.Project.SharedConnectLinks { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V5 {
+    public func domain(_ domain: String) -> Vercel.Path.V5.Domain { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.Project.SharedConnectLinks {
-    public func update(
-        _ query: VercelContracts2.V1.Projects.SharedConnectLinks.Request.UpdateQuery,
-        _ request: VercelContracts2.V1.Projects.SharedConnectLinks.Request.Update
-    ) async throws(Vercel.Failure) -> [Vercel.NewConnectConfigurations] {
-        try await self.contract.v1.projects.sharedConnectLinks.update(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V5.Domain {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V5.Domains.Reply.Get {
+        try await self.contract.v5.domains.get(domain: self.domain, VercelContracts6.V5.Domains.Request.GetQuery(teamId: teamId, slug: slug))
     }
 }

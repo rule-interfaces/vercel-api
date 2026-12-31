@@ -1,48 +1,20 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_6
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.Project.FeatureFlags {
-    public struct Flags: Sendable {
+extension Vercel.Path.V6.Deployment {
+    public struct Files: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Project.FeatureFlags {
-    public var flags: Vercel.Path.V1.Project.FeatureFlags.Flags { .init(contract: contract, idOrName: idOrName) }
+extension Vercel.Path.V6.Deployment {
+    public var files: Vercel.Path.V6.Deployment.Files { .init(contract: contract, id: id) }
 }
 
-extension Vercel.Path.V1.Project.FeatureFlags.Flags {
-    public func list(
-        state: VercelContracts2.V1.Projects.FeatureFlags.Flags.Request.ListQuery.State? = nil,
-        withMetadata: Bool? = nil,
-        limit: Int64? = nil,
-        cursor: String? = nil,
-        search: String? = nil,
-        tags: [String]? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> Vercel.ListTeamFlagsReply {
-        try await self.contract.v1.projects.featureFlags.flags.list(
-            idOrName: self.idOrName,
-            VercelContracts2.V1.Projects.FeatureFlags.Flags.Request.ListQuery(
-                state: state,
-                withMetadata: withMetadata,
-                limit: limit,
-                cursor: cursor,
-                search: search,
-                tags: tags,
-                teamId: teamId,
-                slug: slug
-            )
-        )
-    }
-
-    public func replace(
-        _ query: VercelContracts2.V1.Projects.FeatureFlags.Flags.Request.ReplaceQuery,
-        _ request: VercelContracts2.V1.Projects.FeatureFlags.Flags.Request.Replace
-    ) async throws(Vercel.Failure) -> Vercel.CreateFlagReply {
-        try await self.contract.v1.projects.featureFlags.flags.replace(idOrName: self.idOrName, query, request)
+extension Vercel.Path.V6.Deployment.Files {
+    public func list(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Vercel.FileTree] {
+        try await self.contract.v6.deployments.files.list(id: self.id, VercelContracts6.V6.Deployments.Files.Request.ListQuery(teamId: teamId, slug: slug))
     }
 }

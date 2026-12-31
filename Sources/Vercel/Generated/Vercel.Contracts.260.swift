@@ -1,21 +1,14 @@
-public import JSON
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Rename: Sendable {
+extension Vercel.Path.Repository {
+    public struct Tags: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var rename: Vercel.Path.V1.Drive.Fs.Rename { .init(contract: contract, name: name) }
-}
-
-extension Vercel.Path.V1.Drive.Fs.Rename {
-    public func create(_ query: VercelContracts3.V1.Drives.Fs.Rename.Request.CreateQuery, _ request: VercelContracts3.V1.Drives.Fs.Rename.Request.Create) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.drives.fs.rename.create(name: self.name, query, request)
-    }
+extension Vercel.Path.Repository {
+    public var tags: Vercel.Path.Repository.Tags { .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName) }
 }

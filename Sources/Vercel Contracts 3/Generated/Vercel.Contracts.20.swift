@@ -87,7 +87,7 @@ extension VercelContracts3.V1.GlobalConfig.Items.Request {
 }
 
 extension VercelContracts3.V1.GlobalConfig.Items.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {

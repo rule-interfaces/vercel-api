@@ -1,16 +1,19 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Deployment.Integration.Resource {
-    public struct Actions: Sendable {
+extension Vercel.Path.V12.Deployment {
+    public struct Cancel: Sendable {
         package let contract: VercelContracts.API
-        package let deploymentId: String
-        package let integrationConfigurationId: String
-        package let resourceId: String
+        package let id: String
     }
 }
 
-extension Vercel.Path.V1.Deployment.Integration.Resource {
-    public var actions: Vercel.Path.V1.Deployment.Integration.Resource.Actions {
-        .init(contract: contract, deploymentId: deploymentId, integrationConfigurationId: integrationConfigurationId, resourceId: resourceId)
+extension Vercel.Path.V12.Deployment {
+    public var cancel: Vercel.Path.V12.Deployment.Cancel { .init(contract: contract, id: id) }
+}
+
+extension Vercel.Path.V12.Deployment.Cancel {
+    public func update(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts6.V12.Deployments.Cancel.Reply.Update {
+        try await self.contract.v12.deployments.cancel.update(id: self.id, VercelContracts6.V12.Deployments.Cancel.Request.UpdateQuery(teamId: teamId, slug: slug))
     }
 }

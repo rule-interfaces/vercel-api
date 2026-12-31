@@ -1,20 +1,20 @@
-public import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.Registrar.Domain {
-    public struct Availability: Sendable {
+extension Vercel.Path.V1.Installation {
+    public struct Account: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Domain {
-    public var availability: Vercel.Path.V1.Registrar.Domain.Availability { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Installation {
+    public var account: Vercel.Path.V1.Installation.Account { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
 }
 
-extension Vercel.Path.V1.Registrar.Domain.Availability {
-    public func get(teamId: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Domains.Availability.Reply.Get {
-        try await self.contract.v1.registrar.domains.availability.get(domain: self.domain, VercelContracts2.V1.Registrar.Domains.Availability.Request.GetQuery(teamId: teamId))
+extension Vercel.Path.V1.Installation.Account {
+    public func get() async throws(Vercel.Failure) -> VercelContracts3.V1.Installations.Account.Reply.Get {
+        try await self.contract.v1.installations.account.get(integrationConfigurationId: self.integrationConfigurationId)
     }
 }

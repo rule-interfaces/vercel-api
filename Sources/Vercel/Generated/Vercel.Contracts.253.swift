@@ -1,26 +1,21 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Stat: Sendable {
+extension Vercel.Path.Web.Insights {
+    public struct Toggle: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var stat: Vercel.Path.V1.Drive.Fs.Stat { .init(contract: contract, name: name) }
+extension Vercel.Path.Web.Insights {
+    public var toggle: Vercel.Path.Web.Insights.Toggle { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Drive.Fs.Stat {
-    public func get(
-        path: String,
-        projectId: String? = nil,
-        ref: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts3.V1.Drives.Fs.Stat.Reply.Get {
-        try await self.contract.v1.drives.fs.stat.get(name: self.name, VercelContracts3.V1.Drives.Fs.Stat.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug))
+extension Vercel.Path.Web.Insights.Toggle {
+    public func create(projectId: String, value: Bool) async throws(Vercel.Failure) -> VercelContracts6.Web.Insights.Toggle.Reply.Create {
+        try await self.contract.web.insights.toggle.create(
+            VercelContracts6.Web.Insights.Toggle.Request.CreateQuery(projectId: projectId),
+            VercelContracts6.Web.Insights.Toggle.Request.Create(value: value)
+        )
     }
 }

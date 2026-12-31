@@ -1,24 +1,25 @@
-public import Vercel_Contracts_1
+public import Vercel_Calls_1
+import Vercel_Contracts_2
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
 
-extension Vercel.Path.V1 {
-    public struct Perimeters: Sendable {
+extension Vercel.Path.V1.Project {
+    public struct RollbackStep: Sendable {
         package let contract: VercelContracts.API
+        package let idOrName: String
+        package let deploymentId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var perimeters: Vercel.Path.V1.Perimeters { .init(contract: contract) }
+extension Vercel.Path.V1.Project {
+    public func rollback(_ deploymentId: String) -> Vercel.Path.V1.Project.RollbackStep { .init(contract: contract, idOrName: idOrName, deploymentId: deploymentId) }
 }
 
-extension Vercel.Path.V1.Perimeters {
-    public func list(limit: Int64? = nil, next: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts1.V1.Perimeters.Reply.List {
-        try await self.contract.v1.perimeters.list(VercelContracts1.V1.Perimeters.Request.ListQuery(limit: limit, next: next, teamId: teamId, slug: slug))
-    }
-
-    public func create(_ query: VercelContracts1.V1.Perimeters.Request.CreateQuery, _ request: VercelContracts1.V1.Perimeters.Request.Create) async throws(Vercel.Failure) -> Vercel.Perimeter {
-        try await self.contract.v1.perimeters.create(query, request)
+extension Vercel.Path.V1.Project.RollbackStep {
+    public func update(description: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
+        try await self.contract.v1.projects.rollback.update(
+            idOrName: self.idOrName,
+            deploymentId: self.deploymentId,
+            VercelContracts2.V1.Projects.Rollback.Request.UpdateQuery(description: description, teamId: teamId, slug: slug)
+        )
     }
 }

@@ -1,12 +1,21 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1 {
-    public struct Domain: Sendable {
+extension Vercel.Path.SpeedInsights {
+    public struct Toggle: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func domain(_ domain: String) -> Vercel.Path.V1.Domain { .init(contract: contract, domain: domain) }
+extension Vercel.Path.SpeedInsights {
+    public var toggle: Vercel.Path.SpeedInsights.Toggle { .init(contract: contract) }
+}
+
+extension Vercel.Path.SpeedInsights.Toggle {
+    public func create(projectId: String, value: Bool) async throws(Vercel.Failure) -> VercelContracts6.SpeedInsights.Toggle.Reply.Create {
+        try await self.contract.speedInsights.toggle.create(
+            VercelContracts6.SpeedInsights.Toggle.Request.CreateQuery(projectId: projectId),
+            VercelContracts6.SpeedInsights.Toggle.Request.Create(value: value)
+        )
+    }
 }

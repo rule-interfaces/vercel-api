@@ -1,28 +1,34 @@
+public import Vercel_Calls_1
 public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.VercelCi.TaskAnalysis {
-    public struct Tasks: Sendable {
+extension Vercel.Path.V2.Domain {
+    public struct Records: Sendable {
         package let contract: VercelContracts.API
-        package let analysisId: String
+        package let domain: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi.TaskAnalysis {
-    public var tasks: Vercel.Path.V1.VercelCi.TaskAnalysis.Tasks { .init(contract: contract, analysisId: analysisId) }
+extension Vercel.Path.V2.Domain {
+    public var records: Vercel.Path.V2.Domain.Records { .init(contract: contract, domain: domain) }
 }
 
-extension Vercel.Path.V1.VercelCi.TaskAnalysis.Tasks {
-    public func list(
-        cursor: String? = nil,
-        limit: String? = nil,
+extension Vercel.Path.V2.Domain.Records {
+    public func create(
+        type: VercelContracts5.V2.Domains.Records.Request.Create.TypeValue,
+        name: String,
         teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Reply.List {
-        try await self.contract.v1.vercelCi.taskAnalyses.tasks.list(
-            analysisId: self.analysisId,
-            VercelContracts5.V1.VercelCi.TaskAnalyses.Tasks.Request.ListQuery(cursor: cursor, limit: limit, teamId: teamId, slug: slug)
+        slug: String? = nil,
+        ttl: Double? = nil,
+        value: VercelContracts5.V2.Domains.Records.Request.Create.Value? = nil,
+        comment: String? = nil,
+        mxPriority: Double? = nil,
+        srv: VercelContracts5.V2.Domains.Records.Request.Create.Srv? = nil,
+        https: VercelContracts5.V2.Domains.Records.Request.Create.Https? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts5.V2.Domains.Records.Reply.Create {
+        try await self.contract.v2.domains.records.create(
+            domain: self.domain,
+            VercelContracts5.V2.Domains.Records.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Domains.Records.Request.Create(type: type, name: name, ttl: ttl, value: value, comment: comment, mxPriority: mxPriority, srv: srv, https: https)
         )
     }
 }

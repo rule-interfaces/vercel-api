@@ -1,30 +1,24 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1 {
-    public struct User: Sendable {
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public struct Mkdir: Sendable {
         package let contract: VercelContracts.API
+        package let sessionId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public var user: Vercel.Path.V1.User { .init(contract: contract) }
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public var mkdir: Vercel.Path.V2.Sandboxes.Session.Fs.Mkdir { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension Vercel.Path.V1.User {
-    public func delete(reasons: [Vercel.Reasons]? = nil) async throws(Vercel.Failure) -> VercelContracts4.V1.User.Reply.Delete {
-        try await self.contract.v1.user.delete(VercelContracts4.V1.User.Request.Delete(reasons: reasons))
+extension Vercel.Path.V2.Sandboxes.Session.Fs.Mkdir {
+    public func create(path: String, teamId: String? = nil, slug: String? = nil, cwd: String? = nil, recursive: Bool? = nil) async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.sandboxes.sessions.fs.mkdir.create(
+            sessionId: self.sessionId,
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Mkdir.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Mkdir.Request.Create(path: path, cwd: cwd, recursive: recursive)
+        )
     }
-}
-
-extension Vercel.Path.V1 {
-    public struct Vcr: Sendable {
-        package let contract: VercelContracts.API
-    }
-}
-
-extension Vercel.Path.V1 {
-    public var vcr: Vercel.Path.V1.Vcr { .init(contract: contract) }
 }

@@ -1,23 +1,24 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 public import Vercel_Types_3
 
-extension Vercel.Path.V1.Security.PageIntegrity.Resources.Reject {
-    public struct Batch: Sendable {
+extension Vercel.Path.V2.Sandboxes {
+    public struct Snapshot: Sendable {
         package let contract: VercelContracts.API
+        package let snapshotId: String
     }
 }
 
-extension Vercel.Path.V1.Security.PageIntegrity.Resources.Reject {
-    public var batch: Vercel.Path.V1.Security.PageIntegrity.Resources.Reject.Batch { .init(contract: contract) }
+extension Vercel.Path.V2.Sandboxes {
+    public func snapshot(_ snapshotId: String) -> Vercel.Path.V2.Sandboxes.Snapshot { .init(contract: contract, snapshotId: snapshotId) }
 }
 
-extension Vercel.Path.V1.Security.PageIntegrity.Resources.Reject.Batch {
-    public func create(
-        _ query: VercelContracts4.V1.Security.PageIntegrity.Resources.Reject.Batch.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Security.PageIntegrity.Resources.Reject.Batch.Request.CreateBody
-    ) async throws(Vercel.Failure) -> Vercel.BatchApprovePageIntegrityItemsReply {
-        try await self.contract.v1.security.pageIntegrity.resources.reject.batch.create(query, request)
+extension Vercel.Path.V2.Sandboxes.Snapshot {
+    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetSessionSnapshotReply {
+        try await self.contract.v2.sandboxes.snapshots.get(snapshotId: self.snapshotId, VercelContracts5.V2.Sandboxes.Snapshots.Request.GetQuery(teamId: teamId, slug: slug))
+    }
+
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.GetSessionSnapshotReply {
+        try await self.contract.v2.sandboxes.snapshots.delete(snapshotId: self.snapshotId, VercelContracts5.V2.Sandboxes.Snapshots.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

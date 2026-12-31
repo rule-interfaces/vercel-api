@@ -1,35 +1,22 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Kms.Issuer {
-    public struct Policy: Sendable {
+extension Vercel.Path.V8 {
+    public struct Artifacts: Sendable {
         package let contract: VercelContracts.API
-        package let issuerId: String
-        package let kind: String
-        package let policyKey: String
     }
 }
 
-extension Vercel.Path.V1.Kms.Issuer {
-    public func policy(_ kind: String, _ policyKey: String) -> Vercel.Path.V1.Kms.Issuer.Policy { .init(contract: contract, issuerId: issuerId, kind: kind, policyKey: policyKey) }
+extension Vercel.Path.V8 {
+    public var artifacts: Vercel.Path.V8.Artifacts { .init(contract: contract) }
 }
 
-extension Vercel.Path.V1.Kms.Issuer.Policy {
-    public func update(
-        _ query: VercelContracts4.V1.Kms.Issuers.Policies.Request.UpdateQuery,
-        _ request: VercelContracts4.V1.Kms.Issuers.Policies.Request.Update
-    ) async throws(Vercel.Failure) -> Vercel.Policies {
-        try await self.contract.v1.kms.issuers.policies.update(issuerId: self.issuerId, kind: self.kind, policyKey: self.policyKey, query, request)
+extension Vercel.Path.V8.Artifacts {
+    public func create(hashes: [String], teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [String: VercelContracts5.V8.Artifacts.Reply.Create?] {
+        try await self.contract.v8.artifacts.create(VercelContracts5.V8.Artifacts.Request.CreateQuery(teamId: teamId, slug: slug), VercelContracts5.V8.Artifacts.Request.Create(hashes: hashes))
     }
 
-    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) {
-        try await self.contract.v1.kms.issuers.policies.delete(
-            issuerId: self.issuerId,
-            kind: self.kind,
-            policyKey: self.policyKey,
-            VercelContracts4.V1.Kms.Issuers.Policies.Request.DeleteQuery(teamId: teamId, slug: slug)
-        )
+    public func delete(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts5.V8.Artifacts.Reply.Delete {
+        try await self.contract.v8.artifacts.delete(VercelContracts5.V8.Artifacts.Request.DeleteQuery(teamId: teamId, slug: slug))
     }
 }

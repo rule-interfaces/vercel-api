@@ -1,22 +1,24 @@
-public import Vercel_Contracts_4
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Byte
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Storage.Stores.Integration {
-    public struct Direct: Sendable {
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public struct Read: Sendable {
         package let contract: VercelContracts.API
+        package let sessionId: String
     }
 }
 
-extension Vercel.Path.V1.Storage.Stores.Integration {
-    public var direct: Vercel.Path.V1.Storage.Stores.Integration.Direct { .init(contract: contract) }
+extension Vercel.Path.V2.Sandboxes.Session.Fs {
+    public var read: Vercel.Path.V2.Sandboxes.Session.Fs.Read { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension Vercel.Path.V1.Storage.Stores.Integration.Direct {
-    public func create(
-        _ query: VercelContracts4.V1.Storage.Stores.Integration.Direct.Request.CreateQuery,
-        _ request: VercelContracts4.V1.Storage.Stores.Integration.Direct.Request.Create
-    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Storage.Stores.Integration.Direct.Reply.Create {
-        try await self.contract.v1.storage.stores.integration.direct.create(query, request)
+extension Vercel.Path.V2.Sandboxes.Session.Fs.Read {
+    public func create(path: String, teamId: String? = nil, slug: String? = nil, cwd: String? = nil) async throws(Vercel.Failure) -> [Byte] {
+        try await self.contract.v2.sandboxes.sessions.fs.read.create(
+            sessionId: self.sessionId,
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Read.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Sandboxes.Sessions.Fs.Read.Request.Create(path: path, cwd: cwd)
+        )
     }
 }

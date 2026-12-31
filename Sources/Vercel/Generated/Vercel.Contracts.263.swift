@@ -1,41 +1,37 @@
-public import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_3
+public import JSON
+public import Vercel_Calls_1
+import Vercel_Contracts_5
 
-extension Vercel.Path.V1.Drive {
-    public struct Snapshot: Sendable {
+extension Vercel.Path.Repository {
+    public struct Manifest: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
-        package let snapshotName: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
+        package let reference: String
     }
 }
 
-extension Vercel.Path.V1.Drive {
-    public func snapshot(_ snapshotName: String) -> Vercel.Path.V1.Drive.Snapshot { .init(contract: contract, name: name, snapshotName: snapshotName) }
+extension Vercel.Path.Repository {
+    public func manifest(_ reference: String) -> Vercel.Path.Repository.Manifest {
+        .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName, reference: reference)
+    }
 }
 
-extension Vercel.Path.V1.Drive.Snapshot {
-    public func fork(
-        _ query: VercelContracts3.V1.Drives.Snapshots.Request.ForkQuery,
-        _ request: VercelContracts3.V1.Drives.Snapshots.Request.Fork
-    ) async throws(Vercel.Failure) -> Vercel.GetDriveV1Reply {
-        try await self.contract.v1.drives.snapshots.fork(name: self.name, snapshotName: self.snapshotName, query, request)
+extension Vercel.Path.Repository.Manifest {
+    public func get() async throws(Vercel.Failure) {
+        try await self.contract.v2.manifests.get(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
     }
 
-    public func get(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.CreateDriveSnapshotReply {
-        try await self.contract.v1.drives.snapshots.get(
-            name: self.name,
-            snapshotName: self.snapshotName,
-            VercelContracts3.V1.Drives.Snapshots.Request.GetQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
+    public func replace() async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.manifests.replace(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
     }
 
-    public func delete(projectId: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> Vercel.CreateDriveSnapshotReply {
-        try await self.contract.v1.drives.snapshots.delete(
-            name: self.name,
-            snapshotName: self.snapshotName,
-            VercelContracts3.V1.Drives.Snapshots.Request.DeleteQuery(projectId: projectId, teamId: teamId, slug: slug)
-        )
+    public func delete() async throws(Vercel.Failure) -> JSON {
+        try await self.contract.v2.manifests.delete(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
+    }
+
+    public func head() async throws(Vercel.Failure) {
+        try await self.contract.v2.manifests.head(teamSlug: self.teamSlug, projectSlug: self.projectSlug, repositoryName: self.repositoryName, reference: self.reference)
     }
 }

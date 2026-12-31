@@ -1,33 +1,16 @@
-public import Byte
-public import HTTP
-public import HTTP_Router_Reply
-import Vercel_Contracts_3
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1.Drive.Fs {
-    public struct Read: Sendable {
+extension Vercel.Path {
+    public struct Repository: Sendable {
         package let contract: VercelContracts.API
-        package let name: String
+        package let teamSlug: String
+        package let projectSlug: String
+        package let repositoryName: String
     }
 }
 
-extension Vercel.Path.V1.Drive.Fs {
-    public var read: Vercel.Path.V1.Drive.Fs.Read { .init(contract: contract, name: name) }
-}
-
-extension Vercel.Path.V1.Drive.Fs.Read {
-    public func get(path: String, projectId: String? = nil, ref: String? = nil, teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> [Byte] {
-        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug)).body
-    }
-
-    public func getReply(
-        path: String,
-        projectId: String? = nil,
-        ref: String? = nil,
-        teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
-        try await self.contract.v1.drives.fs.read.get(name: self.name, VercelContracts3.V1.Drives.Fs.Read.Request.GetQuery(path: path, projectId: projectId, ref: ref, teamId: teamId, slug: slug))
+extension Vercel.Path {
+    public func repository(_ teamSlug: String, _ projectSlug: String, _ repositoryName: String) -> Vercel.Path.Repository {
+        .init(contract: contract, teamSlug: teamSlug, projectSlug: projectSlug, repositoryName: repositoryName)
     }
 }

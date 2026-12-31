@@ -1,20 +1,25 @@
-public import Vercel_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.Registrar {
-    public struct Tld: Sendable {
+extension Vercel.Path.V1.Installation.Billing {
+    public struct Balance: Sendable {
         package let contract: VercelContracts.API
-        package let tld: String
+        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar {
-    public func tld(_ tld: String) -> Vercel.Path.V1.Registrar.Tld { .init(contract: contract, tld: tld) }
+extension Vercel.Path.V1.Installation.Billing {
+    public var balance: Vercel.Path.V1.Installation.Billing.Balance { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
 }
 
-extension Vercel.Path.V1.Registrar.Tld {
-    public func get(teamId: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Registrar.Tlds.Reply.Get {
-        try await self.contract.v1.registrar.tlds.get(tld: self.tld, VercelContracts2.V1.Registrar.Tlds.Request.GetQuery(teamId: teamId))
+extension Vercel.Path.V1.Installation.Billing.Balance {
+    public func create(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, balances: [VercelContracts3.V1.Installations.Billing.Balance.Request.Create.Balances]) async throws(Vercel.Failure) {
+        try await self.contract.v1.installations.billing.balance.create(
+            integrationConfigurationId: self.integrationConfigurationId,
+            VercelContracts3.V1.Installations.Billing.Balance.Request.Create(timestamp: timestamp, balances: balances)
+        )
     }
 }

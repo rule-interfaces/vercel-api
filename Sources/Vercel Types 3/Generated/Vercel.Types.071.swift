@@ -438,13 +438,13 @@ extension Vercel.AiGatewayVirtualModelConfig {
         public var geoRegion: String?
         @Named("providerRegion")
         public var providerRegion: String?
-        public var providers: [String: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Providers]?
+        public var providers: [String: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Providers?]?
         public var scope: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Scope?
 
         public init(
             geoRegion: String? = nil,
             providerRegion: String? = nil,
-            providers: [String: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Providers]? = nil,
+            providers: [String: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Providers?]? = nil,
             scope: Vercel.AiGatewayVirtualModelConfig.InferenceRegion.Scope? = nil
         ) {
             self.geoRegion = geoRegion

@@ -1,23 +1,21 @@
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_4
+import Vercel_Contracts_7
 
-extension Vercel.Path.V1.Integrations {
-    public struct IntegrationStep: Sendable {
+extension Vercel.Path.V1.Organization {
+    public struct Team: Sendable {
         package let contract: VercelContracts.API
-        package let integrationIdOrSlug: String
+        package let organizationId: String
+        package let targetTeamId: String
     }
 }
 
-extension Vercel.Path.V1.Integrations {
-    public func integration(_ integrationIdOrSlug: String) -> Vercel.Path.V1.Integrations.IntegrationStep { .init(contract: contract, integrationIdOrSlug: integrationIdOrSlug) }
+extension Vercel.Path.V1.Organization {
+    public func team(_ targetTeamId: String) -> Vercel.Path.V1.Organization.Team { .init(contract: contract, organizationId: organizationId, targetTeamId: targetTeamId) }
 }
 
-extension Vercel.Path.V1.Integrations.IntegrationStep {
-    public struct Products: Sendable {
-        package let contract: VercelContracts.API
-        package let integrationIdOrSlug: String
+extension Vercel.Path.V1.Organization.Team {
+    public func delete() async throws(Vercel.Failure) -> VercelContracts4.V1.Organizations.Teams.Reply.Delete {
+        try await self.contract.v1.organizations.teams.delete(organizationId: self.organizationId, targetTeamId: self.targetTeamId)
     }
-}
-
-extension Vercel.Path.V1.Integrations.IntegrationStep {
-    public var products: Vercel.Path.V1.Integrations.IntegrationStep.Products { .init(contract: contract, integrationIdOrSlug: integrationIdOrSlug) }
 }

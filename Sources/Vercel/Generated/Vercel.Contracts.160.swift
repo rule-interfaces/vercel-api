@@ -1,33 +1,42 @@
+public import Vercel_Calls_1
 public import Vercel_Contracts_5
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_1
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt {
-    public struct TaskLogs: Sendable {
+extension Vercel.Path.V2.Project {
+    public struct Checks: Sendable {
         package let contract: VercelContracts.API
-        package let invocationId: String
-        package let attempt: String
+        package let idOrName: String
     }
 }
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt {
-    public var taskLogs: Vercel.Path.V1.VercelCi.Invocation.Attempt.TaskLogs { .init(contract: contract, invocationId: invocationId, attempt: attempt) }
+extension Vercel.Path.V2.Project {
+    public var checks: Vercel.Path.V2.Project.Checks { .init(contract: contract, idOrName: idOrName) }
 }
 
-extension Vercel.Path.V1.VercelCi.Invocation.Attempt.TaskLogs {
+extension Vercel.Path.V2.Project.Checks {
     public func list(
-        task: [String]? = nil,
-        conclusion: [VercelContracts5.V1.VercelCi.Invocations.Attempts.TaskLogs.Request.ListQuery.Conclusion]? = nil,
-        level: [VercelContracts5.V1.VercelCi.Invocations.Attempts.TaskLogs.Request.ListQuery.Level]? = nil,
-        search: String? = nil,
-        limit: Double? = nil,
+        blocks: VercelContracts5.V2.Projects.Checks.Request.ListQuery.Blocks? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts5.V1.VercelCi.Invocations.Attempts.TaskLogs.Reply.List {
-        try await self.contract.v1.vercelCi.invocations.attempts.taskLogs.list(
-            invocationId: self.invocationId,
-            attempt: self.attempt,
-            VercelContracts5.V1.VercelCi.Invocations.Attempts.TaskLogs.Request.ListQuery(task: task, conclusion: conclusion, level: level, search: search, limit: limit, teamId: teamId, slug: slug)
+    ) async throws(Vercel.Failure) -> VercelContracts5.V2.Projects.Checks.Reply.List {
+        try await self.contract.v2.projects.checks.list(idOrName: self.idOrName, VercelContracts5.V2.Projects.Checks.Request.ListQuery(blocks: blocks, teamId: teamId, slug: slug))
+    }
+
+    public func create(
+        name: String,
+        requires: VercelContracts5.V2.Projects.Checks.Request.Create.Requires,
+        teamId: String? = nil,
+        slug: String? = nil,
+        isRerequestable: Bool? = nil,
+        targets: [String]? = nil,
+        blocks: VercelContracts5.V2.Projects.Checks.Request.Create.Blocks? = nil,
+        source: VercelContracts5.V2.Projects.Checks.Request.Create.Source? = nil,
+        timeout: Double? = nil
+    ) async throws(Vercel.Failure) -> Vercel.Checks2 {
+        try await self.contract.v2.projects.checks.create(
+            idOrName: self.idOrName,
+            VercelContracts5.V2.Projects.Checks.Request.CreateQuery(teamId: teamId, slug: slug),
+            VercelContracts5.V2.Projects.Checks.Request.Create(name: name, requires: requires, isRerequestable: isRerequestable, targets: targets, blocks: blocks, source: source, timeout: timeout)
         )
     }
 }

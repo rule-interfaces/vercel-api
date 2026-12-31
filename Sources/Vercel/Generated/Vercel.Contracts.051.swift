@@ -1,31 +1,34 @@
-public import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
-public import Vercel_Types_1
+public import Vercel_Types_2
+public import Vercel_Types_3
 
-extension Vercel.Path.V1.Registrar {
-    public struct Domain: Sendable {
+extension Vercel.Path.V1 {
+    public struct Installation: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar {
-    public func domain(_ domain: String) -> Vercel.Path.V1.Registrar.Domain { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1 {
+    public func installation(_ integrationConfigurationId: String) -> Vercel.Path.V1.Installation { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
 }
 
-extension Vercel.Path.V1.Registrar.Domain {
-    public func buy(
-        _ query: VercelContracts2.V1.Registrar.Domains.Request.BuyDomainQuery,
-        _ request: VercelContracts2.V1.Registrar.Domains.Request.BuyDomain
-    ) async throws(Vercel.Failure) -> Vercel.BuySingleDomainReply {
-        try await self.contract.v1.registrar.domains.buyDomain(domain: self.domain, query, request)
+extension Vercel.Path.V1.Installation {
+    public func update(
+        status: VercelContracts3.V1.Installations.Request.Update.Status? = nil,
+        externalId: String? = nil,
+        billingPlan: Vercel.BillingPlan? = nil,
+        notification: Vercel.Notification? = nil
+    ) async throws(Vercel.Failure) {
+        try await self.contract.v1.installations.update(
+            integrationConfigurationId: self.integrationConfigurationId,
+            VercelContracts3.V1.Installations.Request.Update(status: status, externalId: externalId, billingPlan: billingPlan, notification: notification)
+        )
     }
 
-    public func renew(
-        _ query: VercelContracts2.V1.Registrar.Domains.Request.RenewQuery,
-        _ request: VercelContracts2.V1.Registrar.Domains.Request.Renew
-    ) async throws(Vercel.Failure) -> Vercel.BuySingleDomainReply {
-        try await self.contract.v1.registrar.domains.renew(domain: self.domain, query, request)
+    public func create(event: VercelContracts3.V1.Installations.Request.Create.Event) async throws(Vercel.Failure) {
+        try await self.contract.v1.installations.create(integrationConfigurationId: self.integrationConfigurationId, VercelContracts3.V1.Installations.Request.Create(event: event))
     }
 }

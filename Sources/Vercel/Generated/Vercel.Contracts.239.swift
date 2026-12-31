@@ -1,21 +1,29 @@
-public import Vercel_Contracts_2
-import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Calls_1
+public import Vercel_Contracts_6
 
-extension Vercel.Path.V1.Project {
-    public struct EnvStep: Sendable {
+extension Vercel.Path.Projects {
+    public struct TransferRequestStep: Sendable {
         package let contract: VercelContracts.API
-        package let idOrName: String
-        package let id: String
+        package let code: String
     }
 }
 
-extension Vercel.Path.V1.Project {
-    public func env(_ id: String) -> Vercel.Path.V1.Project.EnvStep { .init(contract: contract, idOrName: idOrName, id: id) }
+extension Vercel.Path.Projects {
+    public func transferRequest(_ code: String) -> Vercel.Path.Projects.TransferRequestStep { .init(contract: contract, code: code) }
 }
 
-extension Vercel.Path.V1.Project.EnvStep {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> VercelContracts2.V1.Projects.Env.Reply.Get {
-        try await self.contract.v1.projects.env.get(idOrName: self.idOrName, id: self.id, VercelContracts2.V1.Projects.Env.Request.GetQuery(teamId: teamId, slug: slug))
+extension Vercel.Path.Projects.TransferRequestStep {
+    public func replace(
+        teamId: String? = nil,
+        slug: String? = nil,
+        newProjectName: String? = nil,
+        paidFeatures: VercelContracts6.Projects.TransferRequest.Request.Replace.PaidFeatures? = nil,
+        acceptedPolicies: [String: VercelContracts6.Projects.TransferRequest.Request.Replace.AcceptedPolicies]? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts6.Projects.TransferRequest.Reply.Replace {
+        try await self.contract.projects.transferRequest.replace(
+            code: self.code,
+            VercelContracts6.Projects.TransferRequest.Request.ReplaceQuery(teamId: teamId, slug: slug),
+            VercelContracts6.Projects.TransferRequest.Request.Replace(newProjectName: newProjectName, paidFeatures: paidFeatures, acceptedPolicies: acceptedPolicies)
+        )
     }
 }

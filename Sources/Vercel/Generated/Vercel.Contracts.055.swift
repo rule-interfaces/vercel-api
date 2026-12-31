@@ -1,21 +1,23 @@
-public import JSON
-import Vercel_Contracts_2
+public import Vercel_Calls_1
+public import Vercel_Contracts_3
 import Vercel_Contracts_7
-public import Vercel_Types
 
-extension Vercel.Path.V1.Registrar.Domain.ContactInfo {
-    public struct Schema: Sendable {
+extension Vercel.Path.V1.Installation.Credentials {
+    public struct Rotate: Sendable {
         package let contract: VercelContracts.API
-        package let domain: String
+        package let integrationConfigurationId: String
     }
 }
 
-extension Vercel.Path.V1.Registrar.Domain.ContactInfo {
-    public var schema: Vercel.Path.V1.Registrar.Domain.ContactInfo.Schema { .init(contract: contract, domain: domain) }
+extension Vercel.Path.V1.Installation.Credentials {
+    public var rotate: Vercel.Path.V1.Installation.Credentials.Rotate { .init(contract: contract, integrationConfigurationId: integrationConfigurationId) }
 }
 
-extension Vercel.Path.V1.Registrar.Domain.ContactInfo.Schema {
-    public func get(teamId: String? = nil) async throws(Vercel.Failure) -> JSON {
-        try await self.contract.v1.registrar.domains.contactInfo.schema.get(domain: self.domain, VercelContracts2.V1.Registrar.Domains.ContactInfo.Schema.Request.GetQuery(teamId: teamId))
+extension Vercel.Path.V1.Installation.Credentials.Rotate {
+    public func create(clientSecret: String, clientId: String? = nil) async throws(Vercel.Failure) -> VercelContracts3.V1.Installations.Credentials.Rotate.Reply.Create {
+        try await self.contract.v1.installations.credentials.rotate.create(
+            integrationConfigurationId: self.integrationConfigurationId,
+            VercelContracts3.V1.Installations.Credentials.Rotate.Request.Create(clientSecret: clientSecret, clientId: clientId)
+        )
     }
 }

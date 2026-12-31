@@ -1,12 +1,12 @@
-public import Vercel_Types
+public import Vercel_Calls_1
 
-extension Vercel.Path.V1 {
-    public struct Deployment: Sendable {
+extension Vercel.Path.V3 {
+    public struct Team: Sendable {
         package let contract: VercelContracts.API
-        package let deploymentId: String
+        package let teamId: String
     }
 }
 
-extension Vercel.Path.V1 {
-    public func deployment(_ deploymentId: String) -> Vercel.Path.V1.Deployment { .init(contract: contract, deploymentId: deploymentId) }
+extension Vercel.Path.V3 {
+    public func team(_ teamId: String) -> Vercel.Path.V3.Team { .init(contract: contract, teamId: teamId) }
 }

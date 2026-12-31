@@ -1,27 +1,47 @@
-public import Vercel_Contracts_3
+public import Vercel_Calls_1
+public import Vercel_Contracts_4
 import Vercel_Contracts_7
-public import Vercel_Types
+public import Vercel_Types_2
 
-extension Vercel.Path.V1.Integrations {
-    public struct Configurations: Sendable {
+extension Vercel.Path.V1.Organization {
+    public struct Teams: Sendable {
         package let contract: VercelContracts.API
+        package let organizationId: String
     }
 }
 
-extension Vercel.Path.V1.Integrations {
-    public var configurations: Vercel.Path.V1.Integrations.Configurations { .init(contract: contract) }
+extension Vercel.Path.V1.Organization {
+    public var teams: Vercel.Path.V1.Organization.Teams { .init(contract: contract, organizationId: organizationId) }
 }
 
-extension Vercel.Path.V1.Integrations.Configurations {
+extension Vercel.Path.V1.Organization.Teams {
     public func list(
-        view: VercelContracts3.V1.Integrations.Configurations.Request.ListQuery.View,
-        installationType: VercelContracts3.V1.Integrations.Configurations.Request.ListQuery.InstallationType? = nil,
-        integrationIdOrSlug: String? = nil,
+        cursor: String? = nil,
+        billingPlan: VercelContracts4.V1.Organizations.Teams.Request.ListQuery.BillingPlan? = nil,
+        includeMemberCount: Bool? = nil,
+        includeAuthenticationStatus: Bool? = nil
+    ) async throws(Vercel.Failure) -> VercelContracts4.V1.Organizations.Teams.Reply.List {
+        try await self.contract.v1.organizations.teams.list(
+            organizationId: self.organizationId,
+            VercelContracts4.V1.Organizations.Teams.Request.ListQuery(
+                cursor: cursor,
+                billingPlan: billingPlan,
+                includeMemberCount: includeMemberCount,
+                includeAuthenticationStatus: includeAuthenticationStatus
+            )
+        )
+    }
+
+    public func create(
+        mode: VercelContracts4.V1.Organizations.Teams.Request.Create.Mode,
         teamId: String? = nil,
-        slug: String? = nil
-    ) async throws(Vercel.Failure) -> VercelContracts3.V1.Integrations.Configurations.Reply.List {
-        try await self.contract.v1.integrations.configurations.list(
-            VercelContracts3.V1.Integrations.Configurations.Request.ListQuery(view: view, installationType: installationType, integrationIdOrSlug: integrationIdOrSlug, teamId: teamId, slug: slug)
+        slug: String? = nil,
+        name: String? = nil,
+        billingPlan: VercelContracts4.V1.Organizations.Teams.Request.Create.BillingPlan? = nil
+    ) async throws(Vercel.Failure) -> Vercel.OrganizationTeam {
+        try await self.contract.v1.organizations.teams.create(
+            organizationId: self.organizationId,
+            VercelContracts4.V1.Organizations.Teams.Request.Create(mode: mode, teamId: teamId, slug: slug, name: name, billingPlan: billingPlan)
         )
     }
 }
