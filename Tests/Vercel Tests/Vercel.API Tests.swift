@@ -89,4 +89,39 @@ extension `Vercel.API Tests` {
         #expect(try Self.body(of: sent) == Self.members(Self.json(example)))
         #expect(try Vercel.API.Laws.reads(call))
     }
+
+    @Test
+    func `a call that gets no answer is unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = Vercel.API(sending: { _ in throw Offline() })
+
+        await #expect(throws: Vercel.Failure.unreachable) {
+            _ = try await Vercel.Path(api).v2.alias("ali_123").delete()
+        }
+    }
+
+    @Test
+    func `an answer that cannot be read is unreadable`() async {
+        await #expect(throws: Vercel.Failure.unreadable) {
+            _ = try await Vercel.Path(Self.api(.ok, "not JSON")).v2.alias("ali_123").delete()
+        }
+    }
+
+    @Test(arguments: [("forbidden", "Not authorized"), (nil, nil)] as [(Swift::String?, Swift::String?)])
+    func `a refusal is written as it is read`(code: Swift::String?, message: Swift::String?) throws {
+        let failure = Vercel.Failure.refused(.forbidden, code: code, message: message)
+        var response = HTTP.Router.Response(status: .ok)
+        try Vercel.Failure.refusal.serialize(failure, into: &response)
+
+        #expect(try Vercel.Failure.refusal.parse(&response) == failure)
+    }
+
+    @Test
+    func `a failure without a refusal is not written`() {
+        var response = HTTP.Router.Response(status: .ok)
+
+        #expect(throws: HTTP.Router.Error.unprintable) {
+            try Vercel.Failure.refusal.serialize(.unreachable, into: &response)
+        }
+    }
 }
