@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Vercel_Contracts_1
 import Vercel_Contracts_7
 
@@ -20,7 +19,7 @@ extension Vercel.Path.V1.Billing.Charges {
         orgId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts1.V1.Billing.Charges.Reply.List, Vercel.Failure> {
+    ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts1.V1.Billing.Charges.Reply.List, Vercel.Failure> {
         try await self.contract.v1.billing.charges.list(VercelContracts1.V1.Billing.Charges.Request.ListQuery(from: from, to: to, orgId: orgId, teamId: teamId, slug: slug))
     }
 }

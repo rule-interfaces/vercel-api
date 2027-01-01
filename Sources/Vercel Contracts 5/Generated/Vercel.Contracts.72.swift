@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -29,7 +30,7 @@ extension VercelContracts5.V2.Sandboxes.Sessions {
                 sessionId: String,
                 _ query: VercelContracts5.V2.Sandboxes.Sessions.Cmd.Request.CreateQuery,
                 _ request: VercelContracts5.V2.Sandboxes.Sessions.Cmd.Request.Create
-            ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Reply.CreateStream, Vercel.Failure>
+            ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Reply.CreateStream, Vercel.Failure>
             func create(
                 sessionId: String,
                 _ query: VercelContracts5.V2.Sandboxes.Sessions.Cmd.Request.CreateQuery,

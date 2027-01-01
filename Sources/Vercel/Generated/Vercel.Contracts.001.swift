@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Vercel_Calls_1
 public import Vercel_Contracts_2
 import Vercel_Contracts_7
@@ -17,7 +16,10 @@ extension Vercel.Path.V1.Project.Deployment {
 }
 
 extension Vercel.Path.V1.Project.Deployment.RuntimeLogs {
-    public func get(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Reply.Get, Vercel.Failure> {
+    public func get(
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Reply.Get, Vercel.Failure> {
         try await self.contract.v1.projects.deployments.runtimeLogs.get(
             idOrName: self.idOrName,
             deploymentId: self.deploymentId,

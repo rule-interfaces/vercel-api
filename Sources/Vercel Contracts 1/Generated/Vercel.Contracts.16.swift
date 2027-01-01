@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -17,7 +18,9 @@ extension VercelContracts1.V1.Billing {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Charges: Charges.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: VercelContracts1.V1.Billing.Charges.Request.ListQuery) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts1.V1.Billing.Charges.Reply.List, Vercel.Failure>
+            func list(
+                _ query: VercelContracts1.V1.Billing.Charges.Request.ListQuery
+            ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts1.V1.Billing.Charges.Reply.List, Vercel.Failure>
         }
     }
 }

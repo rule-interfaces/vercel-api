@@ -1,6 +1,5 @@
+public import Async_Sequence
 public import Byte
-public import HTTP
-public import HTTP_Router_Interface
 public import Vercel_Calls_1
 public import Vercel_Contracts_5
 
@@ -25,7 +24,10 @@ extension Vercel.Path.V2.Sandboxes.Session.CmdStep.Logs {
         )
     }
 
-    public func getStream(teamId: String? = nil, slug: String? = nil) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Reply.GetStream, Vercel.Failure> {
+    public func getStream(
+        teamId: String? = nil,
+        slug: String? = nil
+    ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Reply.GetStream, Vercel.Failure> {
         try await self.contract.v2.sandboxes.sessions.cmd.logs.getStream(
             sessionId: self.sessionId,
             cmdId: self.cmdId,

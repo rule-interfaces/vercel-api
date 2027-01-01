@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Vercel_Calls_1
 public import Vercel_Contracts_6
 public import Vercel_Types_4
@@ -56,7 +55,7 @@ extension Vercel.Path.V3.Deployment.Events {
         builds: Double? = nil,
         teamId: String? = nil,
         slug: String? = nil
-    ) async throws(Vercel.Failure) -> HTTP.Stream<Vercel.GetDeploymentEventsReply, Vercel.Failure> {
+    ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<Vercel.GetDeploymentEventsReply, Vercel.Failure> {
         try await self.contract.v3.deployments.events.listStream(
             idOrUrl: self.idOrUrl,
             VercelContracts6.V3.Deployments.Events.Request.ListQuery(

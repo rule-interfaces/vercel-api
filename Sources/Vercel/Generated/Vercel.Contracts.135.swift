@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Vercel_Calls_1
 public import Vercel_Contracts_5
 public import Vercel_Types_3
@@ -50,7 +49,7 @@ extension Vercel.Path.V2.Sandboxes.Session.Cmd {
         logs: Bool? = nil,
         timeout: Int64? = nil,
         attachStdin: Bool? = nil
-    ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Reply.CreateStream, Vercel.Failure> {
+    ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Reply.CreateStream, Vercel.Failure> {
         try await self.contract.v2.sandboxes.sessions.cmd.createStream(
             sessionId: self.sessionId,
             VercelContracts5.V2.Sandboxes.Sessions.Cmd.Request.CreateQuery(teamId: teamId, slug: slug),

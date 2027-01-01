@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -21,7 +22,7 @@ extension VercelContracts6.V3.Deployments {
             func listStream(
                 idOrUrl: String,
                 _ query: VercelContracts6.V3.Deployments.Events.Request.ListQuery
-            ) async throws(Vercel.Failure) -> HTTP.Stream<Vercel.GetDeploymentEventsReply, Vercel.Failure>
+            ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<Vercel.GetDeploymentEventsReply, Vercel.Failure>
             func list(idOrUrl: String, _ query: VercelContracts6.V3.Deployments.Events.Request.ListQuery) async throws(Vercel.Failure) -> [Vercel.GetDeploymentEventsReply]
         }
     }

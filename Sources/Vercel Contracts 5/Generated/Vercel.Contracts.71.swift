@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -23,7 +24,7 @@ extension VercelContracts5.V2.Sandboxes.Sessions.Cmd {
                 sessionId: String,
                 cmdId: String,
                 _ query: VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Request.GetQuery
-            ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Reply.GetStream, Vercel.Failure>
+            ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Reply.GetStream, Vercel.Failure>
             func get(sessionId: String, cmdId: String, _ query: VercelContracts5.V2.Sandboxes.Sessions.Cmd.Logs.Request.GetQuery) async throws(Vercel.Failure) -> [Byte]
         }
     }

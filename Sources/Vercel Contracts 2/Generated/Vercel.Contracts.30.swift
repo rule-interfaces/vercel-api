@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -21,7 +22,7 @@ extension VercelContracts2.V1.Projects.Deployments {
                 idOrName: String,
                 deploymentId: String,
                 _ query: VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Request.GetQuery
-            ) async throws(Vercel.Failure) -> HTTP.Stream<VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Reply.Get, Vercel.Failure>
+            ) async throws(Vercel.Failure) -> Async::Async.Sequence.Witness<VercelContracts2.V1.Projects.Deployments.RuntimeLogs.Reply.Get, Vercel.Failure>
         }
     }
 }
