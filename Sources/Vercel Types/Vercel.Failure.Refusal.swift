@@ -40,13 +40,13 @@ extension Vercel.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Vercel.Failure.Explanation.coder.serialize(Vercel.Failure.Explanation(error: .init(code: code, message: message)), into: &text)
+            text = try Vercel.Failure.Explanation.coder.serialize(Vercel.Failure.Explanation(error: .init(code: code, message: message)))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
